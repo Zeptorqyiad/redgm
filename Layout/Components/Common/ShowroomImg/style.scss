@@ -1,0 +1,11 @@
+.showroom-img {
+  @include border-l;
+  height: 100%;
+
+  img {
+    @include border-l;
+    height: 100%;
+    width: 100%;
+
+  }
+}

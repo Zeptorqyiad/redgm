@@ -1,0 +1,36 @@
+$hd-width: 1499px;
+$tablet-width: 991px;
+$mobile-width: 576px;
+
+@mixin HD {
+    @media screen and (max-width: $hd-width) {
+        @content;
+    }
+}
+
+@mixin Tablet {
+    @media screen and (max-width: $tablet-width) {
+        @content;
+    }
+}
+
+@mixin Mobile {
+    @media screen and (max-width: $mobile-width) {
+        @content;
+    }
+}
+
+/*----------SPACING-----------*/
+@mixin spacing($property, $desktop, $hd: $desktop, $tablet: $desktop, $mobile: $desktop) {
+    #{$property}: vw($desktop);
+
+    @include HD {
+        #{$property}: vwh($hd);
+    }
+    @include Tablet {
+        #{$property}: vwt($tablet);
+    }
+    @include Mobile {
+        #{$property}: vwm($mobile);
+    }
+}

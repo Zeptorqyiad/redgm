@@ -1,0 +1,118 @@
+.pagination {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    @include spacing(gap, 20px);
+    @include spacing(padding-inline, 80px);
+
+    @include Tablet {
+        padding: vwt(12px) 0;
+    }
+    @include Mobile {
+        padding: vwm(17px) 0 vwm(32px);
+    }
+
+    &--desktop {
+        display: flex;
+
+        @include Tablet {
+            display: none;
+        }
+    }
+
+    &--mobile {
+        display: none;
+
+        @include Tablet {
+            display: flex;
+        }
+    }
+
+    &__container {
+        display: flex;
+        @include spacing(gap, 8px);
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @include spacing(width, 40px);
+        @include spacing(height, 40px);
+        background: transparent;
+        color: var(--Gray-Darker);
+        touch-action: manipulation;
+        @include border-r(8px);
+        @include transition((color, background));
+        @include T3-B;
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Gray-Lighter);
+                color: var(--Color1-Main);
+            }
+        }
+
+        &:active {
+            background: var(--Color1-Lighter);
+            color: var(--Color1-Dark);
+        }
+
+        &.active {
+            cursor: default;
+            pointer-events: none;
+            background: var(--Button-Gray-Main-Static);
+            color: var(--Text-Icon-Gray-White);
+            font-weight: 700;
+        }
+
+        svg {
+            flex-shrink: 0;
+            @include spacing(width, 24px);
+            @include spacing(height, 24px);
+
+            path {
+                stroke: currentColor;
+            }
+        }
+
+        &--disabled {
+            color: var(--Gray-Medium);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        &--prev,
+        &--next {
+            @include spacing(width, 40px);
+            @include spacing(height, 40px);
+        }
+    }
+
+    &__button-more {
+        @include spacing(padding-block, 10px);
+        @include spacing(padding-inline, 16px);
+        background: var(--Gray-Black);
+        color: var(--Gray-White);
+        @include T3;
+        @include transition((color, background));
+
+        @include Mobile {
+            display: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Gray-Dark);
+            }
+        }
+
+        &:active {
+            background: var(--Gray-Darker);
+        }
+
+        &--disabled {
+            display: none;
+        }
+    }
+}

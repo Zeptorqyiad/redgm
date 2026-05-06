@@ -1,0 +1,51 @@
+.modalCatalog-new {
+    position: absolute;
+    z-index: 100;
+    @include spacing(top, 60px);
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease 0s;
+    display: flex;
+    align-items: center;
+    @include spacing(width, 260px);
+    background: var(--Gray-White);
+    @include spacing(padding, 12px);
+    @include spacing(border-radius, 12px);
+    border: vw(1px) solid var(--Gray-Light);
+
+    @include HD {
+        border: vwh(1px) solid var(--Gray-Light);
+    }
+    @include Tablet {
+        border: vwt(1px) solid var(--Gray-Light);
+    }
+    @include Mobile {
+        border: vwm(1px) solid var(--Gray-Light);
+    }
+
+    &__content {
+        transition: all 0.3s ease 0s;
+        color: var(--Gray-Dark);
+        width: 100%;
+
+        & .filter-modal__category-content {
+            a {
+                @include spacing(padding-block, 8px);
+                @include spacing(padding-inline-start, 12px);
+                @include spacing(padding-inline-end, 16px);
+                justify-content: center;
+                @include spacing(height, 37px);
+            }
+        }
+
+        & .toggle {
+            padding: 0;
+        }
+    }
+
+    &.open {
+        opacity: 1;
+        visibility: visible;
+    }
+}

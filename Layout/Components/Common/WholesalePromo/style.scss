@@ -1,0 +1,280 @@
+.wholesale-promo{
+    position: relative;
+    z-index: 2;
+    padding: vw(80px) 0;
+
+    @include HD {
+        padding: vwh(60px) 0;
+    }
+    @include Tablet {
+        padding: vwt(40px) 0;
+    }
+    @include Mobile {
+        padding: vwm(40px) 0;
+    }
+
+    &__content {
+        position: relative;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: vw(32px);
+        overflow: hidden;
+        @include spacing(border-radius, 20px);
+        background: var(--Color1-Dark, #B20909);
+
+        @include HD {
+            gap: 0;
+        }
+        @include Tablet {
+            flex-direction: column;
+            gap: vwt(20px);
+        }
+        @include Mobile {
+            gap: vwm(20px);
+        }
+    }
+
+    &__leftside {
+        padding: vw(60px) vw(40px) vw(60px) vw(60px);
+
+        @include HD {
+            padding: vwh(40px);
+        }
+        @include Tablet {
+            padding: vwt(24px) vwt(20px);
+            width: 100%;
+        }
+        @include Mobile {
+            padding: vwm(24px) vwm(20px);
+        }
+    }
+
+    &__block {
+        background: var(--Gray-White, #FFF);
+        @include spacing(border-radius, 12px);
+        padding: vw(40px);
+        width: vw(652px);
+
+        @include HD {
+            padding: vwh(32px);
+            width: vwh(528px);
+        }
+        @include Tablet {
+            padding: vwt(24px) vwt(20px);
+            max-width: none;
+            width: 100%;
+        }
+        @include Mobile {
+            padding: vwm(24px) vwm(20px);
+        }
+
+        &--top {
+            display: flex;
+            flex-direction: column;
+            @include spacing(gap, 12px);
+            padding-right: vw(40px);
+
+            @include HD {
+                padding-right: 0;
+            }
+        }
+
+        &--line {
+            background: var(--Gray-Light, #DED7CE);
+            @include spacing(height, 1px);
+        }
+
+        &--bottom {
+            display: flex;
+            align-items: center;
+            @include spacing(gap, 20px);
+            @include spacing(margin-top, 40px);
+
+            @include Mobile {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            &.social__wt{
+                @include spacing(border-radius, 8px);
+                background: var(--Button-Secondary-Main-Static, #F7F2EB);
+            }
+        }
+    }
+
+    &__title {
+        color: var(--Text-Icon-Gray-Black, #0D0C0B);
+        @include H3;
+        text-transform: uppercase;
+
+        span{
+            color: var(--Text-Icon-Color1-Darker, #990808);
+        }
+    }
+
+    &__subtitle {
+        color: var(--Text-Icon-Gray-Dark, #454443);
+        @include T2;
+
+        span {
+            font-weight: 700;
+        }
+    }
+
+    &__personal {
+        color: var(--Text-Icon-Gray-Dark, #454443);
+        @include T2;
+        font-style: italic;
+
+        span {
+            font-weight: 700;
+        }
+    }
+
+    &__btn {
+        padding: vw(13.5px) vw(20px);
+        color: var(--Text-Icon-Gray-White, #FFF);
+        @include T3-B;
+
+        @include HD {
+            padding: vwh(13.5px) vwh(20px);
+        }
+        @include Tablet {
+            padding: vwt(13.5px) vwt(20px);
+        }
+        @include Mobile {
+            min-width: 100%;
+            padding: vwm(13.5px) vwm(20px);
+        }
+    }
+
+    &__image-block {
+        width: 50%;
+
+        @include HD {
+
+        }
+        @include Tablet {
+            width: 100%;
+            height: vwt(475px);
+        }
+        @include Mobile {
+            height: vwm(263px);
+        }
+    }
+
+    &__image {
+        width: vw(752px);
+        height: vw(477px);
+
+        @include HD {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: vwh(550px);
+            height: vwh(310px);
+        }
+        @include Tablet {
+            min-width: 100%;
+            width: vwt(712px);
+            height: vwt(475px);
+            object-fit: cover;
+        }
+        @include Mobile {
+            width: vwm(350px);
+            height: vwm(263px);
+        }
+    }
+
+    &__social{
+        position: relative;
+        @include spacing(margin-left, 20px);
+        @include spacing(border-radius, 8px);
+
+        &::before{
+            content: '';
+            position: absolute;
+            top: 0;
+            height: 100%;
+            @include spacing(left, -20px);
+            @include spacing(width, 1px);
+            background-color:  var(--Gray-Light, #DED7CE);
+
+            @include Mobile {
+                left: 0;
+                width: 0;
+            }
+        }
+
+        @include Mobile {
+            margin-left: 0;
+            display: inline-flex;
+        }
+
+        &-content{
+            display: flex;
+            align-items: center;
+            @include spacing(gap, 20px);
+
+            @include Mobile {
+                gap: vwm(8px);
+            }
+        }
+    }
+
+    &__tel{
+        @include transition-primary;
+        @include spacing(border-radius, 8px);
+
+        a {
+            color: var(--Text-Icon-Color1-Dark, #B20909);
+            text-align: right;
+            @include H3;
+            text-transform: uppercase;
+            white-space: nowrap;
+
+            @include HD {
+                @include H5;
+            }
+
+            @media (any-hover: hover) {
+                &:hover {
+                    color: var(--Text-Icon-Color1-Main);
+                }
+            }
+
+            &:active {
+                color: var(--Text-Icon-Color1-Darker);
+            }
+
+            @include Mobile {
+                padding: vwm(16px) vwm(14px);
+                border-radius: vwm(8px);
+                background:  var(--Tab-Primary-Main-Static, #F7F2EB);
+
+                @media (hover: hover) and (pointer: fine) {
+                    &:hover {
+                        cursor: pointer;
+                        background: var(--Color1-Lighter);
+                    }
+                }
+
+                a {
+                    color: var(--Text-Icon-Gray-Dark, #454443);
+                }
+            }
+        }
+    }
+}
+.wholesale-promo__tel a{
+
+    @include Mobile{
+        max-height: vwm(48px);
+
+        &:active {
+            background: var(--Color1-Light);
+        }
+    }
+}

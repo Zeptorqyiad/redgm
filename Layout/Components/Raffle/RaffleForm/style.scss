@@ -1,0 +1,182 @@
+.raffle-form {
+    @include spacing(margin-bottom, 40px);
+
+    &__container {
+        position: relative;
+        @include spacing(width, 740px, 740px);
+        margin: 0 auto;
+        z-index: 10;
+
+        @include Tablet {
+            width: 100%;
+            margin-inline: vwt(28px);
+            max-width: vwt(712px);
+        }
+        @include Mobile {
+            margin-inline: vwm(12px);
+            max-width: vwm(350px);
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        background: var(--Gray-White);
+        border: vw(1px) solid var(--Gray-Light);
+        @include spacing(padding, 32px, 32px);
+        @include spacing(border-radius, 12px);
+
+        @include HD {
+            border-width: vwh(1px);
+        }
+        @include Tablet {
+            border-width: vwt(1px);
+            padding: vwt(24px) vwt(20px) vwt(20px) vwt(20px);
+        }
+        @include Mobile {
+            border-width: vwm(1px);
+            padding: vwm(24px) vwm(20px) vwm(20px) vwm(20px);
+        }
+
+        &--title {
+            @include H3;
+            color: var(--Gray-Black);
+            @include spacing(margin-bottom, 12px);
+        }
+
+        &--subtitle {
+            @include T2;
+            color: var(--Gray-Dark);
+            @include spacing(margin-bottom, 12px);
+
+            span {
+                @include T2-B;
+            }
+        }
+    }
+
+    &__form {
+        @include spacing(margin-top, 20px, 20px, 12px, 12px);
+
+        &--warn {
+            @include spacing(margin-block, 20px, 20px, 12px, 12px);
+            @include spacing(padding-block, 9.5px);
+            @include spacing(padding-inline, 16px);
+            @include spacing(border-radius, 8px);
+            width: 100%;
+            background: var(--Color1-Lighter);
+            @include T3-B;
+            color: var(--Gray-Dark);
+            text-align: center;
+            user-select: none;
+        }
+    }
+
+    &__inputs {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 10px);
+
+        &--word {
+            input {
+                text-transform: uppercase;
+            }
+        }
+    }
+
+    &__order {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        @include spacing(gap, 4px);
+
+        span {
+            @include T4;
+            color: var(--Gray-Medium);
+            @include spacing(padding-top, 10px);
+
+            @include Mobile {
+                padding-top: 0;
+            }
+        }
+
+        & .text-input__label {
+            @include T4;
+            color: var(--Gray-Darker);
+
+            @include Mobile {
+                display: none;
+            }
+        }
+
+        &--mob-label {
+            display: none;
+            @include T4;
+            color: var(--Gray-Darker);
+
+            @include Mobile {
+                display: block;
+            }
+        }
+
+        & .text-input {
+            flex: 1;
+        }
+    }
+
+    &__phone {
+
+        & .text-input__label {
+            @include T4;
+            color: var(--Gray-Darker);
+
+            span {
+                @include T4-B;
+            }
+        }
+    }
+
+    &__bottom {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+
+        & .btn {
+            width: 100%;
+        }
+    }
+    
+    &__sms {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+
+        &--title {
+            @include T2-B;
+            color: var(--Gray-Dark);
+        }
+        
+        &-inputs {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            @include spacing(gap, 12px);
+
+            &--tooltip {
+            }
+        }
+        
+        &-input {}
+        
+        &-notification {
+            text-align: center;
+            color: var(--Other-Status-Succes-Dark);
+            @include T4;
+        }
+
+        &-button {
+            width: 100%;
+            @include spacing(margin-bottom, 20px, 20px, 12px, 12px);
+        }
+    }
+}

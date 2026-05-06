@@ -1,0 +1,414 @@
+.firstscreen-main {
+    &__container {
+        padding: 0 vw(12px) vw(12px) vw(12px);
+
+        @include HD {
+            padding: 0 vwh(12px) vwh(12px) vwh(12px);
+        }
+        @include Tablet {
+            padding: 0 vwt(12px) vwt(0) vwt(12px);
+        }
+        @include Mobile {
+            padding: 0 vwm(12px) vwm(0) vwm(12px);
+        }
+    }
+
+    &__content {
+        @include border-l;
+        @include transition-hero;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        overflow: hidden;
+        height: vw(862px);
+        padding: vw(40px);
+
+        @include HD {
+            height: vwh(588px);
+            padding: vwh(32px);
+        }
+        @include Tablet {
+            height: vwt(404px);
+            padding: vwt(20px) vwt(0) vwt(16px) vwt(16px);
+            justify-content: space-between;
+        }
+        @include Mobile {
+            height: vwm(580px);
+            padding: vwm(20px) vwm(16px) vwm(16px) vwm(16px);
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            opacity: 0.6;
+            z-index: 2;
+            background: linear-gradient(180deg, rgba(13, 12, 11, 0) 70%, #0d0c0b 85%);
+            pointer-events: none;
+        }
+    }
+
+    &__bg-front {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+    }
+
+    &__block-bg {
+        @include border-l;
+        object-fit: cover;
+        position: absolute;
+        width: 100%;
+        height: vw(872px);
+        bottom: 0;
+        left: 0;
+        pointer-events: none;
+
+        @include HD {
+            height: vwh(608px);
+        }
+        @include Tablet {
+            height: vwt(404px);
+        }
+        @include Mobile {
+            height: vwm(580px);
+        }
+    }
+
+    &__content-top {
+        @include transition-hero;
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        z-index: 10;
+        margin-bottom: vw(28px);
+        max-width: 70%;
+
+        @include HD {
+            margin-bottom: vwh(12px);
+            max-width: vwh(900px);
+        }
+        @include Tablet {
+            margin-bottom: 0;
+            max-width: vwt(575px);
+        }
+        @include Mobile {
+            max-width: 100%;
+        }
+    }
+
+    &__title {
+        @include Hero;
+        margin-top: vw(10px);
+        text-transform: uppercase;
+        color: var(--Color1-Darker);
+
+        @include HD {
+            margin-top: 0;
+            font-size: vwh(62px);
+        }
+        @include Tablet {
+            font-size: vwt(52px);
+        }
+        @include Mobile {
+            margin-top: 0;
+            font-size: vwm(42px);
+        }
+
+        &-accent {
+            color: var(--Gray-White);
+        }
+    }
+
+    &__promo {
+        position: absolute;
+        top: vw(40px);
+        right: vw(40px);
+
+        @include HD {
+            top: vw(20px);
+            right: vw(20px);
+        }
+        @include Tablet {
+            display: none;
+        }
+    }
+
+    &__content-delivery {
+        z-index: 10;
+        display: flex;
+        width: 40%;
+        border-radius: vw(12px);
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(vw(32px));
+        padding: vw(28px);
+        gap: vw(32px);
+
+        @include HD {
+            width: vwh(567px);
+            border-radius: vwh(12px);
+            backdrop-filter: blur(vwh(32px));
+            padding: vwh(16px);
+            gap: vwh(32px);
+        }
+        @include Tablet {
+            width: vwt(580px);
+            border-radius: vwt(12px);
+            backdrop-filter: blur(vwt(32px));
+            padding: vwt(16px);
+            gap: vwt(32px);
+        }
+        @include Mobile {
+            min-width: 100%;
+            border-radius: vwm(12px);
+            backdrop-filter: blur(vwm(32px));
+            padding: vwm(16px);
+            gap: vwm(16px);
+            flex-direction: column;
+        }
+    }
+
+    &__content-bottom {
+        display: flex;
+        gap: vw(1px);
+        margin-top: auto;
+        align-items: flex-end;
+
+        @include HD {
+            gap: vwh(1px);
+        }
+        @include Tablet {
+            display: none;
+            visibility: hidden;
+        }
+        @include Mobile {
+
+        }
+    }
+}
+
+.delivery {
+    &__desc{
+        display: flex;
+        flex-direction: column;
+        gap: vw(12px);
+        width: vw(459px);
+
+        @include HD {
+            gap: vwh(12px);
+            width: vwh(290px);
+        }
+        @include Tablet {
+            gap: vwt(12px);
+            width: vwt(303px);
+        }
+        @include Mobile {
+            gap: vwm(12px);
+            width: 100%;
+        }
+
+        p{
+            @include T1;
+            color: rgb(255, 255, 255);
+            text-align: left;
+
+            @include HD {
+                @include T3;
+            }
+        }
+
+        ul > li {
+            @include T2;
+            color: rgb(255, 255, 255);
+            text-align: left;
+            padding-left: vw(20px);
+            position: relative;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+
+            @include HD {
+                padding-left: vwh(20px);
+                @include T4;
+            }
+            @include Tablet {
+                padding-left: vwt(20px);
+            }
+            @include Mobile {
+                padding-left: vwm(20px);
+            }
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: vw(6px);
+                left: 0;
+                width: vw(12px);
+                height: vw(12px);
+                background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='12.000000' height='12.067627' viewBox='0 0 12 12.0676' fill='none' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3e%3cdefs%3e%3cfilter id='filter_6702_20441_dd' x='3.540039' y='0.000000' width='8.329102' height='8.382019' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3e%3cfeFlood flood-opacity='0' result='BackgroundImageFix'/%3e%3cfeBlend mode='normal' in='SourceGraphic' in2='BackgroundImageFix' result='shape'/%3e%3cfeGaussianBlur stdDeviation='0.695652' result='effect_layerBlur_1'/%3e%3c/filter%3e%3clinearGradient x1='7.846151' y1='1.175319' x2='3.692308' y2='11.329166' id='paint_linear_6702_20440_0' gradientUnits='userSpaceOnUse'%3e%3cstop stop-color='%23E9530D' stop-opacity='0.800000'/%3e%3cstop offset='1.000000' stop-color='%23D90B0B'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle id='Ellipse 8' cx='6.000000' cy='6.067627' r='6.000000' fill='url(%23paint_linear_6702_20440_0)' fill-opacity='1.000000'/%3e%3cg filter='url(%23filter_6702_20441_dd)'%3e%3cellipse id='Ellipse 9' rx='2.412652' ry='1.708961' transform='matrix(0.693486 0.72047 -0.72047 0.693486 7.70459 4.19098)' fill='%23FFFFFF' fill-opacity='0.730000'/%3e%3c/g%3e%3c/svg%3e ");
+                background-repeat: no-repeat;
+                background-size: 100%;
+                background-position: center;
+
+                @include HD {
+                    top: vwh(2px);
+                    width: vwh(12px);
+                    height: vwh(12px);
+                }
+                @include Tablet {
+                    top: vwt(3px);
+                    width: vwt(12px);
+                    height: vwt(12px);
+                }
+                @include Mobile {
+                    top: vwm(2.5px);
+                    width: vwm(12px);
+                    height: vwm(12px);
+                }
+            }
+
+            &:not(:last-child) {
+                margin-bottom: vw(6px);
+
+                @include HD {
+                    margin-bottom: vwh(6px);
+                }
+                @include Tablet {
+                    margin-bottom: vwt(6px);
+                }
+                @include Mobile {
+                    margin-bottom: vwm(6px);
+                }
+            }
+        }
+    }
+
+    &__line{
+        height: 100%;
+        width: vw(1px);
+        background: var(--Gray-Medium);
+
+        @include HD {
+            width: vwh(1px);
+        }
+        @include Tablet {
+            width: vwt(1px);
+        }
+        @include Mobile {
+            height: vwm(1px);
+            min-width: 100%;
+        }
+    }
+
+    &__price{
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: vw(12px);
+        padding: vw(38px) vw(12px) vw(12px) vw(12px);
+        border-radius: vw(12px);
+        background: var(--Gray-Lighter);
+        width: vw(180px);
+
+        @include HD {
+            gap: vwh(12px);
+            padding: vwh(12px);
+            border-radius: vwh(12px);
+            width: vwh(180px);
+        }
+        @include Tablet {
+            gap: vwt(12px);
+            padding: vwt(12px);
+            border-radius: vwt(12px);
+            width: vwt(180px);
+        }
+        @include Mobile {
+            gap: vwm(12px);
+            padding: vwm(12px);
+            border-radius: vwm(12px);
+            min-width: 100%;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            z-index: 9;
+            top: vw(12px);
+            right: vw(12px);
+            width: vw(32px);
+            height: vw(39px);
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='35.756348' height='42.449768' viewBox='0 0 35.7563 42.4498' fill='none' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3e%3cdefs/%3e%3cpath id='Icon' d='M7.88 35.75C5.12 34.74 3.74 34.24 2.88 33.32C2.12 32.51 1.64 31.48 1.51 30.38C1.35 29.13 1.85 27.75 2.86 24.98L9.08 7.88C10.09 5.12 10.59 3.74 11.52 2.88C12.33 2.12 13.36 1.64 14.46 1.51C15.71 1.35 17.09 1.85 19.85 2.86L25.13 4.78C26.34 5.22 26.94 5.44 27.46 5.78C27.92 6.09 28.33 6.46 28.67 6.89C29.06 7.38 29.33 7.96 29.87 9.13L33.21 16.28C33.75 17.44 34.02 18.02 34.15 18.63C34.26 19.17 34.28 19.73 34.22 20.27C34.15 20.89 33.93 21.49 33.49 22.7L29.17 34.56C28.17 37.32 27.66 38.7 26.74 39.56C25.93 40.32 24.9 40.8 23.8 40.93C22.55 41.09 21.17 40.59 18.41 39.58L7.88 35.75ZM28.24 6.42L25.77 13.21C25.43 14.13 25.27 14.59 25.32 15.01C25.36 15.37 25.52 15.72 25.77 15.99C26.06 16.29 26.52 16.46 27.44 16.8L34.23 19.27' stroke='%23DED7CE' stroke-opacity='1.000000' stroke-width='3.000000' stroke-linejoin='round' stroke-linecap='round'/%3e%3c/svg%3e ");
+            background-repeat: no-repeat;
+            background-size: 100%;
+            background-position: right top;
+
+            @include HD {
+                top: vwh(12px);
+                right: vwh(12px);
+                width: vwh(32px);
+                height: vwh(39px);
+            }
+            @include Tablet {
+                top: vwt(12px);
+                right: vwt(12px);
+                width: vwt(32px);
+                height: vwt(39px);
+            }
+            @include Mobile {
+                top: vwm(12px);
+                right: vwm(12px);
+                width: vwm(32px);
+                height: vwm(39px);
+            }
+        }
+
+        &-text{
+            @include T4;
+            color: var(--Text-Icon-Gray-Dark);
+            text-align: left;
+            position: relative;
+            z-index: 10;
+        }
+
+        &-button{
+            padding: vw(9.5px) vw(16px);
+
+            @include HD {
+                padding: vwh(9.5px) vwh(16px);
+            }
+            @include Tablet {
+                padding: vwt(9.5px) vwt(16px);
+            }
+            @include Mobile {
+                padding: vwm(9.5px) vwm(16px);
+            }
+        }
+
+    }
+}
+
+#lottie-animation {
+    position: absolute;
+    right: vw(40px);
+    width: vw(240px);
+    height: vw(130px);
+
+    @include HD {
+        right: vwh(40px);
+        width: vwh(200px);
+        height: vwh(106px);
+    }
+    @include Tablet {
+        display: none;
+    }
+}
+

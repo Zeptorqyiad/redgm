@@ -1,0 +1,111 @@
+.other-product-category {
+    @include spacing(padding, 40px);
+    @include spacing(border-radius, 12px);
+    border: vw(1px) solid var(--Gray-Light);
+    @include spacing(gap, 40px);
+    background: var(--Gray-White);
+    display: flex;
+    flex-direction: row;
+    transition: background 0.3s ease;
+    will-change: background;
+
+    @include HD {
+        border: vwh(1px) solid var(--Gray-Light);
+    }
+    @include Tablet {
+        @include spacing(padding, 20px);
+        flex-direction: column-reverse;
+        @include spacing(gap, 20px);
+        border: vwt(1px) solid var(--Gray-Light);
+    }
+    @include Mobile {
+        border: vwm(1px) solid var(--Gray-Light);
+    }
+
+    &.press {
+        background: var(--Color1-Lighter);
+    }
+
+    &__ls {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        align-items: flex-start;
+        @include spacing(gap, 12px);
+
+        &--title {
+            @include H4;
+            color: var(--Text-Icon-Gray-Darker);
+            text-transform: uppercase;
+            transition: color 0.3s;
+            will-change: color;
+            display: flex;
+            align-items: center;
+            @include spacing(gap, 8px);
+
+            svg {
+                @include icon(24px);
+                transition: transform 0.3s;
+                will-change: transform;
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    color: var(--Text-Icon-Color1-Main);
+
+                    svg {
+                        color: var(--Text-Icon-Color1-Main);
+                        transform: rotate(45deg);
+                    }
+                }
+            }
+
+            &:active {
+                color: var(--Text-Icon-Color1-Darker);
+
+                svg {
+                    color: var(--Text-Icon-Color1-Darker);
+                }
+            }
+        }
+
+        &--subcategory {
+            display: flex;
+            flex-direction: column;
+            @include spacing(gap, 4px);
+            width: 100%;
+
+            a {
+                display: block;
+                @include T3-B;
+                color: var(--Text-Icon-Gray-Dark);
+                @include spacing(padding, 8px);
+                background: transparent;
+                @include spacing(border-radius, 8px);
+
+                @media (hover: hover) and (pointer: fine) {
+                    &:hover {
+                        background: var(--Tab-Secondary-Main-Hover);
+                        color: var(--Text-Icon-Color1-Main);
+                    }
+                }
+
+                &:active {
+                    background: transparent;
+                    color: var(--Text-Icon-Color1-Darker);
+                }
+            }
+        }
+    }
+
+    &__rs {
+        img {
+            @include icon(120px);
+            object-fit: contain;
+
+            @include Tablet {
+                @include icon(100px);
+            }
+        }
+    }
+}

@@ -1,0 +1,149 @@
+.media-content {
+
+    &__container{
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__header {
+        display: flex;
+        flex-direction: column;
+        align-content: flex-start;
+        @include spacing(padding-top, 20px);
+        width: 100%;
+
+        @include Tablet {
+            @include spacing(margin-bottom, 20px);
+        }
+
+        &--title{
+            @include H2;
+            color: var(--Text-Icon-Gray-Black);
+            text-transform: uppercase;
+            @include spacing(margin-bottom, 12px);
+            max-width: vw(700px);
+
+            @include HD {
+                max-width: vwh(700px);
+            }
+            @include Tablet {
+                max-width: vwt(350px);
+            }
+            @include Mobile {
+                max-width: unset;
+                width: 100%;
+            }
+        }
+
+        &--subtitle {
+            @include T1;
+            color: var(--Text-Icon-Gray-Dark);
+            max-width: vw(700px);
+
+            @include HD {
+                @include T2;
+                max-width: vwh(700px);
+            }
+            @include Tablet{
+                max-width: vwt(350px);
+            }
+            @include Mobile{
+                max-width: unset;
+                width: 100%;
+            }
+        }
+    }
+
+    &__section {
+        display: flex;
+        flex-direction: row;
+        gap: vw(120px);
+        padding-top: vw(20px);
+        @include spacing(padding-bottom, 80px);
+
+        @include HD {
+            gap: vwh(40px);
+            padding-top: vwh(20px);
+        }
+        @include Tablet {
+            padding-top: 0;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        & .modal-filter__btn {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+
+            @include Tablet {
+                display: flex;
+                opacity: 1;
+                visibility: visible;
+                padding: vwt(8px) vwt(16px) vwt(8px) vwt(12px);
+                width: vwt(480px);
+            }
+            @include Mobile {
+                padding: vwm(8px) vwm(16px) vwm(8px) vwm(12px);
+                width: 100%;
+            }
+        }
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        width: vw(700px);
+
+        @include HD {
+            width: vwh(628px);
+        }
+        @include Tablet {
+            width: vwt(480px);
+        }
+        @include Mobile {
+            width: 100%;
+        }
+    }
+
+    &__item {
+        padding-bottom: vw(40px);
+        border-bottom: vw(1px) solid var(--Gray-Medium);
+
+        &:not(:first-child) {
+            @include spacing(padding-top, 40px);
+        }
+
+        @include HD {
+            padding-bottom: vwh(32px);
+        }
+        @include Tablet {
+            padding-bottom: vwt(32px);
+        }
+        @include Mobile {
+            padding-bottom: vwm(32px);
+        }
+    }
+
+    &__article {
+
+        @include Mobile {
+            min-width: 100%;
+        }
+
+        .pagination {
+            @include spacing(padding-bottom, 40px);
+            border-bottom: vw(1px) solid var(--Gray-Medium);
+
+            @include HD {
+                border-bottom: vwh(1px) solid var(--Gray-Medium);
+            }
+            @include Tablet {
+                border-bottom: vwt(1px) solid var(--Gray-Medium);
+            }
+            @include Mobile {
+                border-bottom: vwm(1px) solid var(--Gray-Medium);
+            }
+        }
+    }
+}

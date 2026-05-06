@@ -1,0 +1,51 @@
+.about-info {
+  @include bg;
+  position: absolute;
+  padding: vw(8px) vw(16px) vw(8px) vw(8px);
+  display: flex;
+  align-items: center;
+  gap: vw(8px);
+
+  @include HD {
+    padding: vwh(8px) vwh(16px) vwh(8px) vwh(8px);
+    gap: vwh(8px);
+  }
+
+  @include Tablet {
+    width: calc(100% - #{vwt(24px)});
+    padding: vwt(8px) vwt(16px) vwt(8px) vwt(8px);
+    gap: vwt(8px);
+  }
+
+  @include Mobile {
+    width: calc(100% - #{vwm(24px)});
+    padding: vwm(8px) vwm(16px) vwm(8px) vwm(8px);
+    gap: vwm(8px);
+  }
+
+  span {
+    @include T2;
+    color: var(--Gray-Dark);
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: vw(24px);
+    height: vw(24px);
+
+    @include HD {
+      width: vwh(24px);
+      height: vwh(24px);
+    }
+
+    @include Tablet {
+      width: vwt(24px);
+      height: vwt(24px);
+    }
+
+    @include Mobile {
+      width: vwm(24px);
+      height: vwm(24px);
+    }
+  }
+}

@@ -1,0 +1,62 @@
+.percent-item {
+  display: flex;
+  flex-direction: column;
+  width: vw(100px);
+  text-align: left;
+
+  @include HD {
+    width: vwh(100px);
+  }
+
+  @include Tablet {
+    width: vwt(90px);
+  }
+
+  @include Mobile {
+    width: vwm(90px);
+  }
+
+  &__percent {
+    @include H3;
+    padding-bottom: vw(8px);
+    color: var(--Text-Icon-Color1-Darker);
+    text-transform: uppercase;
+    border-bottom: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+
+    @include HD {
+      padding-bottom: vwh(8px);
+      border-bottom: max(#{vwh(1px), 1px}) solid var(--Gray-Light);
+    }
+
+    @include Tablet {
+      padding-bottom: vwt(8px);
+      border-bottom: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+    }
+
+    @include Mobile {
+      padding-bottom: vwm(8px);
+      border-bottom: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+    }
+  }
+
+  &__title {
+    @include H5;
+    padding-top: vw(8px);
+    color: var(--Gray-Medium);
+    font-weight: 600;
+    text-transform: uppercase;
+
+    @include HD {
+      padding-top: vwh(8px);
+    }
+
+    @include Tablet {
+      padding-top: vwt(8px);
+    }
+
+    @include Mobile {
+      padding-top: vwm(8px);
+    }
+
+  }
+}

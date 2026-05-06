@@ -1,0 +1,8 @@
+.promo-mobile {
+    display: none;
+
+    @include Mobile {
+        display: block;
+        padding-bottom: vwm(20px);
+    }
+}

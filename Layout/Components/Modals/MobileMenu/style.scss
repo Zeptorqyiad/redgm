@@ -1,0 +1,296 @@
+.modal-menu {
+    display: none;
+    @include transition-primary;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    overflow: auto;
+    z-index: 15;
+
+    @include Tablet {
+        display: block;
+    }
+
+    &__close.button-close {
+        @include Tablet {
+            position: static;
+        }
+    }
+
+    &__wrap {
+        @include transition-primary;
+        position: absolute;
+        top: 0;
+        right: -100%;
+        padding: vw(8px) vw(12px) vw(20px);
+        width: 100%;
+        height: 100%;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        background-color: var(--Gray-Lighter);
+        overflow: auto;
+
+        @include Tablet {
+            padding: vwt(8px) vwt(12px) vwt(20px);
+        }
+
+        @include Mobile {
+            padding: vwm(8px) vwm(12px) vwm(20px);
+            width: 100%;
+            height: 100vh;
+        }
+    }
+
+    &__wrap.opened {
+
+        @include Tablet {
+            right: 0;
+        }
+
+        @include Mobile {
+            right: 0;
+        }
+    }
+
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: vw(20px);
+
+        @include Tablet {
+            margin-bottom: vwt(20px);
+        }
+
+        @include Mobile {
+            margin-bottom: vwm(20px);
+        }
+    }
+
+    &__title {
+        @include H2;
+        padding-bottom: vw(12px);
+        margin-bottom: vw(12px);
+        width: 100%;
+        color: var(--Gray-Black);
+        text-align: left;
+        text-transform: uppercase;
+        border-bottom: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+
+        @include Tablet {
+            padding-bottom: vwt(12px);
+            margin-bottom: vwt(12px);
+            border-bottom: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+        }
+
+        @include Mobile {
+            padding-bottom: vwm(12px);
+            margin-bottom: vwm(12px);
+            border-bottom: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+        }
+    }
+
+    nav {
+        @include Tablet {
+            margin-bottom: vwt(20px);
+        }
+
+        @include Mobile {
+            margin-bottom: vwm(20px);
+        }
+    }
+
+    &__nav {
+        display: flex;
+        flex-direction: column;
+        gap: vw(8px);
+
+        @include Tablet {
+            gap: vwt(8px);
+        }
+
+        @include Mobile {
+            gap: vwt(8px);
+        }
+
+        & .header__nav-item {
+            white-space: nowrap;
+
+            @include Tablet {
+                @include spacing(padding-inline-start, 12px);
+                @include spacing(padding-inline-end, 20px);
+                @include spacing(padding-block, 12px);
+                @include spacing(max-width, 162px);
+                @include spacing(height, 48px);
+            }
+            @include Mobile {
+                max-width: unset;
+                min-width: 100%;
+                justify-content: center;
+            }
+
+            &.production svg {
+                @include spacing(height, 24px);
+                @include spacing(width, 24px);
+                @include spacing(margin-left, 0px);
+            }
+
+            & .header__nav-wrap {
+                @include Tablet {
+                    @include spacing(padding-block-start, 1.5px);
+                    @include spacing(padding-inline-start, 8px);
+                }
+            }
+
+            &:hover .header__nav-headings {
+                @include Tablet {
+                    transform: translateY(vwt(-31px));
+                }
+                @include Mobile {
+                    transform: translateY(vwm(-23px));
+                }
+            }
+        }
+    }
+
+    &__nav-item {
+        @include H4;
+        font-weight: 600;
+        color: var(--Text-Icon-Gray-Dark);
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: vw(8px);
+
+        @include Tablet {
+            gap: vwt(8px);
+        }
+
+        @include Mobile {
+            gap: vwm(8px);
+        }
+
+        a, button {
+            padding: vw(13px) 0;
+            color: var(--Text-Icon-Gray-Dark);
+            text-transform: uppercase;
+            width: 100%;
+            text-align: left;
+
+            @include Tablet {
+                padding: vwt(13px) 0;
+            }
+
+            @include Mobile {
+                padding: vwm(13px) 0;
+            }
+
+            &:active {
+                color: var(--Text-Icon-Color1-Darker);
+            }
+
+            &.active {
+                color: var(--Text-Icon-Color1-Darker);
+            }
+        }
+
+        button {
+            @include transition-primary;
+            position: relative;
+            display: flex;
+            align-items: center;
+
+            .mobile-menu__svg-s {
+                left: 20.5%;
+            }
+
+            svg {
+                @include transition-primary;
+                position: absolute;
+                left: 15%;
+                top: vw(13px);
+                width: vw(16px);
+                height: vw(16px);
+
+                @include Tablet {
+                    top: vwt(13px);
+                    width: vwt(16px);
+                    height: vwt(16px);
+                }
+
+                @include Mobile {
+                    left: 31%;
+                    top: vwm(13px);
+                    width: vwm(16px);
+                    height: vwm(16px);
+                }
+
+                path {
+                    fill: currentColor;
+                }
+            }
+
+            &:active {
+                color: var(--Color1-Darker);
+
+                svg {
+                    left: calc(100% - #{vw(12px)});
+
+                    @include Tablet {
+                        left: calc(100% - #{vwt(12px)});
+                    }
+
+                    @include Mobile {
+                        left: calc(100% - #{vwm(12px)});
+                    }
+                }
+            }
+        }
+
+    }
+
+    &__back {
+        @include H4;
+        font-weight: 600;
+        display: flex;
+        gap: vw(8px);
+        color: var(--Text-Icon-Gray-Medium);
+        text-transform: uppercase;
+
+        @include Tablet {
+            padding: vwt(13px) 0;
+            gap: vwt(8px);
+        }
+
+        @include Mobile {
+            padding: vwm(13px) 0;
+            gap: vwm(8px);
+        }
+
+        svg path {
+            fill: currentColor;
+        }
+    }
+
+    &__contacts {
+        @include Mobile {
+            margin-bottom: vwm(100px);
+        }
+    }
+}
+
+&.open-modal {
+    opacity: 1;
+    visibility: visible;
+}

@@ -1,0 +1,135 @@
+.process-tab {
+  @include transition-primary;
+  display: grid;
+  width: 100%;
+  align-items: start;
+  cursor: pointer;
+  border: none;
+
+  &:active {
+    border: none;
+
+    .process-tab__top,
+    .process-tab__body {
+      background-color: var(--Gray-Light);
+    }
+
+    .process-tab__title {
+      color: var(--Text-Icon-Color1-Dark);
+    }
+
+  }
+
+  &__top {
+    @include bg;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    gap: vw(20px);
+
+    @include HD {
+      gap: vwh(20px);
+    }
+
+    @include Tablet {
+      padding: vwt(20px);
+      gap: vwh(20px);
+    }
+
+    @include Mobile {
+      padding: vwm(20px);
+      gap: vwm(20px);
+    }
+  }
+
+  &__title {
+    @include H3;
+    text-transform: uppercase;
+    color: var(--Text-Icon-Gray-Black);
+  }
+
+  &__toggle {
+    cursor: pointer;
+    flex-shrink: 0;
+    @include transition-primary;
+    transform-style: preserve-3d;
+    margin-left: auto;
+
+    svg {
+      stroke: var(--Gray-Dark);
+      fill: transparent;
+      width: vw(24px);
+      height: vw(24px);
+
+      @include HD {
+        width: vwh(24px);
+        height: vwh(24px);
+      }
+
+      @include Tablet {
+        width: vwt(24px);
+        height: vwt(24px);
+      }
+
+      @include Mobile {
+        width: vwm(24px);
+        height: vwm(24px);
+      }
+    }
+  }
+
+  &__body {
+    @include transition-primary;
+    @include T2;
+    @include bg;
+    box-sizing: content-box;
+    display: grid;
+    color: var(--Text-Icon-Gray-Dark);
+    max-height: 0;
+    overflow: hidden;
+    margin-top: 0;
+    opacity: 0;
+
+    @include Tablet {
+      padding: 0 vwt(20px);
+    }
+
+    @include Mobile {
+      padding: 0 vwm(20px);
+    }
+  }
+
+  &__num {
+    @include H3;
+    color: var(--Color1-Light);
+    text-transform: uppercase;
+  }
+
+  &__text {
+    margin-top: vw(20px);
+
+    @include HD {
+      margin-top: vwh(20px);
+    }
+
+    @include Tablet {
+      margin-top: vwt(20px);
+    }
+
+    @include Mobile {
+      margin-top: vwm(20px);
+    }
+  }
+
+  &_active {
+    .process-tab__body {
+      grid-template-rows: min-content 1fr;
+      opacity: 1;
+    }
+
+    .process-tab__toggle {
+      transform: rotateX(180deg);
+    }
+  }
+}

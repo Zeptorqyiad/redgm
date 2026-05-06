@@ -1,0 +1,160 @@
+.socials {
+  display: flex;
+  gap: vw(8px);
+
+  @include HD {
+    gap: vwh(8px);
+  }
+
+  @include Tablet {
+    gap: vwt(8px);
+  }
+
+  @include Mobile {
+    gap: vwm(8px);
+  }
+
+  &-light {
+    @include transition-primary;
+    background-color: var(--Gray-Lighter);
+
+    @media (any-hover: hover) {
+      &:hover {
+        background-color: var(--Color1-Lighter);
+
+        svg path {
+          fill: var(--Color1-Darker);
+        }
+      }
+    }
+
+    &:active {
+      background-color: var(--Color1-Light);
+
+      svg path {
+        fill: var(--Color1-Darker);
+      }
+    }
+  }
+
+  &-white {
+    @include transition-primary;
+    background-color: var(--Gray-White);
+
+    @media (any-hover: hover) {
+      &:hover {
+        background-color: var(--Color1-Lighter);
+
+        svg path {
+          fill: var(--Color1-Darker);
+        }
+
+        &__ig svg circle {
+          @include transition-primary;
+          stroke: var(--Color1-Darker);
+        }
+      }
+    }
+
+    &:active {
+      background-color: var(--Color1-Light);
+
+      svg path {
+        fill: var(--Color1-Darker);
+      }
+    }
+
+  }
+
+  &__ig.socials-white svg circle {
+    @include transition-primary;
+    stroke: var(--Gray-White);
+  }
+
+  &-dark {
+    @include transition-primary;
+    background-color: var(--Gray-Dark);
+
+    @media (any-hover: hover) {
+      &:hover {
+        background-color: var(--Gray-Medium);
+
+        svg path {
+          fill: var(--Color1-Darker);
+        }
+      }
+    }
+
+    &:active {
+      background-color: var(--Gray-Darker);
+
+      svg path {
+        fill: var(--Color1-Dark);
+      }
+    }
+  }
+
+  &__link {
+    @include border-m;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: vw(48px);
+    height: vw(48px);
+
+    @include HD {
+      width: vwh(40px);
+      height: vwh(40px);
+    }
+
+    @include Tablet {
+      width: vwt(48px);
+      height: vwt(48px);
+    }
+
+    @include Mobile {
+      width: vwm(48px);
+      height: vwm(48px);
+    }
+
+    svg {
+      width: vw(48px);
+      height: vw(48px);
+
+      @include HD {
+        width: vwh(48px);
+        height: vwh(48px);
+      }
+
+      @include Tablet {
+        width: vwt(48px);
+        height: vwt(48px);
+      }
+
+      @include Mobile {
+        width: vwm(48px);
+        height: vwm(48px);
+      }
+    }
+
+    svg path,
+    svg circle,
+    svg rect {
+      @include transition-primary;
+    }
+  }
+
+  &__tg path {
+    fill: var(--Other-Social-Tg);
+  }
+
+  &__wt path {
+    fill: var(--Other-Social-Wt);
+  }
+
+  &__ig svg:hover stop {
+    stop-color: var(--Color1-Darker);
+  }
+}
+
+

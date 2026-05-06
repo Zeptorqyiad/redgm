@@ -1,0 +1,11 @@
+.media-post__view {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    @include spacing(gap, 8px);
+
+    span {
+        @include T3-B;
+        color: var(--Gray-Medium);
+    }
+}

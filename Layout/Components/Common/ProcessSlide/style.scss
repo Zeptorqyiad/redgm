@@ -1,0 +1,49 @@
+.process-slide {
+  @include border-l;
+
+  img {
+    @include border-l;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+
+    @include Tablet {
+      position: static;
+      margin-bottom: vwt(8px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(8px);
+    }
+  }
+
+  &__info.about-info {
+    bottom: vw(12px);
+    left: vw(12px);
+    max-width: vw(578px);
+
+    @include HD {
+      bottom: vwh(12px);
+      left: vwh(12px);
+      max-width: vwh(578px);
+    }
+
+    @include Tablet {
+
+      position: static;
+      align-items: flex-start;
+      max-width: none;
+      width: 100%;
+    }
+
+    p {
+      @include Tablet {
+        @include T3;
+      }
+    }
+  }
+
+}

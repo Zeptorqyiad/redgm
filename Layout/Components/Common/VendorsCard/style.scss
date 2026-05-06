@@ -1,0 +1,66 @@
+.vendors-card {
+  padding-right: vw(40px);
+  display: flex;
+  flex-direction: column;
+
+  @include HD {
+    padding-right: vwh(32px);
+  }
+
+  @include Tablet {
+    padding-right: vwt(20px);
+  }
+
+  @include Mobile {
+    padding-right: 0;
+  }
+
+  img {
+    margin-bottom: vw(20px);
+    width: vw(48px);
+    height: vw(48px);
+
+    @include HD {
+      margin-bottom: vwh(20px);
+      width: vwh(48px);
+      height: vwh(48px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(20px);
+      width: vwt(40px);
+      height: vwt(40px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(20px);
+      width: vwm(40px);
+      height: vwm(40px);
+    }
+  }
+
+  &__title {
+    @include H4;
+    font-weight: 600;
+    margin-bottom: vw(12px);
+    color: var(--Text-Icon-Gray-Black);
+    text-transform: uppercase;
+
+    @include HD {
+      margin-bottom: vwh(12px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(12px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(12px);
+    }
+  }
+
+  &__text {
+    @include T2;
+    color: var(--Text-Icon-Gray-Dark);
+  }
+}

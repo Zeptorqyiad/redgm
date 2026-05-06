@@ -1,0 +1,175 @@
+.tapbar {
+    @include transition-primary;
+    position: fixed;
+    height: vw(72px);
+    width: 100%;
+    display: none;
+    padding: vw(8px);
+    bottom: -100%;
+    left: 0;
+    z-index: 10;
+
+    @include Tablet {
+        display: flex;
+        justify-content: flex-start;
+        padding: vwt(8px);
+        height: vwt(72px);
+    }
+
+    @include Mobile {
+        padding: vwm(8px);
+        height: vwm(72px);
+    }
+
+    &__content {
+        @include bg;
+        display: flex;
+        @include spacing(padding, 8px);
+        @include spacing(gap, 8px);
+
+        @include Tablet {
+            @include spacing(width, 374px);
+        }
+
+        & .header__nav-item {
+            flex: 1;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+
+            svg {
+                @include icon(18px);
+            }
+
+            & .header__nav-wrap {
+                @include spacing(padding-left, 8px);
+                @include spacing(padding-top, 1px);
+            }
+        }
+    }
+
+    &__callback {
+        @include T3-B;
+        padding: vw(9.5px) vw(16px);
+        color: var(--Gray-White);
+        width: 100%;
+
+        @include Tablet {
+            padding: vwt(9.5px) vwt(16px);
+        }
+
+        @include Mobile {
+            padding: vwm(9.5px) vwm(16px);
+        }
+    }
+
+    &__list {
+        display: flex;
+        gap: vw(8px);
+
+        @include Tablet {
+            gap: vwt(8px);
+        }
+
+        @include Mobile {
+            gap: vwm(8px);
+        }
+    }
+
+    &__item {
+        @include transition-primary;
+        width: vw(40px);
+        height: vw(40px);
+        @include border-m;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--Gray-Lighter);
+
+        @include Tablet {
+            width: vwt(40px);
+            height: vwt(40px);
+        }
+
+        @include Mobile {
+            width: vwm(40px);
+            height: vwm(40px);
+        }
+
+        svg {
+            width: vw(40px);
+            height: vw(40px);
+
+            @include Tablet {
+                width: vwt(40px);
+                height: vwt(40px);
+            }
+
+            @include Mobile {
+                width: vwm(40px);
+                height: vwm(40px);
+            }
+        }
+
+        &-wt {
+            svg path {
+                fill: var(--Other-Social-Wt);
+            }
+        }
+
+        &-tg {
+            svg path {
+                fill: var(--Other-Social-Tg);
+            }
+        }
+
+        &:active {
+            background-color: var(--Button-Secondary-Main-Press);
+
+            &-wt {
+                svg path {
+                    fill: var(--Color1-Darker);
+                }
+            }
+
+            &-tg {
+                svg path {
+                    fill: var(--Color1-Darker);
+                }
+            }
+        }
+
+    }
+
+    &__item:first-child {
+        padding: vw(8px);
+
+        @include Tablet {
+            padding: vwt(8px);
+        }
+
+        @include Mobile {
+            padding: vwm(8px);
+        }
+
+        svg {
+            width: vw(24px);
+            height: vw(24px);
+
+            @include Tablet {
+                width: vwt(24px);
+                height: vwt(24px);
+            }
+
+            @include Mobile {
+                width: vwm(24px);
+                height: vwm(24px);
+            }
+        }
+    }
+
+    &.visible {
+        bottom: 0;
+    }
+
+}

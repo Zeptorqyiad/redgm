@@ -1,0 +1,61 @@
+.search-card {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    width: 100%;
+    @include spacing(padding, 4px);
+    @include border-r(12px);
+    @include spacing(gap, 8px);
+    @include transition((background));
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            .search-card__title {
+                color: var(--Color1-Main);
+            }
+        }
+    }
+
+    &:active {
+        background: var(--Gray-Lighter);
+
+        .search-card__title {
+            color: var(--Color1-Dark);
+        }
+    }
+
+    &.is-focused {
+        outline: solid var(--Color1-Main);
+    }
+
+    &__link {
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        inset: 0;
+        z-index: 2;
+    }
+
+    &__image {
+        overflow: hidden;
+        background: var(--Gray-Lighter);
+        flex-shrink: 0;
+        @include spacing(width, 80px);
+        @include spacing(height, 50px);
+        @include border-r(4px);
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    &__title {
+        color: var(--Gray-Dark);
+        @include T3-B;
+        @include truncate(2);
+        @include transition((color));
+    }
+}

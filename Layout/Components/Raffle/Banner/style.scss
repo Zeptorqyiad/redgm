@@ -1,0 +1,82 @@
+.raffle {
+    @include spacing(padding-top, 40px, 40px, 20px, 20px);
+    @include spacing(margin-bottom, 20px);
+
+    &__container {
+        position: relative;
+        @include spacing(padding, 32px, 32px, 20px, 20px);
+        @include spacing(border-radius, 12px);
+        border: vw(1px) solid var(--Gray-Light);
+        background: var(--Gray-White);
+        @include spacing(width, 740px, 740px);
+        margin: 0 auto;
+        z-index: 10;
+
+        @include HD {
+            border-width: vwh(1px);
+        }
+        @include Tablet {
+            margin-inline: vwt(28px);
+            border-width: vwt(1px);
+            width: 100%;
+            max-width: vwt(712px);
+        }
+        @include Mobile {
+            margin-inline: vwm(12px);
+            border-width: vwm(1px);
+            max-width: vwm(350px);
+        }
+    }
+
+    &__content {
+        &_head {
+            @include spacing(margin-bottom, 12px);
+
+            h3 {
+                @include H3;
+                text-transform: uppercase;
+            }
+
+            &--title {
+                color: var(--Gray-Black);
+            }
+            &--accent {
+                color: var(--Color1-Darker);
+            }
+        }
+
+        &--desc {
+            @include T2;
+            color: var(--Gray-Dark);
+            @include spacing(margin-bottom, 20px, 20px, 12px, 12px);
+        }
+
+        &--buttons {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            @include spacing(gap, 8px);
+
+            a {
+                width: 100%;
+                flex: 1;
+            }
+
+            @include Mobile {
+                flex-direction: column;
+            }
+        }
+        &--time {
+            flex: 1;
+            @include spacing(height, 40px);
+            @include spacing(padding-block, 9.5px);
+            @include spacing(padding-inline, 16px);
+            background: var(--Color1-Lighter);
+            @include spacing(border-radius, 8px);
+            @include T3-B;
+            text-align: center;
+            color: var(--Gray-Dark);
+            width: 100%;
+        }
+    }
+}

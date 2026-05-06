@@ -1,0 +1,67 @@
+.hover-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    &__img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        object-fit: cover;
+        user-select: none;
+        transition: opacity 0.3s;
+
+        &--active {
+            opacity: 1;
+        }
+    }
+
+    &__link {
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        inset: 0;
+        z-index: 10;
+    }
+
+    &__sections {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        z-index: 10;
+    }
+
+    &__section {
+        height: 100%;
+        flex: 1;
+    }
+
+    &__pagination {
+        position: absolute;
+        left: 0;
+        @include spacing(bottom, 8px);
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        z-index: 20;
+        @include spacing(gap, 4px);
+    }
+
+    &__dot {
+        @include spacing(width, 8px);
+        @include spacing(height, 4px);
+        background: var(--Text-Icon-Gray-Medium);
+        transition: width .5s var(--ease-spring), background .2s var(--cubic-bezier);
+        @include spacing(border-radius, 8px);
+
+        &--active {
+            background: var(--Text-Icon-Gray-Dark);
+            @include spacing(width, 16px);
+        }
+    }
+}

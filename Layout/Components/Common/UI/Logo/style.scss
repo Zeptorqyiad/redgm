@@ -1,0 +1,36 @@
+.logo {
+    @include border-l;
+    @include bg;
+    padding: vw(8px);
+    width: vw(72px);
+    height: vw(72px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    @include HD {
+        padding: vwh(8px);
+        width: vwh(64px);
+        height: vwh(64px);
+    }
+
+    @include Tablet {
+        @include spacing(padding, 8px);
+        @include spacing(width, 48px);
+        @include spacing(height, 48px);
+    }
+
+    svg {
+        width: vw(56px);
+        height: vw(56px);
+
+        @include HD {
+            width: vwh(56px);
+            height: vwh(56px);
+        }
+        @include Tablet {
+            @include spacing(width, 32px);
+            @include spacing(height, 32px);
+        }
+    }
+}

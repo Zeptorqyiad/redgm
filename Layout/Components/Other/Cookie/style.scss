@@ -1,0 +1,153 @@
+.cookie {
+  @include transition-primary;
+  position: fixed;
+  bottom: 0;
+  margin: 0 auto;
+  width: 100%;
+  background: none;
+  overflow: hidden;
+  border: none;
+  z-index: 100;
+  display: none;
+  animation: disappear 0.3s;
+
+  &__container {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    justify-content: space-between;
+    padding: 0 vw(72px) vw(16px);
+    background: var(--Gray-White);
+
+    @include HD {
+      padding: 0 vwh(44px) vwh(16px);
+    }
+
+    @include Tablet {
+      padding: 0 vwt(16px) vwt(16px);
+    }
+
+    @include Mobile {
+      padding: 0 vwm(12px) vwm(16px);
+    }
+  }
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    padding-top: vw(9px);
+    width: 100%;
+    border-top: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+
+    @include HD {
+      padding-top: vwh(8px);
+      border-top: max(#{vwh(1px), 1px}) solid var(--Gray-Light);
+    }
+
+    @include Tablet {
+      padding-top: vwt(8px);
+      flex-direction: column;
+      border-top: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+    }
+
+    @include Mobile {
+      padding-top: vwm(8px);
+      border-top: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    @include T2-B;
+    margin-bottom: vw(4px);
+    color: var(--Gray-Darker);
+
+    @include HD {
+      margin-bottom: vwh(4px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(4px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(4px);
+    }
+  }
+
+  &__description {
+    @include T4;
+    color: var(--Text-Icon-Gray-Dark);
+
+    @include Tablet {
+      margin-bottom: vwt(12px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(12px);
+    }
+
+  }
+
+  &__submit {
+    @include T3-B;
+    padding: vw(9.5px) vw(16px);
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+
+    @include HD {
+      padding: vwh(9.5px) vwh(16px);
+    }
+    @include Tablet {
+      padding: vwt(9.5px) vwt(16px);
+      align-self: flex-start;
+    }
+    @include Mobile {
+      align-self: stretch;
+      padding: vwm(9.5px) vwm(16px);
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes disappear {
+    from {
+      display: block;
+      opacity: 1;
+    }
+
+    to {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+}
+
+.cookie[open] {
+  transform: translateY(0);
+  display: block;
+  animation: appear 0.3s;
+}

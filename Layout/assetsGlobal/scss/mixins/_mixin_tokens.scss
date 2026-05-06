@@ -1,0 +1,81 @@
+/*----------SCROLLBAR-----------*/
+@mixin hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    &::-webkit-scrollbar-thumb {
+        display: none;
+    }
+}
+
+/*----------BORDER WIDTH-----------*/
+@mixin border-w($width) {
+    border-width: max(#{vw($width), $width});
+
+    @include HD {
+        border-width: max(#{vwh($width), $width});
+    }
+    @include Tablet {
+        border-width: max(#{vwt($width), $width});
+    }
+    @include Mobile {
+        border-width: max(#{vwm($width), $width});
+    }
+}
+
+/*----------ICON SIZE-----------*/
+@mixin icon($size...) {
+    @if length($size) == 4 {
+        width: vw(nth($size, 1));
+        height: vw(nth($size, 1));
+
+        @include HD {
+            width: vwh(nth($size, 2));
+            height: vwh(nth($size, 2));
+        }
+        @include Tablet {
+            width: vwt(nth($size, 3));
+            height: vwt(nth($size, 3));
+        }
+        @include Mobile {
+            width: vwm(nth($size, 4));
+            height: vwm(nth($size, 4));
+        }
+    } @else {
+        $value: nth($size, 1);
+        width: vw($value);
+        height: vw($value);
+
+        @include HD {
+            width: vwh($value);
+            height: vwh($value);
+        }
+        @include Tablet {
+            width: vwt($value);
+            height: vwt($value);
+        }
+        @include Mobile {
+            width: vwm($value);
+            height: vwm($value);
+        }
+    }
+}
+
+/*----------TEXT TRUNCATE-----------*/
+@mixin truncate($lines: 1) {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+
+    @supports (-webkit-line-clamp: $lines) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: initial;
+        display: -webkit-box;
+        -webkit-line-clamp: $lines;
+        -webkit-box-orient: vertical;
+    }
+}
+

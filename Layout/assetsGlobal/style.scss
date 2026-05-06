@@ -1,0 +1,22 @@
+@import './scss/variables/var-main';
+@import './scss/variables/var_gradients';
+@import './scss/variables/var_text-icon';
+@import './scss/variables/var-buttons';
+@import './scss/variables/var-other';
+@import './scss/variables/var-shadows';
+@import './scss/variables/var-tabs';
+
+@import './scss/functions/func-media';
+
+@import './scss/mixins/mixin_media';
+@import './scss/mixins/mixin_typography';
+@import './scss/mixins/mixin_border-radius';
+@import './scss/mixins/mixin_animation';
+@import './scss/mixins/mixin_buttons';
+@import './scss/mixins/mixin_bg';
+@import './scss/mixins/mixin_tokens';
+
+@import './scss/base/reset';
+@import './scss/base/fonts';
+@import './scss/base/common';
+@import './scss/base/content';

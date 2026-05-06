@@ -1,0 +1,150 @@
+.mission {
+  padding: vw(80px) 0;
+
+  @include HD {
+    padding: vwh(80px) 0;
+  }
+
+  @include Tablet {
+    padding: vwt(40px) 0;
+  }
+
+  @include Mobile {
+    padding: vwm(40px) 0;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: vw(40px);
+
+    @include HD {
+      gap: vwh(40px);
+    }
+
+    @include Tablet {
+      gap: 0;
+    }
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @include Tablet {
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    @include Mobile {
+      flex-direction: column;
+    }
+  }
+
+  &__title {
+    @include H2;
+    width: vw(584px);
+    color: var(--Gray-Black);
+    text-transform: uppercase;
+
+    &-accent {
+      color: var(--Text-Icon-Color1-Darker);
+    }
+
+    @include HD {
+      width: vwh(584px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(40px);
+      width: 90%;
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(40px);
+    }
+  }
+
+  &__info-wrap {
+
+    padding: vw(40px) 0;
+    width: vw(576);
+    border-top: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+    border-bottom: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+
+    @include HD {
+      padding: vwh(40px) 0;
+      width: vwh(576);
+      border-top: max(#{vwh(1px), 1px}) solid var(--Gray-Light);
+      border-bottom: max(#{vwh(1px), 1px}) solid var(--Gray-Light);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(20px);
+      padding: vwt(40px) 0;
+      width: 100%;
+      border-top: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+      border-bottom: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(20px);
+      padding: vwm(40px) 0;
+      border-top: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+      border-bottom: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+    }
+
+    p {
+      @include T2;
+      color: var(--Text-Icon-Gray-Dark);
+    }
+  }
+
+  &__img {
+    @include border-l;
+    position: relative;
+    padding: 0 vw(250px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: vw(620px);
+
+    @include HD {
+      padding: 0 vwh(120px);
+      height: vwh(460px);
+    }
+
+    @include Tablet {
+      padding: 0 vwt(24px);
+      height: vwt(360px);
+    }
+
+    @include Mobile {
+      padding: 0 vwm(24px);
+      height: vwm(280px);
+    }
+
+    img {
+      @include border-l;
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    p {
+      @include H2;
+      color: var(--Gray-White);
+      text-align: center;
+      text-transform: uppercase;
+      z-index: 1;
+
+      @include Mobile {
+        @include H3;
+      }
+    }
+  }
+}

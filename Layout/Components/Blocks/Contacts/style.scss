@@ -1,0 +1,226 @@
+.contacts {
+
+  &__container {
+    padding: vw(40px) 0 vw(60px);
+
+    @include HD {
+      padding: vwh(40px) 0 vwh(60px);
+    }
+
+    @include Tablet {
+      padding: vwt(20px) 0 vwt(40px);
+    }
+
+    @include Mobile {
+      padding: vwm(20px) 0;
+    }
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    gap: vw(72px);
+    margin-bottom: vw(40px);
+
+    @include HD {
+      margin-bottom: vwh(40px);
+      gap: vwh(52px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(40px);
+      gap: vwt(32px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(20px);
+      flex-direction: column;
+      gap: vwm(20px);
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  &__item {
+    padding: vw(24px) vw(40px) vw(20px) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: vw(20px);
+
+    @include HD {
+      padding: vwh(24px) vwh(40px) vwh(20px) 0;
+      gap: vwh(20px);
+    }
+
+    @include Tablet {
+      padding: vwt(12px) vwt(20px) vwt(12px) 0;
+      gap: vwt(20px);
+    }
+
+    @include Mobile {
+      padding: vwm(12px) vwm(20px) vwm(12px) 0;
+      gap: vwm(20px);
+    }
+
+    &:not(:last-child) {
+      border-bottom: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+
+      @include HD {
+        border-bottom: max(#{vwh(1px), 1px}) solid var(--Gray-Light);
+      }
+
+      @include Tablet {
+        border-bottom: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+      }
+
+      @include Mobile {
+        border-bottom: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+      }
+    }
+
+    &-title {
+      @include H5;
+      color: var(--Text-Icon-Gray-Medium);
+      text-transform: uppercase;
+    }
+
+    &-link {
+      @include transition-primary;
+      @include H2;
+      color: var(--Text-Icon-Gray-Black);
+      text-transform: uppercase;
+
+      @media (any-hover: hover) {
+        &:hover {
+          color: var(--Text-Icon-Color1-Main);
+        }
+      }
+
+      &:active {
+        color: var(--Text-Icon-Color1-Dark);
+      }
+    }
+  }
+
+  &__form-wrap {
+    @include bg;
+    padding: vw(40px);
+    display: flex;
+    flex-direction: column;
+    min-width: vw(700px);
+
+    @include HD {
+      padding: vwh(40px);
+      min-width: vwh(564px);
+    }
+
+    @include Tablet {
+      padding: vwt(24px) vwt(20px) vwt(20px);
+      min-width: vwt(350px);
+    }
+
+    @include Mobile {
+      padding: vwm(24px) vwm(20px) vwm(20px);
+      min-width: auto;
+      width: 100%;
+    }
+  }
+
+  &__subtitle {
+    @include H3;
+    margin-bottom: vw(20px);
+    color: var(--Text-Icon-Gray-Black);
+    text-transform: uppercase;
+
+    @include HD {
+      margin-bottom: vwh(20px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(8px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(8px);
+    }
+  }
+
+  &__text {
+    @include T2;
+    color: var(--Gray-Dark);
+    margin-bottom: vw(20px);
+
+    @include HD {
+      margin-bottom: vwh(20px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(20px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(20px);
+    }
+  }
+
+  &__checkbox {
+    margin-bottom: vw(20px);
+
+    @include HD {
+      margin-bottom: vwh(20px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(20px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(20px);
+    }
+  }
+
+  &__submit {
+    align-self: flex-start;
+    padding: vw(13.5px) vw(20px);
+
+    @include HD {
+      padding: vwh(13.5px) vwh(20px);
+    }
+
+    @include Tablet {
+      padding: vwt(13.5px) vwt(20px);
+    }
+
+    @include Mobile {
+      align-self: stretch;
+      padding: vwm(13.5px) vwm(20px);
+    }
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: vw(12px);
+
+    @include HD {
+      gap: vwh(12px);
+    }
+
+    @include Tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: vwt(12px);
+    }
+
+    @include Mobile {
+      display: flex;
+      flex-direction: column;
+      gap: vwm(12px);
+    }
+  }
+
+}

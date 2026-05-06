@@ -1,0 +1,94 @@
+.mobile-contacts {
+    display: none;
+    @include bg;
+    padding: vw(16px);
+    margin-top: auto;
+    flex-direction: column;
+    gap: vw(8px);
+
+    @include Tablet {
+        display: flex;
+        padding: vwt(16px);
+        gap: vwt(8px);
+    }
+
+    @include Mobile {
+        padding: vwm(16px);
+        gap: vwm(8px);
+    }
+
+    &__title {
+        @include H3;
+        color: var(--Gray-Black);
+        text-transform: uppercase;
+    }
+
+    &__wrap {
+        padding-top: vw(8px);
+        display: flex;
+        gap: vw(8px);
+
+        @include Tablet {
+            gap: vwt(8px);
+            padding-top: vwt(8px);
+        }
+
+        @include Mobile {
+            display: grid;
+            grid-auto-columns: 1fr;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: vwm(8px) vwm(8px);
+            grid-template-areas:
+    'mob-callback mob-callback mob-socials'
+    'mob-pricelist mob-pricelist mob-pricelist';
+        }
+    }
+
+    &__link {
+        @include T1-B;
+        padding: vw(5px) 0;
+        color: var(--Text-Icon-Color1-Dark);
+
+        @include Tablet {
+            padding: vwt(5px) 0;
+        }
+
+        @include Mobile {
+            padding: vwm(5px) 0;
+        }
+    }
+
+    &__callback {
+
+        @include T3-B;
+        padding: vw(13.5px) vw(20px);
+
+        @include Tablet {
+            padding: vwt(13.5px) vwt(20px);
+        }
+
+        @include Mobile {
+            padding: vwm(13.5px) vwm(20px);
+            grid-area: mob-callback;
+        }
+    }
+
+    &__pricelist {
+
+        @include Tablet {
+            padding: vwt(13.5px) vwt(20px);
+        }
+
+        @include Mobile {
+            grid-area: mob-pricelist;
+        }
+    }
+
+    &__socials {
+        @include Mobile {
+            grid-area: mob-socials;
+        }
+    }
+
+}

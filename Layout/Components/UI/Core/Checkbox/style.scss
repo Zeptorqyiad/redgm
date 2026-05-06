@@ -1,0 +1,156 @@
+.checkbox {
+    /*----------CORE STYLE-----------*/
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+    width: fit-content;
+    touch-action: manipulation;
+    @include spacing(gap, 12px);
+    @include transition((background-color));
+
+    &-position {
+        &_left {
+            flex-direction: row;
+        }
+
+        &_right {
+            flex-direction: row-reverse;
+        }
+    }
+
+    &__input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+
+        &:checked ~ .checkbox__custom .checkbox__icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    &__custom {
+        flex-shrink: 0;
+        position: relative;
+        border: solid var(--Gray-Medium);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @include transition((border, background));
+        @include border-w(2px);
+    }
+
+    &__icon {
+        position: absolute;
+        opacity: 0;
+        transform: scale(0.1);
+        @include transition((opacity, transform));
+    }
+
+    &__text {
+        user-select: none;
+        @include T3;
+        color: var(--Text-Icon-Gray-Dark);
+    }
+
+    &__policy {
+        color: var(--Gray-Medium);
+        user-select: none;
+        @include spacing(margin-block, 2px);
+        @include T3;
+
+        a {
+            color: var(--Color1-Dark);
+            @include transition((color));
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    color: var(--Color1-Main);
+                }
+            }
+
+            &:active {
+                color: var(--Color1-Darker);
+            }
+        }
+    }
+
+    /*----------STYLES-----------*/
+    &-solid {
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                .checkbox__input:not(:checked) ~ .checkbox__custom::after {
+                    opacity: 0.5;
+                    transform: scale(0.9);
+                    color: var(--Gray-Medium);
+                }
+
+                .checkbox__input:checked ~ .checkbox__custom {
+                    background: var(--Color1-Light);
+                    border-color: var(--Color1-Light);
+                }
+            }
+        }
+
+        .checkbox__input {
+            &:checked ~ .checkbox__custom {
+                background: var(--Color1-Main);
+                border-color: var(--Color1-Main);
+            }
+        }
+
+        .checkbox__custom .checkbox__icon {
+            color: var(--Gray-White);
+        }
+    }
+
+    &-line {
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                .checkbox__input:not(:checked) ~ .checkbox__custom::after {
+                    opacity: 0.5;
+                    transform: scale(0.9);
+                }
+
+                .checkbox__input:checked ~ .checkbox__custom {
+                    background: transparent;
+                    border-color: var(--Color1-Dark);
+                    background: var(--Color1-Dark);
+                }
+
+                .checkbox__input:checked ~ .checkbox__custom::after {
+                    border-color: var(--Color1-Dark);
+                    background: var(--Color1-Dark);
+                }
+            }
+        }
+
+        .checkbox__input {
+            &:checked ~ .checkbox__custom {
+                background: transparent;
+                border-color: var(--Color1-Main);
+                background: var(--Color1-Main);
+            }
+        }
+
+        .checkbox__custom .checkbox__icon {
+            color: var(--Gray-White);
+        }
+    }
+
+    /*----------SIZES-----------*/
+    &-size_m {
+        .checkbox__custom {
+            @include spacing(border-radius, 6px);
+            @include icon(28px);
+        }
+    }
+
+    &-size_s {
+        .checkbox__custom {
+            @include spacing(border-radius, 4px);
+            @include icon(20px);
+        }
+    }
+}

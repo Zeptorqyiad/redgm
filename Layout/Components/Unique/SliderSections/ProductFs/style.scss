@@ -1,0 +1,239 @@
+.product-fs {
+    display: flex;
+    flex-direction: column;
+
+    &__media {
+        display: flex;
+        width: 100%;
+
+        @include Tablet {
+            overflow: hidden;
+        }
+    }
+
+    &__image-container {
+        display: flex;
+        flex-direction: row;
+        overflow: hidden;
+        width: 100%;
+        height: vw(520px);
+        @include spacing(gap, 12px);
+
+        @include HD {
+            height: vwh(520px);
+        }
+        @include Tablet {
+            display: none;
+        }
+        @include Mobile {
+
+        }
+    }
+
+    &__slider {
+        display: none;
+        width: 100%;
+        @include spacing(gap, 12px);
+
+        @include Tablet {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+
+    &__slider-wrap {
+        overflow: hidden;
+        @include border-r(12px);
+
+        @include Tablet {
+            height: vwt(406px);
+        }
+        @include Mobile {
+            height: vwm(210px);
+        }
+    }
+
+    &__slider-pagination {
+        display: flex;
+        height: fit-content !important;
+        width: fit-content !important;
+        margin-inline: auto;
+        overflow: hidden;
+
+        .swiper-pagination-bullet {
+            @include spacing(height, 8px);
+            @include spacing(width, 24px);
+            @include spacing(padding, 4px);
+            @include spacing(border-radius, 8px);
+            background: var(--Text-Icon-Gray-Medium) !important;
+            transition: width 1s var(--ease-spring), background 0.4s var(--cubic-bezier);
+            transform-origin: center !important;
+            opacity: 1 !important;
+            margin: 0 vw(4px) !important;
+
+            @include HD {
+                margin: 0 vwh(4px) !important;
+            }
+            @include Tablet {
+                margin: 0 vwt(4px) !important;
+            }
+            @include Mobile {
+                margin: 0 vwm(4px) !important;
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background: var(--Gray-Dark) !important;
+                }
+            }
+
+            &-active {
+                @include spacing(width, 24px);
+                background: var(--Text-Icon-Gray-Dark) !important;
+            }
+        }
+    }
+
+    &__slide {
+        overflow: hidden;
+        width: 100%;
+        @include spacing(height, 406px);
+        @include spacing(border-radius, 12px);
+
+        @include Mobile {
+            height: vwm(210px);
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            background: var(--Gray-Lighter);
+            object-fit: cover;
+        }
+
+        video {
+            object-fit: cover;
+            height: 100%;
+        }
+    }
+
+    &__images-aside {
+        position: relative;
+        display: flex;
+        @include spacing(width, 200px);
+        padding-inline: max(#{vw(2px), 2px});
+        overflow: hidden;
+        @include spacing(border-radius, 8px);
+
+        @include HD {
+            padding-inline: max(#{vwh(2px), 2px});
+        }
+        @include Tablet {
+            padding-inline: max(#{vwt(2px), 2px});
+        }
+        @include Mobile {
+            padding-inline: max(#{vwm(2px), 2px});
+        }
+    }
+
+    &__slide-thumb {
+        @include spacing(width, 200px);
+        border: solid transparent;
+        cursor: pointer;
+        user-select: none;
+        opacity: .5;
+        background: var(--Gray-Lighter);
+        object-fit: cover;
+        @include spacing(border-width, 2px);
+        @include spacing(border-radius, 8px);
+        @include transition((border-color, opacity, transform));
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                opacity: .7;
+            }
+        }
+
+        &:active {
+            opacity: .7;
+            transform: scale(.97);
+        }
+
+        &.swiper-slide-thumb-active {
+            opacity: 1;
+            pointer-events: none;
+            border-color: var(--color1-main);
+        }
+    }
+
+    &__slider-button-prev {
+        position: absolute;
+        left: 37%;
+        z-index: 3;
+        @include spacing(top, 8px);
+    }
+
+    &__slider-button-next {
+        position: absolute;
+        left: 37%;
+        z-index: 3;
+        @include spacing(bottom, 8px);
+    }
+
+    .swiper-button-disabled {
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    &__image-gallery {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        background: var(--gray-lighter);
+        @include spacing(border-radius, 12px);
+    }
+
+    &__main-slider {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    &__main-image {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        @include border-r(12px);
+        object-fit: cover;
+    }
+
+    &__status-badges {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        z-index: 2;
+        @include spacing(padding, 12px);
+        @include spacing(gap, 8px);
+    }
+
+    &__badges-mobile {
+        display: none;
+        @include spacing(margin-top, 12px);
+
+        @include Tablet {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            @include spacing(gap, 8px);
+        }
+    }
+}
+
+.product-fs__main-slide a video,
+.product-fs__slide a video {
+    pointer-events: none;
+}

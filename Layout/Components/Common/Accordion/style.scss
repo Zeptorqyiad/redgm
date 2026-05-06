@@ -1,0 +1,138 @@
+.accordion {
+  @include transition-primary;
+  border-radius: vw(20px);
+  display: grid;
+  width: 100%;
+  align-items: start;
+  cursor: pointer;
+  background-color: var(--Gray-White);
+  overflow: hidden;
+  padding: vw(20px);
+  border: max(#{vw(2px), 2px}) solid transparent;
+
+  @include HD {
+    padding: vwh(20px);
+    border-radius: vwh(12px);
+    border: max(#{vwh(2px), 2px}) solid transparent;
+  }
+
+  @include Tablet {
+    padding: vwt(20px);
+    border-radius: vwt(12px);
+    border: max(#{vwt(2px), 2px}) solid transparent;
+  }
+
+  @include Mobile {
+    padding: vwm(20px);
+    border-radius: vwm(20px);
+    border: max(#{vwm(2px), 2px}) solid transparent;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      border: max(#{vw(2px), 2px}) solid var(--Gray-Light);
+    }
+  }
+
+  &:active {
+    border: none;
+    background-color: var(--Gray-Light);
+    border: max(#{vw(2px), 2px}) solid transparent;
+  }
+
+  &__top {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    gap: vw(20px);
+
+    @include HD {
+      gap: vwh(20px);
+    }
+
+    @include HD {
+      gap: vwh(20px);
+    }
+
+    @include Mobile {
+      gap: vwm(20px);
+    }
+  }
+
+  &__title {
+    @include H5;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--Text-Icon-Gray-Darker);
+  }
+
+  &__toggle {
+    cursor: pointer;
+    flex-shrink: 0;
+    @include transition-primary;
+    transform-style: preserve-3d;
+
+    svg {
+      stroke: var(--Gray-Dark);
+      fill: transparent;
+      width: vw(24px);
+      height: vw(24px);
+
+      @include HD {
+        width: vwh(24px);
+        height: vwh(24px);
+      }
+
+      @include Tablet {
+        width: vwt(24px);
+        height: vwt(24px);
+      }
+
+      @include Mobile {
+        width: vwm(24px);
+        height: vwm(24px);
+      }
+    }
+  }
+
+  &__body {
+    @include transition-primary;
+    @include T2;
+    display: grid;
+    color: var(--Text-Icon-Gray-Dark);
+    max-height: 0;
+    overflow: hidden;
+    margin-top: 0;
+    opacity: 0;
+  }
+
+  &__text {
+
+    margin-top: vw(20px);
+
+    @include HD {
+      margin-top: vwh(20px);
+    }
+
+    @include Tablet {
+      margin-top: vwt(20px);
+    }
+
+    @include Mobile {
+      margin-top: vwm(20px);
+    }
+  }
+
+  &_active {
+    .accordion__body {
+      grid-template-rows: min-content 1fr;
+      opacity: 1;
+    }
+
+    .accordion__toggle {
+      transform: rotateX(180deg);
+    }
+  }
+}

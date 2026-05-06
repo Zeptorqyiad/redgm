@@ -1,0 +1,43 @@
+.disposition-item {
+  display: flex;
+  flex-direction: column;
+  gap: vw(20px);
+
+  @include HD {
+    gap: vwh(20px);
+  }
+
+  @include Tablet {
+    gap: vwt(12px);
+  }
+
+  @include Mobile {
+    gap: vwm(12px);
+  }
+
+  &__img {
+    width: vw(48px);
+    height: vw(48px);
+
+    @include HD {
+      width: vwh(48px);
+      height: vwh(48px);
+    }
+
+    @include Tablet {
+      width: vwt(48px);
+      height: vwt(48px);
+    }
+
+    @include Mobile {
+      width: vwm(40px);
+      height: vwm(40px);
+    }
+  }
+
+  &__text {
+    @include T2;
+    color: var(--Gray-Dark);
+  }
+
+}

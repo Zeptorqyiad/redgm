@@ -1,0 +1,44 @@
+.separator-line {
+    width: 100%;
+    @include spacing(height, 1px);
+    @include spacing(margin-top, 20px);
+    @include spacing(margin-bottom, 20px);
+
+    /*------Hidden------*/
+    &.mob-hidden {
+        @include Tablet {
+            opacity: 0;
+            visibility: hidden;
+            display: none;
+            margin: 0;
+        }
+    }
+
+    /*------Vertical------*/
+
+    &.vert {
+        @include spacing(width, 1px);
+        height: 100%;
+    }
+
+    /*------Lighter------*/
+    &.lighter {
+        background: var(--Gray-Lighter);
+    }
+
+    /*------Light------*/
+    &.light {
+        background: var(--Gray-Light);
+    }
+
+    /*------Medium------*/
+    &.medium {
+        background: var(--Gray-Medium);
+    }
+
+    /*------Margin------*/
+
+    &.margin-null {
+        margin: 0 !important;
+    }
+}

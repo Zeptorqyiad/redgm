@@ -1,0 +1,82 @@
+@mixin border-s {
+    border-radius: vw(4px);
+    @include HD {
+        border-radius: vwh(4px);
+    }
+    @include Tablet {
+        border-radius: vwt(4px);
+    }
+    @include Mobile {
+        border-radius: vwm(4px);
+    }
+}
+
+@mixin border-m {
+    border-radius: vw(8px);
+    @include HD {
+        border-radius: vwh(8px);
+    }
+    @include Tablet {
+        border-radius: vwt(8px);
+    }
+    @include Mobile {
+        border-radius: vwm(8px);
+    }
+}
+
+@mixin border-l {
+    border-radius: vw(12px);
+    @include HD {
+        border-radius: vwh(12px);
+    }
+    @include Tablet {
+        border-radius: vwt(12px);
+    }
+    @include Mobile {
+        border-radius: vwm(12px);
+    }
+}
+
+@mixin border-xl {
+    border-radius: vw(20px);
+    @include HD {
+        border-radius: vwh(20px);
+    }
+    @include Tablet {
+        border-radius: vwt(20px);
+    }
+    @include Mobile {
+        border-radius: vwm(20px);
+    }
+}
+
+
+/*----------BORDER RADIUS-----------*/
+@mixin border-r($radius...) {
+    @if length($radius) == 4 {
+        border-radius: vw(nth($radius, 1));
+
+        @include HD {
+            border-radius: vwh(nth($radius, 2));
+        }
+        @include Tablet {
+            border-radius: vwt(nth($radius, 3));
+        }
+        @include Mobile {
+            border-radius: vwm(nth($radius, 4));
+        }
+    } @else {
+        $value: nth($radius, 1);
+        border-radius: vw($value);
+
+        @include HD {
+            border-radius: vwh($value);
+        }
+        @include Tablet {
+            border-radius: vwt($value);
+        }
+        @include Mobile {
+            border-radius: vwm($value);
+        }
+    }
+}

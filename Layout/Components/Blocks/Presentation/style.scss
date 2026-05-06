@@ -1,0 +1,349 @@
+.presentation {
+  padding: vw(80px) 0;
+
+  @include HD {
+    padding: vwh(60px) 0;
+  }
+
+  @include Tablet {
+    padding: vwt(40px) 0;
+  }
+
+  @include Mobile {
+    padding: vwm(40px) 0;
+  }
+
+  &__container {
+    display: flex;
+    gap: vw(100px);
+
+    @include HD {
+      gap: vwh(72px);
+    }
+
+    @include Tablet {
+      display: flex;
+      gap: vwt(32px);
+    }
+
+    @include Mobile {
+      grid-template-columns: 1fr;
+      gap: 0;
+
+      grid-template-areas:
+    'title'
+    'text-f'
+    'video'
+    'text-s'
+    'link-f'
+    'link-s';
+    }
+  }
+
+  &__title {
+    @include H2;
+    margin-bottom: vw(32px);
+    color: var(--Text-Icon-Gray-Black);
+    text-transform: uppercase;
+    grid-area: title;
+
+    span {
+      display: block;
+    }
+
+    &-accent {
+      color: var(--Text-Icon-Color1-Darker);
+    }
+
+    @include HD {
+      margin-bottom: vwh(32px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(20px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(20px);
+    }
+  }
+
+  &__text {
+    @include T1;
+    color: var(--Gray-Dark);
+    height: fit-content;
+
+    @include HD {
+      @include T2;
+    }
+
+    &-f {
+      grid-area: text-f;
+      margin-bottom: vw(20px);
+
+      @include HD {
+        margin-bottom: vwh(20px);
+      }
+
+      @include Tablet {
+        margin-bottom: vwt(20px);
+      }
+
+      @include Mobile {
+        margin-bottom: vwm(20px);
+      }
+    }
+
+    &-s {
+      grid-area: text-s;
+      margin-bottom: vw(20px);
+      padding-top: vw(20px);
+      border-top: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+
+      @include HD {
+        margin-bottom: vwh(20px);
+        padding-top: vwh(20px);
+        border-top: max(#{vwh(1px), 1px}) solid var(--Gray-Light);
+      }
+
+      @include Tablet {
+        margin-bottom: vwt(20px);
+        padding-top: vwt(20px);
+        border-top: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+      }
+
+      @include Mobile {
+        margin-bottom: vwm(20px);
+        padding-top: vwm(20px);
+        border-top: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+      }
+    }
+  }
+
+  &__link {
+    @include transition-primary;
+    @include H4;
+    height: fit-content;
+    padding: vw(12px) 0;
+    display: flex;
+    align-items: center;
+    gap: vw(8px);
+    width: fit-content;
+    font-size: vw(20px);
+    font-weight: 600;
+    color: var(--Gray-Dark);
+    text-transform: uppercase;
+
+    &.link-f {
+      grid-area: link-f;
+      margin-bottom: vw(12px);
+
+      @include HD {
+        margin-bottom: vwh(12px);
+      }
+
+      @include Tablet {
+        margin-bottom: vwt(8px);
+      }
+
+      @include Mobile {
+        margin-bottom: vwm(8px);
+      }
+    }
+
+    &.link-s {
+      grid-area: link-s;
+    }
+
+    @include HD {
+      padding: vwh(12px) 0;
+      gap: vwh(8px);
+      font-size: vwh(20px);
+    }
+
+    @include Tablet {
+      padding: vwt(12px) 0;
+      gap: vwt(8px);
+      font-size: vwt(20px);
+    }
+
+    @include Mobile {
+      padding: vwm(12px) 0;
+      gap: vwm(8px);
+      font-size: vwm(20px);
+    }
+
+    svg {
+      width: vw(24px);
+      height: vw(24px);
+
+      path {
+        fill: currentColor;
+      }
+
+      @include HD {
+        width: vwh(24px);
+        height: vwh(24px);
+      }
+
+      @include Tablet {
+        width: vwt(24px);
+        height: vwt(24px);
+      }
+
+      @include Mobile {
+        width: vwm(24px);
+        height: vwm(24px);
+      }
+    }
+
+    &:active {
+      color: var(--Text-Icon-Color1-Darker);
+    }
+
+    @media (any-hover: hover) {
+      &:hover {
+        color: var(--Text-Icon-Color1-Dark);
+      }
+    }
+
+  }
+
+  &__video {
+    @include border-xl;
+    grid-area: video;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-width: vw(1136px);
+    min-height: vw(642px);
+    cursor: pointer;
+
+    @media (any-hover: hover) {
+      &:hover {
+        .presentation__video-mask:not(.presentation__video-mask--hide) {
+          opacity: 0.2;
+        }
+      }
+    }
+
+    &:active {
+      .presentation__video-mask {
+        opacity: 0.3;
+      }
+    }
+
+    &-mobile {
+      display: none;
+
+      @include Mobile {
+        display: flex;
+      }
+    }
+
+    &-desktop {
+      display: flex;
+
+      @include Mobile {
+        display: none;
+      }
+    }
+
+    @media (any-hover: hover) {
+      &:hover {
+        color: var(--Text-Icon-Color1-Dark);
+      }
+    }
+
+    @include HD {
+      min-width: vwh(748px);
+      min-height: vwh(420px);
+    }
+
+    @include Tablet {
+      min-width: vwt(350px);
+      height: vwt(196px);
+      min-height: auto;
+    }
+
+    @include Mobile {
+      min-width: vwm(350px);
+      min-height: vwm(196px);
+      margin-bottom: vwm(20px);
+    }
+
+    &-mask {
+      @include transition-primary;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background-color: var(--Gray-Black);
+      opacity: 0.1;
+      pointer-events: none;
+
+      &--hide {
+        display: none;
+      }
+    }
+
+    &-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: vw(56px);
+      height: vw(56px);
+      background-color: var(--Gray-Dark);
+      border-radius: 100%;
+
+      &--hide {
+        display: none;
+      }
+
+      @include HD {
+        width: vwh(56px);
+        height: vwh(56px);
+      }
+
+      @include Tablet {
+        width: vwt(56px);
+        height: vwt(56px);
+      }
+
+      @include Mobile {
+        width: vwm(48px);
+        height: vwm(48px);
+      }
+
+      svg {
+        width: vw(24px);
+        height: vw(24px);
+
+        @include HD {
+          width: vwh(24px);
+          height: vwh(24px);
+        }
+
+        @include Tablet {
+          width: vwt(24px);
+          height: vwt(24px);
+        }
+
+        @include Mobile {
+          width: vwm(24px);
+          height: vwm(24px);
+        }
+      }
+    }
+
+    &-video {
+      width: 100%;
+      height: 100%;
+      -o-object-fit: cover;
+      object-fit: cover;
+    }
+  }
+}

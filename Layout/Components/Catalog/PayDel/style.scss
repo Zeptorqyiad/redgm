@@ -1,0 +1,82 @@
+.delivery {
+    padding: vw(60px) 0 vw(40px) 0;
+
+    @include HD {
+        padding: vwh(40px) 0 vwh(80px) 0;
+    }
+    @include Tablet {
+        @include spacing(padding-block, 32px);
+    }
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        @include spacing(gap, 24px);
+    }
+
+    &__title {
+        display: block;
+        color: var(--Text-Icon-Gray-Black);
+        @include H3;
+        text-transform: uppercase;
+    }
+
+    &__cards {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        @include spacing(gap, 12px);
+
+        @include Tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        @include Mobile {
+            display: flex;
+            flex-direction: column;
+            gap: vwm(12px);
+        }
+    }
+
+    &__card {
+        background: var(--Gray-White);
+        border: solid var(--Gray-Light);
+        @include spacing(border-radius, 12px);
+        @include spacing(border-width, 1px);
+        @include spacing(padding, 24px);
+
+        @include Tablet {
+            @include spacing(padding, 20px);
+        }
+
+        &--number {
+            @include H3;
+            color: var(--Color1-Light);
+            text-transform: uppercase;
+            @include spacing(margin-bottom, 12px);
+        }
+        &--title {
+            @include H4;
+            color: var(--Color1-Darker);
+            text-transform: uppercase;
+            @include spacing(margin-bottom, 20px);
+        }
+        &--text {
+            @include T2;
+            color: var(--Text-Icon-Gray-Dark);
+        }
+        & .btn {
+            @include spacing(margin-top, 24px);
+            @include spacing(height, 48px);
+            @include spacing(padding-block, 13.5px);
+            @include spacing(padding-inline, 20px);
+
+            @include HD {
+                min-width: 100%;
+            }
+            @include Tablet {
+                @include spacing(margin-top, 20px);
+            }
+        }
+    }
+}

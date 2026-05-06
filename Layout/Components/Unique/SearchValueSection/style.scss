@@ -1,0 +1,36 @@
+.search-value {
+    &__container {
+        @include spacing(padding-bottom, 20px);
+        border-bottom: vw(1px) solid var(--Gray-Light);
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+
+        @include Mobile {
+            flex-direction: column;
+            align-items: flex-start;
+            @include spacing(gap, 12px);
+        }
+    }
+
+    &__title {
+        width: 100%;
+        @include H2;
+        color: var(--Text-Icon-Gray-Black);
+        text-transform: uppercase;
+    }
+
+    &__result {
+        white-space: nowrap;
+        @include spacing(flex-basis, 580px);
+        display: flex;
+        align-items: flex-start;
+        @include T2;
+        color: var(--Gray-Dark);
+
+        @include Mobile {
+            flex-basis: unset;
+        }
+    }
+}

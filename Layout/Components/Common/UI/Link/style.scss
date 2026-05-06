@@ -1,0 +1,188 @@
+.link {
+
+    &-primary, &-secondary, &-light, &-accent, &-outline {
+        @include border-m;
+        @include transition-primary;
+        @include T3-B;
+        padding: vw(12px) vw(16px) vw(12px) vw(20px);
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        gap: vw(8px);
+
+        @include HD {
+            gap: vwh(8px);
+        }
+
+        @include Tablet {
+            gap: vwt(8px);
+        }
+
+        @include Mobile {
+            gap: vwt(8px);
+        }
+
+        svg {
+
+            width: vw(24px);
+            height: vw(24px);
+
+            @include HD {
+                width: vwh(24px);
+                height: vwh(24px);
+            }
+
+            @include Tablet {
+                width: vwt(24px);
+                height: vwt(24px);
+            }
+
+            @include Mobile {
+                width: vwm(24px);
+                height: vwm(24px);
+            }
+
+            path {
+                @include transition-primary;
+            }
+        }
+    }
+
+    &-primary {
+        background-color: var(--Button-Secondary-Main-Static);
+        color: var(--Text-Icon-Gray-Darker);
+
+        svg path {
+            fill: var(--Gray-Darker);
+        }
+
+        @media (any-hover: hover) {
+            &:hover {
+                background-color: var(--Button-Secondary-Main-Hover);
+            }
+        }
+
+        &:active {
+            background-color: var(--Button-Secondary-Main-Press);
+        }
+    }
+
+    &-secondary {
+        background-color: var(--Gray-Dark);
+        color: var(--Gray-White);
+
+        svg path {
+            fill: var(--Gray-White)
+        }
+
+        @media (any-hover: hover) {
+            &:hover {
+                background-color: var(--Gray-Medium);
+            }
+        }
+
+        &:active {
+            background-color: var(--Gray-Darker);
+        }
+    }
+
+    &-light {
+        background-color: var(--Gray-White);
+        color: var(--Gray-Black);
+
+        svg path {
+            fill: var(--Gray-Black)
+        }
+
+        @media (any-hover: hover) {
+            &:hover {
+                background-color: var(--Gray-Light);
+            }
+        }
+
+        &:active {
+            background-color: var(--Gray-Medium);
+            color: var(--Gray-White);
+
+            svg path {
+                fill: var(--Gray-White);
+            }
+        }
+    }
+
+    &-accent {
+        background-color: var(--Button-Primary-Dark-Static);
+        color: var(--Text-Icon-Gray-White);
+
+        @media (any-hover: hover) {
+            &:hover {
+                background-color: var(--Color1-Light);
+            }
+        }
+
+        &:active {
+            background-color: var(--Color1-Dark);
+        }
+    }
+
+    &-outline {
+        background: var(--Gray-White);
+        color: var(--Gray-Darker);
+        @include spacing(border-radius, 8px);
+        border: vw(2px) solid var(--Button-Monochrome-Main-Static);
+        white-space: nowrap;
+        @include transition-primary;
+
+        @include HD {
+            border: vwh(2px) solid var(--Button-Monochrome-Main-Static);
+        }
+        @include Tablet {
+            border: vwt(2px) solid var(--Button-Monochrome-Main-Static);
+        }
+        @include Mobile {
+            border: vwm(2px) solid var(--Button-Monochrome-Main-Static);
+        }
+
+        svg {
+            transform: rotate(-45deg);
+            @include transition-primary;
+
+            path {
+                fill: black;
+            }
+        }
+
+        @media (any-hover: hover) {
+            &:hover {
+                background: var(--Button-Monochrome-Main-Hover);
+
+                svg {
+                    transform: rotate(0);
+                }
+            }
+        }
+
+        &:active {
+            background: var(--Button-Monochrome-Main-Press);
+            border: vw(2px) solid var(--Button-Monochrome-Main-Press);
+            color: var(--Gray-White);
+
+            svg {
+                path {
+                    fill: var(--Gray-White);
+                }
+            }
+        }
+    }
+}
+
+
+
+
+

@@ -1,0 +1,176 @@
+.tab {
+    &__text {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        user-select: none;
+
+        @include T4-B;
+        overflow: hidden;
+        color: var(--Text-Icon-Gray-Darker, #262625);
+        font-variant-numeric: lining-nums proportional-nums;
+        text-overflow: ellipsis;
+    }
+
+    &__badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    // STYLES
+    &_style-primary {
+        color: var(--Gray-Darker);
+        border-radius: vw(8px);
+
+        @include HD {
+            border-radius: vwh(8px);
+        }
+        @include Tablet {
+            border-radius: vwt(8px);
+        }
+        @include Mobile {
+            border-radius: vwm(8px);
+        }
+        background: var(--Tab-Primary-Main-Static, #F7F2EB);
+
+        .tab__text {
+            color: var(--Gray-Darker);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background-color: var(--Gray-Lighter);
+                color: var(--Color1-Main);
+
+                .tab__text {
+                    color: var(--Color1-Main);
+                }
+            }
+        }
+
+        &.active {
+            background-color: var(--Color1-Lighter);
+            color: var(--Gray-Dark);
+
+            .tab__text {
+                color: var(--Gray-Dark);
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    color: var(--Color1-Main);
+
+                    .tab__text {
+                        color: var(--Color1-Main);
+                    }
+                }
+            }
+
+            &:active {
+                color: var(--Color1-Darker);
+
+                .tab__text {
+                    color: var(--Color1-Darker);
+                }
+            }
+
+        }
+    }
+
+    // SIZES
+    &_size-smaller {
+        padding: vw(4px);
+
+        @include HD {
+            padding: vwh(4px);
+        }
+        @include Tablet {
+            padding: vwt(4px);
+        }
+        @include Mobile {
+            padding: vwm(4px);
+        }
+
+        .tab__text {
+            padding: vw(3px) vw(4px);
+
+            @include HD {
+                padding: vwh(3px) vwh(4px);
+            }
+            @include Tablet {
+                padding: vwt(3px) vwt(4px);
+            }
+            @include Mobile {
+                padding: vwm(3px) vwm(4px);
+            }
+        }
+    }
+
+    // THEMES
+    &_theme-dark.tab_style-primary {
+        background-color: var(--Gray-Dark);
+        color: var(--Gray-Lighter);
+
+        .tab__text {
+            color: var(--Gray-Lighter);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background-color: var(--Tab-Primary-Dark-Hover);
+
+                .tab__text {
+                    color: var(--Color1-Light);
+                }
+            }
+        }
+
+        &:active {
+            background-color: var(--Tab-Primary-Dark-Active);
+            border-color: var(--Tab-Primary-Dark-Hover);
+
+            .tab__text {
+                color: var(--Color1-Main);
+            }
+        }
+
+        &.tab_active {
+            background-color: var(--Gray-White);
+            border-color: var(--Gray-White);
+
+            .tab__text {
+                color: var(--Gray-Dark);
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    .tab__text {
+                        color: var(--Color1-Main);
+                    }
+                }
+            }
+            &:active {
+                background-color: var(--Color1-Lighter);
+                border-color: var(--Color1-Lighter);
+            }
+        }
+    }
+}
+
+@include Tablet{
+    .form-variant__tabs{
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+        width: 100%;
+    }
+
+    .tab__text{
+
+    }
+}

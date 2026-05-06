@@ -1,0 +1,18 @@
+@mixin button {
+    border-radius: vw(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+
+    @include HD {
+        border-radius: vwh(4px);
+    }
+    @include Tablet {
+        border-radius: vwt(4px);
+    }
+    @include Mobile {
+        border-radius: vwm(4px);
+    }
+}
+

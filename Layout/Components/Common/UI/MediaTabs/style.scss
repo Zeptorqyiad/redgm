@@ -1,0 +1,103 @@
+.media-tab {
+    padding: vw(16px) vw(20px) vw(16px) vw(16px);
+    @include spacing(gap, 4px);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    @include spacing(border-radius, 8px);
+    background: var(--Gray-Lighter);
+    transition: all 0.3s ease;
+    height: vw(56px);
+
+    @include HD {
+        padding: vwh(8px) vwh(16px) vwh(8px) vwh(12px);
+        @include spacing(height, 40px);
+    }
+    @include Tablet {
+        padding: vwt(8px) vwt(16px) vwt(8px) vwt(12px);
+    }
+    @include Mobile {
+        padding: vwm(8px) vwm(16px) vwm(8px) vwm(12px);
+        white-space: nowrap;
+    }
+
+    svg {
+        @include spacing(width, 24px);
+        @include spacing(height, 24px);
+
+        path {
+            stroke: var(--Text-Icon-Gray-Darker);
+        }
+
+        @include Mobile {
+            min-width: vwm(24px);
+        }
+    }
+
+    img {
+        @include Mobile {
+            min-width: vwm(24px);
+            height: vwm(24px);
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            background: var(--Button-Secondary-Main-Hover);
+        }
+    }
+
+    &:active {
+        background: var(--Button-Secondary-Main-Press);
+
+        .media-tab__badge {
+            color: var(--Text-Icon-Gray-Lighter);
+        }
+    }
+
+    &.active {
+        background: var(--Color1-Main);
+
+        svg path{
+            stroke: var(--Text-Icon-Gray-Lighter);
+        }
+
+        .media-tab__badge {
+            color: var(--Text-Icon-Gray-Lighter);
+        }
+
+        .media-tab__views {
+            background: var(--Text-Icon-Gray-Lighter);
+            color: var(--Text-Icon-Gray-Dark);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Button-Primary-Main-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Primary-Main-Press);
+        }
+    }
+
+    &__badge {
+        @include T3-B;
+        color: var(--Text-Icon-Gray-Darker);
+        transition: color 0.3s ease;
+    }
+
+    &__views {
+        @include spacing(border-radius, 12px);
+        background: var(--Gray-Dark);
+        @include spacing(padding-left, 4px);
+        @include spacing(padding-right, 4px);
+        @include spacing(height, 18px);
+        display: flex;
+        align-items: center;
+        @include T4-B;
+        color: var(--Text-Icon-Gray-Lighter);
+    }
+}
+

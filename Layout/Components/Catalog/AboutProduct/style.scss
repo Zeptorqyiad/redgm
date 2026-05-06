@@ -1,0 +1,260 @@
+.about-product {
+
+    &__content {
+        display: flex;
+        flex-direction: row;
+        gap: vw(60px);
+        padding: vw(60px);
+        background: var(--Gray-White);
+        @include spacing(border-radius, 24px);
+
+        @include HD {
+            @include spacing(gap, 40px);
+            padding: vwh(40px);
+        }
+        @include Tablet {
+            flex-direction: column;
+            padding: vwt(20px);
+        }
+        @include Mobile {
+            padding: vwm(20px);
+        }
+
+        &--ls {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            @include spacing(gap, 24px);
+        }
+
+        &--rs {
+            position: sticky;
+
+            @include Tablet {
+                position: relative;
+            }
+        }
+    }
+
+    &__title {
+        @include H3;
+        color: var(--Text-Icon-Gray-Black);
+        text-transform: uppercase;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        @include spacing(gap, 12px);
+        @include spacing(grid-auto-rows, 300px);
+        @include spacing(grid-template-rows, 300px);
+
+        @include Mobile {
+            display: flex;
+            flex-direction: column;
+            gap: vwm(12px);
+        }
+
+        &--item {
+            background: var(--Gray-Lighter);
+            @include spacing(border-radius, 12px);
+            border: vw(1px) solid var(--Gray-Light);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+
+            @include HD {
+                border: vwh(1px) solid var(--Gray-Light);
+            }
+            @include Tablet {
+                @include spacing(gap, 8px);
+                border: vwt(1px) solid var(--Gray-Light);
+            }
+            @include Mobile {
+                border: vwm(1px) solid var(--Gray-Light);
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        &-text {
+            padding-inline: vw(40px);
+            @include spacing(gap, 20px);
+            display: flex;
+            flex-direction: column;
+
+            @include HD {
+                padding-inline: vwh(28px);
+            }
+            @include Tablet {
+                @include spacing(padding-inline, 16px);
+            }
+            @include Mobile {
+                @include spacing(padding-block, 16px);
+            }
+
+            &--title {
+                @include T2-B;
+                color: var(--Text-Icon-Gray-Darker);
+            }
+
+            &--subtitle {
+                @include T2;
+                color: var(--Gray-Dark);
+            }
+        }
+    }
+
+    &__property {
+        width: vw(490px);
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 24px);
+        @include spacing(margin-top, 24px);
+
+        @include HD {
+            width: vwh(420px);
+        }
+        @include Tablet {
+            width: 100%;
+        }
+
+        &--title {
+            display: block;
+            @include spacing(padding-block, 8px);
+            @include spacing(padding-inline, 12px);
+            @include spacing(border-radius, 8px);
+            background: var(--Text-Icon-Gray-Lighter);
+            @include T2-B;
+            color: var(--Text-Icon-Gray-Dark);
+        }
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 8px);
+        padding-inline: vw(12px);
+
+        &--item {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            align-items: flex-start;
+            @include spacing(gap, 8px);
+            @include spacing(padding-bottom, 8px);
+            border-bottom: vw(2px) solid var(--Gray-Lighter);
+
+            @include HD {
+                border-bottom: vwh(2px) solid var(--Gray-Lighter);
+            }
+            @include Tablet {
+                border-bottom: vwt(2px) solid var(--Gray-Lighter);
+            }
+            @include Mobile {
+                border-bottom: vwm(2px) solid var(--Gray-Lighter);
+            }
+
+            span:first-child {
+                @include T2;
+                color: var(--Text-Icon-Gray-Medium);
+            }
+
+            span:last-child {
+                @include T2;
+                color: var(--Text-Icon-Gray-Dark);
+            }
+        }
+    }
+
+    &__cert {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 24px);
+
+        &--title {
+            @include H3;
+            color: var(--Text-Icon-Gray-Black);
+            display: block;
+            @include spacing(margin-top, 60px);
+
+            @include Tablet {
+                @include spacing(margin-top, 40px);
+            }
+        }
+    }
+
+    &__files {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+    }
+
+    &__file {
+        background: var(--Gray-Lighter);
+        @include spacing(padding, 12px);
+        @include spacing(padding-inline-end, 24px);
+        @include spacing(border-radius, 12px);
+        @include spacing(gap, 12px);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        cursor: pointer;
+        transition: background 0.3s;
+        will-change: background;
+
+        @include Tablet {
+            @include spacing(padding, 8px);
+            @include spacing(padding-inline-end, 16px);
+            @include spacing(gap, 8px);
+        }
+
+        &--icon {
+            background: var(--Gray-White);
+            @include spacing(padding, 8px);
+            @include spacing(border-radius, 8px);
+
+            svg {
+                @include spacing(width, 24px);
+                @include spacing(height, 24px);
+                color: var(--Text-Icon-Gray-Medium);
+            }
+        }
+
+        &--text {
+            @include T3;
+            color: var(--Text-Icon-Gray-Darker);
+            transition: color 0.3s;
+            will-change: color;
+        }
+
+        &--size {
+            @include T3;
+            color: var(--Text-Icon-Gray-Medium);
+            background: var(--Gray-White);
+            @include spacing(padding-inline, 4px);
+            @include spacing(padding-block, 1.5px);
+            @include spacing(border-radius, 8px);
+            margin-left: auto;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                .about-product__file--text {
+                    color: var(--Text-Icon-Color1-Main);
+                }
+            }
+        }
+
+        &:active {
+            background: var(--Color2-Lighter);
+
+            .about-product__file--text {
+                color: var(--Text-Icon-Color1-Dark);
+            }
+        }
+    }
+}

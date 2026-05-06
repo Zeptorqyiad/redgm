@@ -1,0 +1,53 @@
+  .button-close {
+    @include border-m;
+    position: absolute;
+    top: 0;
+    left: calc(100% + #{vw(20px)});
+    padding: vw(12px);
+    width: vw(48px);
+    height: vw(48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--Gray-Dark);
+
+    @include HD {
+      padding: vwh(12px);
+      width: vwh(48px);
+      height: vwh(48px);
+      left: calc(100% + #{vwh(20px)});
+    }
+
+    @include Tablet {
+      width: vwt(48px);
+      height: vwt(48px);
+      padding: vwt(12px);
+    }
+
+    @include Mobile {
+      position: static;
+      width: vwm(48px);
+      height: vwm(48px);
+      padding: vwm(12px);
+    }
+
+    svg {
+      width: vw(24px);
+      height: vw(24px);
+
+      @include HD {
+        width: vwh(24px);
+        height: vwh(24px);
+      }
+
+      @include Tablet {
+        width: vwt(24px);
+        height: vwt(24px);
+      }
+
+      @include Mobile {
+        width: vwm(24px);
+        height: vwm(24px);
+      }
+    }
+  }

@@ -1,0 +1,12 @@
+.post-content__button-like {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    @include spacing(gap, 8px);
+
+    &.btn-like__value,
+    span {
+        @include T3-B;
+        color: var(--Gray-Medium);
+    }
+}

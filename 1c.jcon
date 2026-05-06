@@ -1,0 +1,241 @@
+{
+    "#value": {
+        "column": [
+            {
+                "Name": "Ссылка",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}CatalogRef.Номенклатура",
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ]
+                },
+                "Title": "Ссылка",
+                "Width": "25"
+            },
+            {
+                "Name": "Код",
+                "ValueType": {
+                    "Type": [
+                        "{http://www.w3.org/2001/XMLSchema}string",
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "StringQualifiers": {
+                        "Length": 11,
+                        "AllowedLength": "Fixed"
+                    }
+                },
+                "Title": "Код",
+                "Width": "11"
+            },
+            {
+                "Name": "Наименование",
+                "ValueType": {
+                    "Type": [
+                        "{http://www.w3.org/2001/XMLSchema}string",
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "StringQualifiers": {
+                        "Length": 100,
+                        "AllowedLength": "Variable"
+                    }
+                },
+                "Title": "Наименование",
+                "Width": "100"
+            },
+            {
+                "Name": "НаименованиеПолное",
+                "ValueType": {
+                    "Type": [
+                        "{http://www.w3.org/2001/XMLSchema}string",
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "StringQualifiers": {
+                        "Length": 1024,
+                        "AllowedLength": "Variable"
+                    }
+                },
+                "Title": "НаименованиеПолное",
+                "Width": "1024"
+            },
+            {
+                "Name": "Артикул",
+                "ValueType": {
+                    "Type": [
+                        "{http://www.w3.org/2001/XMLSchema}string",
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "StringQualifiers": {
+                        "Length": 50,
+                        "AllowedLength": "Variable"
+                    }
+                },
+                "Title": "Артикул",
+                "Width": "50"
+            },
+            {
+                "Name": "ЕдиницаИзмерения",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}CatalogRef.УпаковкиЕдиницыИзмерения",
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ]
+                },
+                "Title": "ЕдиницаИзмерения",
+                "Width": "25"
+            },
+            {
+                "Name": "ВесЕдиницаИзмерения",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}CatalogRef.УпаковкиЕдиницыИзмерения",
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ]
+                },
+                "Title": "ВесЕдиницаИзмерения",
+                "Width": "25"
+            },
+            {
+                "Name": "ВидНоменклатуры",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}CatalogRef.ВидыНоменклатуры",
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ]
+                },
+                "Title": "ВидНоменклатуры",
+                "Width": "25"
+            },
+            {
+                "Name": "Производитель",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/core}Null",
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}CatalogRef.Производители"
+                    ]
+                },
+                "Title": "Производитель",
+                "Width": "25"
+            },
+            {
+                "Name": "Остаток",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/core}Null",
+                        "{http://www.w3.org/2001/XMLSchema}decimal"
+                    ],
+                    "NumberQualifiers": {
+                        "Digits": 38,
+                        "FractionDigits": 3,
+                        "AllowedSign": "Any"
+                    }
+                },
+                "Title": "Остаток",
+                "Width": "38"
+            },
+            {
+                "Name": "Цена",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "TypeSet": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}DefinedType.Цена"
+                    ]
+                },
+                "Title": "Цена",
+                "Width": "25"
+            },
+            {
+                "Name": "Состав",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "TypeSet": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}Characteristic.ДополнительныеРеквизитыИСведения"
+                    ]
+                },
+                "Title": "Состав",
+                "Width": "25"
+            },
+            {
+                "Name": "ДатаИзготовления",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "TypeSet": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}Characteristic.ДополнительныеРеквизитыИСведения"
+                    ]
+                },
+                "Title": "ДатаИзготовления",
+                "Width": "25"
+            },
+            {
+                "Name": "ДатаФасовки",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "TypeSet": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}Characteristic.ДополнительныеРеквизитыИСведения"
+                    ]
+                },
+                "Title": "ДатаФасовки",
+                "Width": "25"
+            },
+            {
+                "Name": "ГоденДо",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "TypeSet": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}Characteristic.ДополнительныеРеквизитыИСведения"
+                    ]
+                },
+                "Title": "ГоденДо",
+                "Width": "25"
+            },
+            {
+                "Name": "МассаНетто",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "TypeSet": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}Characteristic.ДополнительныеРеквизитыИСведения"
+                    ]
+                },
+                "Title": "МассаНетто",
+                "Width": "25"
+            },
+            {
+                "Name": "УсловияХранения",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "TypeSet": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}Characteristic.ДополнительныеРеквизитыИСведения"
+                    ]
+                },
+                "Title": "УсловияХранения",
+                "Width": "25"
+            },
+            {
+                "Name": "ВесТовараВТРУп",
+                "ValueType": {
+                    "Type": [
+                        "{http://v8.1c.ru/8.1/data/core}Null"
+                    ],
+                    "TypeSet": [
+                        "{http://v8.1c.ru/8.1/data/enterprise/current-config}Characteristic.ДополнительныеРеквизитыИСведения"
+                    ]
+                },
+                "Title": "ВесТовараВТРУп",
+                "Width": "25"
+            }
+        ]
+    }
+}

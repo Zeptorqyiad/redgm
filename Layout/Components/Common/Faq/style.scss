@@ -1,0 +1,181 @@
+.faq {
+    padding: vw(80px) 0;
+
+    @include HD {
+        padding: vwh(60px) 0;
+    }
+    @include Tablet {
+        padding: vwt(40px) 0;
+    }
+    @include Mobile {
+        padding: vwm(40px) 0;
+    }
+
+    &__container {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+
+        @include Tablet {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+
+    &__info {
+        padding-right: vw(120px);
+        width: vw(700px);
+
+        @include HD {
+            padding-right: vwh(80px);
+            width: vwh(498px);
+        }
+
+        @include Tablet {
+            padding-right: 0;
+            padding-bottom: vwt(40px);
+            width: vwt(360px);
+        }
+
+        @include Mobile {
+            padding-bottom: vwm(40px);
+            width: 100%;
+        }
+    }
+
+    &__title {
+        @include H2;
+        color: var(--Text-Icon-Gray-Black);
+        margin-bottom: vw(20px);
+        text-transform: uppercase;
+
+        @include HD {
+            margin-bottom: vwh(20px);
+        }
+
+        @include Tablet {
+            margin-bottom: vwt(12px);
+        }
+
+        @include Mobile {
+            margin-bottom: vwm(12px);
+        }
+    }
+
+    &__descr {
+        @include T2;
+        color: var(--Gray-Dark);
+        margin-bottom: vw(40px);
+
+        @include HD {
+            margin-bottom: vwh(40px);
+        }
+
+        @include Tablet {
+            margin-bottom: vwt(20px);
+        }
+
+        @include Mobile {
+            margin-bottom: vwm(20px);
+        }
+    }
+
+    &__callback {
+        padding: vw(13.5px) vw(20px);
+
+        @include HD {
+            padding: vwh(13.5px) vwh(20px);
+        }
+
+        @include Tablet {
+            padding: vwt(13.5px) vwt(20px);
+        }
+
+        @include Mobile {
+            padding: vwm(13.5px) vwm(20px);
+        }
+    }
+
+    &__list {
+        display: grid;
+        gap: vw(40px);
+        padding-left: vw(120px);
+        justify-content: flex-end;
+        border-left: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+
+        @include HD {
+            padding-left: vwh(80px);
+            gap: vwh(40px);
+            border-left: max(#{vwh(1px), 1px}) solid var(--Gray-Light);
+        }
+
+        @include Tablet {
+            padding-left: 0;
+            padding-top: vwt(40px);
+            gap: vwh(40px);
+            border-left: none;
+            border-top: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+        }
+
+        @include Mobile {
+            gap: vwm(40px);
+            padding-top: vwm(40px);
+            border-top: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+        }
+    }
+
+    &__accordions {
+        display: grid;
+        gap: vw(12px);
+        max-width: vw(955px);
+
+        @include HD {
+            max-width: vwh(699 px);
+            gap: vwh(12px);
+        }
+
+        @include Tablet {
+            max-width: 100%;
+            gap: vwt(12px);
+        }
+
+        @include Mobile {
+            gap: vwm(12px);
+        }
+    }
+}
+
+.promo-faq {
+    padding: 0;
+
+    & .faq__container {
+        padding: vw(80px) 0;
+        border-top: solid var(--Gray-Light);
+        @include spacing(border-width, 1px);
+        justify-content: flex-start;
+
+        @include HD {
+            padding: vwh(60px) 0;
+        }
+        @include Tablet {
+            padding: vwt(40px) 0;
+        }
+        @include Mobile {
+            padding: vwm(40px) 0;
+        }
+    }
+
+    & .faq__list {
+        li {
+            width: vw(955px);
+
+            @include HD {
+                width: vwh(699px);
+            }
+
+            @include Tablet {
+                width: 100%;
+            }
+        }
+    }
+}

@@ -1,0 +1,54 @@
+.promotions {
+    padding: vw(40px) 0 vw(80px);
+
+    @include HD {
+        padding: vwh(32px) 0 vwh(60px);
+    }
+
+    @include Tablet {
+        padding: 0 0 vwt(40px);
+    }
+
+    @include Mobile {
+        padding: 0 0 vwm(40px);
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: vw(60px) vw(12px);
+
+        @include HD {
+            gap: vwh(60px) vwh(12px);
+        }
+
+        @include Tablet {
+            grid-template-columns: repeat(2, 1fr);
+            gap: vwt(40px) vwt(12px);
+        }
+
+        @include Mobile {
+            grid-template-columns: 1fr;
+            gap: vwm(20px);
+        }
+    }
+
+    &__item {
+        width: vw(435px);
+        @include HD {
+            width: vwh(310px);
+        }
+
+        @include Tablet {
+            width: vwt(350px);
+        }
+
+        @include Mobile {
+            width: vwm(350px);
+        }
+    }
+
+    &__fs {
+        padding-bottom: 0;
+    }
+}

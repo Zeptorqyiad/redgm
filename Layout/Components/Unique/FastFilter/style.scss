@@ -1,0 +1,160 @@
+.fast-filter {
+    @include spacing(padding-block, 20px);
+
+    @include Tablet {
+        position: relative;
+        @include spacing(padding-block, 16px);
+    }
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        background: var(--Gray-White);
+        @include spacing(border-radius, 12px);
+        @include spacing(padding, 20px);
+    }
+
+    &__controls {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        @include spacing(gap, 12px);
+
+        @include Tablet {
+            button {
+                flex: 1;
+                justify-content: flex-start;
+            }
+        }
+        @include Mobile {
+            flex-direction: column;
+
+            button {
+                min-width: 100%;
+            }
+        }
+
+        button {
+            @include spacing(padding, 12px);
+
+            @include Tablet {
+                @include spacing(padding, 8px);
+            }
+        }
+
+        & .sort__button-modal {
+            svg:first-child {
+                @include spacing(padding, 4.5px);
+            }
+        }
+
+        & .hd-view {
+            @include Tablet {
+                display: none;
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+    }
+
+    &__tabs, &__tags {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding-top: vw(12px);
+        margin-top: vw(12px);
+        border-top: solid var(--Gray-Lighter);
+        @include spacing(gap, 12px);
+        @include spacing(border-width, 1px);
+
+        @include HD {
+            padding-top: vwh(12px);
+            margin-top: vwh(12px);
+        }
+        @include Tablet {
+            padding-top: vwt(8px);
+            margin-top: vwt(8px);
+            flex-wrap: nowrap;
+            overflow-y: scroll;
+        }
+        @include Mobile {
+            padding-top: vwm(8px);
+            margin-top: vwm(8px);
+        }
+    }
+
+    &__button {
+        &--category, &--promo, &--new, &--season {
+            position: relative;
+
+            & .btn__icon {
+                transition: 0.3s transform;
+            }
+
+            &:active {
+                & .btn {
+                    & .btn__icon {
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+
+            &.open {
+                & .btn__icon {
+                    transform: rotate(180deg);
+                }
+            }
+
+            @include Tablet {
+                display: none;
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        &--sort {
+            position: relative;
+            & .btn__right-arrow {
+                transition: 0.3s transform;
+            }
+            &:active {
+                & .btn {
+                    & .btn__right-arrow {
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+            &.open {
+                & .btn__right-arrow {
+                    transform: rotate(180deg);
+                }
+            }
+
+            @include Tablet {
+                display: flex;
+                flex: 1;
+
+                & .btn {
+                    width: 100%;
+                }
+            }
+
+            &-mobile {
+                display: none;
+
+                @include Mobile {
+                    display: flex;
+                    flex: 1;
+
+                    & .btn {
+                        width: 100%;
+                        height: vwm(40px);
+                    }
+                }
+            }
+            @include Mobile {
+                display: none;
+            }
+        }
+    }
+}

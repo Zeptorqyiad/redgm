@@ -1,0 +1,77 @@
+.modalCatalog-sort {
+    position: absolute;
+    z-index: 100;
+    @include spacing(top, 60px);
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease 0s;
+    display: flex;
+    align-items: center;
+    @include spacing(width, 260px);
+    background: var(--Gray-White);
+    @include spacing(padding, 12px);
+    @include spacing(border-radius, 12px);
+    border: vw(1px) solid var(--Gray-Light);
+
+    @include HD {
+        border: vwh(1px) solid var(--Gray-Light);
+    }
+    @include Tablet {
+        @include spacing(width, 318px);
+        border: vwt(1px) solid var(--Gray-Light);
+    }
+    @include Mobile {
+        display: none;
+    }
+
+    &__content {
+        position: relative;
+        transition: all 0.3s ease 0s;
+        color: var(--Gray-Dark);
+        width: 100%;
+
+        & .filter-modal__category-content {
+            a {
+                @include spacing(padding-block, 8px);
+                @include spacing(padding-inline-start, 12px);
+                @include spacing(padding-inline-end, 16px);
+                justify-content: center;
+                @include spacing(height, 37px);
+            }
+
+            @include Tablet {
+                @include spacing(gap, 10px);
+            }
+        }
+
+        & .toggle {
+            padding: 0;
+        }
+    }
+
+    &__wrap {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 8px);
+        text-align: center;
+        align-items: center;
+
+        & .btn {
+            width: 100%;
+            @include spacing(padding-block, 8px);
+            @include spacing(height, 37px);
+            justify-content: center !important;
+
+            &.active {
+                background: var(--Color1-Lighter);
+                color: var(--Text-Icon-Gray-Darker);
+            }
+        }
+    }
+
+    &.open {
+        opacity: 1;
+        visibility: visible;
+    }
+}

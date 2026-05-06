@@ -1,0 +1,62 @@
+.welcome-item__btn{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    gap: vw(8px);
+    padding: vw(12px) vw(20px) vw(12px) vw(16px);
+    border-radius: vw(8px);
+    @include transition-primary;
+    white-space: nowrap;
+
+    @include HD {
+        gap: vwh(8px);
+        padding: vwh(12px) vwh(20px) vwh(12px) vwh(16px);
+        border-radius: vwh(8px);
+    }
+    @include Tablet {
+        gap: vwt(8px);
+        padding: vwt(12px) vwt(20px) vwt(12px) vwt(16px);
+        border-radius: vwt(8px);
+    }
+    @include Mobile {
+        gap: vwm(8px);
+        padding: vwm(8px) vwm(16px) vwm(8px) vwm(12px);
+        border-radius: vwm(8px);
+    }
+
+
+    &.light {
+        background: var(--Button-Primary-Main-Static, #D90B0B);
+        color: var(--Text-Icon-Gray-White, #FFF);
+
+        @include T3-B;
+
+        @media (any-hover: hover) {
+            &:hover {
+                background: var(--Button-Primary-Main-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Primary-Main-Press);
+        }
+    }
+    &.dark {
+        background: var(--Button-Secondary-Main-Static, #F7F2EB);
+        color: var(--Text-Icon-Gray-Darker, #262625);
+
+        @include T3-B;
+
+        @media (any-hover: hover) {
+            &:hover {
+                background: var(--Button-Secondary-Main-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Secondary-Main-Press);
+            color: var(--Gray-White);
+        }
+    }
+}

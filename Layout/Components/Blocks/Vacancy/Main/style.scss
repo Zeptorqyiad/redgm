@@ -1,0 +1,129 @@
+.vacancy-main {
+    @include spacing(padding-top, 80px, 60px, 40px, 40px);
+    @include spacing(padding-bottom, 80px, 60px, 40px, 40px);
+
+    &__container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        align-items: flex-start;
+        @include spacing(gap, 20px, 0, 40px, 40px);
+
+        @include Tablet {
+            display: flex;
+            flex-direction: column;
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &_left {
+        position: sticky;
+        @include spacing(top, 100px);
+        @include spacing(padding-right, 180px, 60px, 0, 0);
+
+        @include Tablet {
+            position: static;
+            order: 1;
+            border-top: solid var(--Gray-Light);
+            @include spacing(padding-top, 40px);
+            @include border-w(1px);
+        }
+    }
+
+    &_right {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 20px, 20px, 12px, 12px);
+    }
+
+    &__title {
+        text-transform: uppercase;
+        color: var(--Text-Icon-Gray-Black);
+        @include spacing(margin-bottom, 40px, 40px, 0, 0);
+        @include H2;
+
+        &_desk {
+            @include Tablet {
+                display: none;
+            }
+        }
+
+        &_mobile {
+            display: none;
+
+            @include Tablet {
+                display: block;
+            }
+        }
+    }
+
+    &__block {
+        border: solid var(--Gray-Light);
+        background: var(--Gray-White);
+        @include spacing(padding, 32px, 32px, 32px, 20px);
+        @include border-r(12px);
+        @include border-w(1px);
+
+        &-title {
+            text-transform: uppercase;
+            color: var(--Text-Icon-Gray-Black);
+            @include spacing(margin-bottom, 12px);
+            @include H4;
+            font-weight: bold;
+
+            @include Mobile {
+                @include H5;
+                font-weight: bold;
+            }
+        }
+
+        &-text {
+            color: var(--Text-Icon-Gray-Dark);
+            @include spacing(margin-bottom, 20px);
+            @include T2;
+
+            @include Mobile {
+                @include T3;
+            }
+        }
+    }
+
+    &__btns {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+    }
+
+    &__btn {
+        width: 100%;
+
+        .btn__text {
+            @include T3-B;
+        }
+    }
+
+    &__empty {
+        display: flex;
+        flex-direction: column;
+        border: solid var(--Gray-Light);
+        color: var(--Text-Icon-Gray-Medium);
+        background: var(--Gray-White);
+        @include spacing(gap, 12px);
+        @include spacing(padding, 40px, 40px, 20px, 20px);
+        @include border-r(12px);
+        @include border-w(1px);
+
+        &-title {
+            text-transform: uppercase;
+            @include H4;
+            font-weight: bold;
+        }
+
+        &-text {
+            @include T1-B;
+
+            @include Tablet {
+                @include T2-B;
+            }
+        }
+    }
+}

@@ -1,0 +1,52 @@
+.steps-card {
+    padding: vw(40px);
+    display: flex;
+    flex-direction: column;
+    gap: vw(40px);
+
+    @include HD {
+        padding: vwh(32px);
+        gap: vwh(40px);
+    }
+
+    @include Tablet {
+        @include spacing(padding, 20px);
+        @include spacing(gap, 20px);
+    }
+
+    &__title {
+        @include H3;
+        color: var(--Gray-Black);
+        text-transform: uppercase;
+    }
+
+    &__text  {
+        @include T1;
+        color: var(--Gray-Dark);
+
+        @include HD {
+            @include T2 ;
+        }
+    }
+
+    img {
+        @include border-l;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &-text {
+        @include bg;
+    }
+
+    &-img {
+        padding: 0;
+    }
+
+    &-plug {
+        @include Tablet {
+            display: none;
+        }
+    }
+}

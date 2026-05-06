@@ -1,0 +1,213 @@
+.prod-category {
+    padding: vw(80px) 0 vw(60px);
+
+    @include HD {
+        padding: vwh(60px) 0 vwh(32px);
+    }
+    @include Tablet {
+        padding: vwt(40px) 0;
+    }
+    @include Mobile {
+        padding: vwm(40px) 0;
+    }
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 60px);
+
+        @include Tablet {
+            @include spacing(gap, 40px);
+        }
+        @include Mobile {
+            @include spacing(gap, 24px);
+        }
+    }
+
+    &__top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+
+        &--ls {
+            display: flex;
+            flex-direction: column;
+            @include spacing(gap, 20px);
+            align-items: flex-start;
+            flex-basis: vw(878px);
+
+            @include HD {
+                flex-basis: vwh(580px);
+            }
+            @include Tablet {
+                flex-basis: vwt(355px);
+            }
+            @include Mobile {
+                flex-basis: 100%;
+            }
+        }
+    }
+
+    &__title {
+        @include H2;
+        color: var(--Text-Icon-Gray-Black);
+        text-transform: uppercase;
+    }
+
+    &__subtitle {
+        @include T2;
+        color: var(--Gray-Dark);
+        text-transform: initial;
+    }
+
+    &__link {
+        padding: vw(13.5px) vw(20px);
+
+        span {
+            text-transform: initial;
+        }
+
+        @include HD {
+            @include spacing(padding-block, 9.5px);
+            @include spacing(padding-inline, 16px);
+        }
+
+        @include Mobile {
+            display: none;
+        }
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        @include spacing(gap, 12px);
+
+        @include Tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        @include Mobile {
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: var(--Gray-White);
+        @include spacing(border-radius, 12px);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                .prod-category__item_top--image {
+                    transform: scale(1.1);
+                }
+
+                .prod-category__item_bottom--title {
+                    color: var(--Text-Icon-Color1-Main);
+                }
+            }
+        }
+
+        &:active {
+            .prod-category__item_bottom--title {
+                color: var(--Text-Icon-Color1-Darker);
+
+                svg {
+                    transform: rotate(45deg);
+                }
+            }
+
+            .prod-category__item_bottom {
+                background-color: var(--Color1-Lighter);
+            }
+        }
+
+        &_top {
+            display: flex;
+            justify-content: center;
+            @include spacing(padding-top, 20px);
+            @include spacing(padding-inline, 24px);
+
+            @include Tablet {
+                @include spacing(padding-top, 12px);
+                @include spacing(padding-inline, 20px);
+            }
+
+            &--image {
+                position: relative;
+                z-index: 5;
+                object-fit: contain;
+                transition: transform 0.3s;
+                will-change: transform;
+                height: vw(300px);
+                user-select: none;
+
+                @include HD {
+                    height: vwh(215px);
+                }
+                @include Tablet {
+                    @include spacing(height, 180px);
+                }
+            }
+        }
+
+        &_bottom {
+            position: relative;
+            z-index: 10;
+            @include spacing(padding-block, 20px);
+            @include spacing(padding-inline, 24px);
+            @include spacing(gap, 12px);
+            background-color: var(--Gray-White);
+            transition: background-color 0.3s;
+            will-change: background-color;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            height: 100%;
+
+            @include Tablet {
+                @include spacing(gap, 8px);
+                @include spacing(padding-block, 12px);
+                @include spacing(padding-inline, 20px);
+            }
+
+            &--title {
+                @include H4;
+                color: var(--Text-Icon-Gray-Darker);
+                text-transform: uppercase;
+                transition: color 0.3s;
+                will-change: color;
+
+                svg {
+                    @include icon(24px);
+                    transition: transform 0.3s;
+                    will-change: transform;
+                }
+            }
+
+            &--text {
+                @include T3;
+                color: var(--Gray-Dark);
+                user-select: none;
+            }
+
+            &--pid {
+                display: flex;
+                flex-direction: column;
+                @include spacing(gap, 8px);
+                width: 100%;
+
+                a {
+                    width: 100%;
+                    @include T3-B;
+                    color: var(--Text-Icon-Gray-Dark);
+                    background: var(--Tab-Primary-Main-Static);
+                    @include spacing(padding-block, 8px);
+                    @include spacing(padding-inline, 12px);
+                    @include spacing(border-radius, 8px);
+                }
+            }
+        }
+    }
+}

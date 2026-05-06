@@ -1,0 +1,450 @@
+.btn {
+    /*----------CORE STYLE-----------*/
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: transparent solid;
+    width: fit-content;
+    touch-action: manipulation;
+    @include transition((border, background, color, opacity, transform));
+    @include spacing(border-width, 2px);
+
+    &__text {
+
+    }
+
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        svg {
+            display: inline-block;
+            @include transition((fill, stroke));
+        }
+    }
+
+    &__count {
+        background: var(--Other-Status-Error-Dark);
+        color: var(--Text-Icon-Gray-White);
+        @include T4-B;
+        @include spacing(padding-inline, 4px);
+        @include spacing(border-radius, 12px);
+    }
+
+    &__loader {
+        display: none;
+    }
+
+    &.loading {
+        .btn__loader {
+            display: block;
+        }
+
+        .btn__text,
+        .btn__icon {
+            display: none;
+        }
+    }
+
+    &.w-full {
+        width: 100%;
+    }
+
+    /*============QUICK CONFIG============*/
+    &-size_l {
+        @include T2-B;
+        @include spacing(border-radius, 8px);
+    }
+    &-size_m {
+        @include T2-B;
+        @include spacing(border-radius, 8px);
+    }
+    &-size_s {
+        @include T3-B;
+        @include spacing(border-radius, 8px);
+    }
+    &-size_xs {
+        @include T3-B;
+        @include spacing(border-radius, 8px);
+    }
+    /*====================================*/
+
+    /*----------STYLES-----------*/
+    &-primary {
+        background: var(--Color1-Main);
+        color: var(--Gray-White);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Color1-Light);
+            }
+        }
+
+        &:active {
+            background: var(--Color1-Dark);
+        }
+    }
+
+    &-secondary {
+        background: var(--Gray-Lighter);
+        color: var(--Gray-Darker);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Color1-Lighter);
+            }
+        }
+
+        &:active {
+            background: var(--Color1-Light);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            background: var(--Gray-Medium);
+            color: var(--Gray-White);
+        }
+    }
+
+    &-outline {
+        background: transparent;
+        color: var(--Text-Icon-Gray-Dark);
+        border-color: var(--Tab-Outline-Main-Static);
+
+        &.active {
+            border-color: var(--Tab-Outline-Main-Active);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: transparent;
+                color: var(--Text-Icon-Gray-Dark);
+                border-color: var(--Tab-Outline-Main-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Tab-Outline-Main-Press);
+            color: var(--Text-Icon-Gray-Dark);
+            border-color: var(--Tab-Outline-Main-Hover);
+        }
+    }
+
+    &-white {
+        background: var(--Button-Gray-Dark-Static);
+        color: var(--Text-Icon-Gray-Darker);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Button-Gray-Dark-Hover);
+                color: var(--Text-Icon-Gray-Darker);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Gray-Dark-Press);
+            color: var(--Text-Icon-Gray-White);
+        }
+    }
+
+    &-accent {
+        background: var(--Button-Gray-Main-Static);
+        color: var(--Text-Icon-Gray-White);
+
+        svg {
+            color: var(--Other-Social-Tg);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Button-Gray-Main-Hover);
+                color: var(--Text-Icon-Gray-White);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Gray-Main-Press);
+            color: var(--Text-Icon-Gray-White);
+        }
+    }
+
+    &-monochrome {
+        background: transparent;
+        color: var(--Text-Icon-Gray-Darker);
+        border-color: var(--Button-Monochrome-Main-Static);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Button-Monochrome-Main-Static);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Monochrome-Main-Press);
+            color: var(--Text-Icon-Gray-White);
+            border-color: var(--Button-Monochrome-Main-Press);
+        }
+    }
+
+    &-outred {
+        background: transparent;
+        color: var(--Gray-Darker);
+        border-color: var(--Button-Outline-Dark-Static);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Button-Outline-Dark-Hover);
+                color: var(--Text-Icon-Gray-White);
+                border-color: var(--Button-Outline-Dark-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Outline-Dark-Press);
+            color: var(--Text-Icon-Gray-White);
+            border-color: var(--Button-Outline-Dark-Press);
+        }
+    }
+
+    /*----------SIZES-----------*/
+    &-size_l {
+        @include spacing(gap, 12px);
+        @include spacing(height, 56px);
+        @include spacing(padding-inline, 24px);
+
+        &:has(.btn__icon_left) {
+            @include spacing(padding-left, 20px);
+        }
+
+        &:has(.btn__icon_right) {
+            @include spacing(padding-right, 20px);
+        }
+
+        &:has(.btn__icon_center) {
+            @include spacing(padding-inline, 16px);
+        }
+
+        .btn__icon {
+            svg {
+                @include spacing(width, 24px);
+                @include spacing(height, 24px);
+            }
+        }
+
+        .btn__loader {
+            @include spacing(width, 24px);
+            @include spacing(height, 24px);
+        }
+    }
+
+    &-size_m {
+        @include spacing(height, 48px);
+        @include spacing(padding-inline, 20px);
+        @include spacing(gap, 8px);
+
+        @include Mobile {
+            @include spacing(padding-inline, 18px);
+        }
+
+        &:has(.btn__icon_left) {
+            @include spacing(padding-left, 12px);
+        }
+
+        &:has(.btn__icon_right) {
+            @include spacing(padding-right, 16px);
+        }
+
+        &:has(.btn__icon_center) {
+            @include spacing(padding-inline, 10px);
+        }
+
+        .btn__icon {
+            svg {
+                @include spacing(width, 24px);
+                @include spacing(height, 24px);
+            }
+        }
+
+        .btn__loader {
+            @include spacing(width, 24px);
+            @include spacing(height, 24px);
+        }
+    }
+
+    &-size_s {
+        @include spacing(padding, 8px);
+        @include spacing(height, 40px);
+        @include spacing(gap, 8px);
+
+        &:has(.btn__icon_left) {
+            @include spacing(padding-left, 12px);
+        }
+
+        &:has(.btn__icon_right) {
+            @include spacing(padding-right, 12px);
+        }
+
+        &:has(.btn__icon_center) {
+            @include spacing(padding-block, 8px);
+        }
+
+        .btn__icon {
+            svg {
+                @include spacing(width, 24px);
+                @include spacing(height, 24px);
+            }
+        }
+
+        .btn__loader {
+            @include spacing(width, 24px);
+            @include spacing(height, 24px);
+        }
+    }
+
+    &-size_xs {
+        @include spacing(height, 32px);
+        @include spacing(padding-inline, 4px);
+        @include spacing(padding-block, 4px);
+        @include spacing(gap, 4px);
+
+        &:has(.btn__icon_left) {
+            @include spacing(padding-left, 4px);
+        }
+
+        &:has(.btn__icon_right) {
+            @include spacing(padding-right, 4px);
+        }
+
+        &:has(.btn__icon_center) {
+            @include spacing(padding-inline, 4px);
+        }
+
+        .btn__icon {
+            svg {
+                @include spacing(width, 16px);
+                @include spacing(height, 16px);
+            }
+        }
+
+        .btn__loader {
+            @include spacing(width, 16px);
+            @include spacing(height, 16px);
+        }
+    }
+
+    /*----------THEME-----------*/
+    &-theme_dark {
+        &.btn-primary {
+            background: var(--gray-dark);
+            color: var(--gray-white);
+            border-color: var(--gray-dark);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    color: var(--color1-light);
+                }
+            }
+
+            &:active {
+                background: var(--gray-darker);
+                color: var(--color1-main);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                background: var(--gray-dark);
+            }
+        }
+
+        &.btn-accent {
+            background: var(--color2-dark);
+            color: var(--gray-white);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background: var(--color2-main);
+                }
+            }
+
+            &:active {
+                background: var(--color2-darker);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                background: var(--gray-dark);
+            }
+        }
+
+        &.btn-secondary {
+            background: var(--gray-dark);
+            color: var(--gray-white);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background: var(--gray-medium);
+                }
+            }
+
+            &:active {
+                background: var(--gray-darker);
+                border-color: var(--gray-dark);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                background: var(--gray-medium);
+                color: var(--gray-dark);
+            }
+        }
+
+        &.btn-gray {
+            background: var(--gray-white);
+            color: var(--gray-darker);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background: var(--gray-light);
+                }
+            }
+
+            &:active {
+                background: var(--gray-medium);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                background: var(--gray-medium);
+                color: var(--gray-dark);
+            }
+        }
+
+        &.btn-outline {
+            background: transparent;
+            color: var(--gray-white);
+            border-color: var(--color1-main);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background: var(--color1-light);
+                    border-color: var(--color1-light);
+                }
+            }
+
+            &:active {
+                background: var(--color1-dark);
+                border-color: var(--color1-dark);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                background: var(--gray-medium);
+                color: var(--gray-dark);
+                border-color: transparent;
+            }
+        }
+    }
+}

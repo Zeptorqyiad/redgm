@@ -1,0 +1,40 @@
+.vendors-logo {
+  @include bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: vw(20px) vw(30px);
+
+  @include HD {
+    padding: vwh(18px) vwh(28px);
+  }
+
+  @include Tablet {
+    padding: vwt(15px);
+  }
+
+  @include Mobile {
+    padding: vwm(15px);
+  }
+
+  img {
+    width: vw(160px);
+    height: vw(120px);
+    object-fit: cover;
+
+    @include HD {
+      width: vwh(148px);
+      height: vwh(111px);
+    }
+
+    @include Tablet {
+      width: vwt(123px);
+      height: vwt(91px);
+    }
+
+    @include Mobile {
+      width: vwm(123px);
+      height: vwm(91px);
+    }
+  }
+}

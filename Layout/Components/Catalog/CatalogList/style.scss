@@ -1,0 +1,29 @@
+.catalog-list {
+    padding: vw(20px) 0 vw(80px) 0;
+
+    @include HD {
+        padding: vwh(20px) 0 vwh(80px) 0;
+    }
+    @include Tablet {
+        padding: vwt(20px) 0 vwt(40px) 0;
+    }
+    @include Mobile {
+        padding: vwm(20px) 0 vwm(40px) 0;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        @include spacing(row-gap, 40px);
+        @include spacing(column-gap, 12px);
+
+        @include Tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        @include Mobile {
+            display: flex;
+            flex-direction: column;
+            gap: vwm(40px);
+        }
+    }
+}

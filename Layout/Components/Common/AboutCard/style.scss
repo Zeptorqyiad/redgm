@@ -1,0 +1,149 @@
+.about-item {
+    position: relative;
+    @include bg;
+    height: 100%;
+    padding: vw(40px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    &:nth-child(1) {
+        grid-area: volume;
+
+        @include Tablet{
+            height: vwt(136px);
+        }
+        @include Mobile {
+            height: vwm(136px);
+        }
+    }
+    &:nth-child(2) {
+        grid-area: best;
+
+        @include Tablet{
+            height: vwt(136px);
+        }
+        @include Mobile {
+            height: vwm(136px);
+        }
+    }
+    &:nth-child(3) {
+        grid-area: stock;
+
+        @include Tablet{
+            height: vwt(232px);
+        }
+        @include Mobile {
+            height: vwm(208px);
+        }
+    }
+    &:nth-child(4) {
+        grid-area: team;
+
+        @include Tablet{
+            height: vwt(232px);
+        }
+        @include Mobile {
+            height: vwm(208px);
+        }
+    }
+    &:nth-child(5) {
+        grid-area: subtext;
+        grid-column: 1 / -1;
+
+        @include Tablet {
+            height: vwt(152px);
+        }
+        @include Mobile {
+            height: vwm(152px);
+        }
+    }
+    &__subtitle{
+        margin: vw(40px) 0;
+
+        @include HD {
+            margin: vwh(40px) 0;
+            padding-right: vwh(40px);
+        }
+        @include Tablet {
+            margin: vwt(40px) 0;
+            padding-right: 0;
+        }
+        @include Mobile {
+            width: 100%;
+            margin: vwm(40px) 0;
+        }
+    }
+
+    @include HD {
+        padding: vwh(32px);
+    }
+    @include Tablet {
+        padding: vwt(20px);
+    }
+    @include Mobile {
+        padding: vwm(20px);
+    }
+
+    div {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        z-index: 1;
+
+        span {
+            color: white;
+        }
+    }
+
+    &:last-child {
+        display: block;
+        align-items: flex-start;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background-color: transparent;
+    }
+    &:first-child {
+        color: var(--Gray-Black);
+        display: flex;
+        flex-direction: column;
+        padding: vw(40px);
+
+        .about-item__num{
+            color: var(--Gray-Black, #0D0C0B);
+        }
+        @include Tablet {
+            height: vwt(166px);
+            padding: vwt(40px);
+            width: 100%;
+        }
+        @include Mobile {
+            height: vwm(184px);
+            padding: vwm(20px);
+            width: 100%;
+        }
+    }
+
+    &__subtitle{
+        color: var(--Color1-Dark, #990808);
+        font-variant-numeric: lining-nums proportional-nums;
+        @include H3;
+        text-transform: uppercase;
+    }
+    &__num {
+        @include H2;
+        text-transform: uppercase;
+        color: var(--Color1-Dark);
+    }
+    &__text {
+        @include T1;
+        color: var(--Gray-Dark);
+
+        @include HD {
+            @include T2;
+        }
+    }
+}
+

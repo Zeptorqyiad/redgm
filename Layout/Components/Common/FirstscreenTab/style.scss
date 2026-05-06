@@ -1,0 +1,328 @@
+.firstscreen-tab {
+    position: relative;
+    z-index: 11;
+    width: vw(362px);
+    transition: all 0.4s ease;
+
+    &:not(:last-child)::after{
+        content: "";
+        position: absolute;
+        right: vw(-1px);
+        bottom: 0;
+        width: vw(1px);
+        height: vw(146px);
+        background: var(--Gray-Medium, #999691);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            .firstscreen-tab__line{
+                height: vw(1px);
+
+                @include HD {
+                    height: vwh(1px);
+                }
+                @include Tablet {
+                    height: vwt(1px);
+                }
+                @include Mobile {
+                    height: vwm(1px);
+                }
+            }
+            .firstscreen-tab__content{
+                height: vw(291px);
+
+                @media (hover: hover) and (pointer: fine) {
+                    &:hover {
+                        border-radius: vw(12px) vw(12px) 0 0;
+                    }
+                }
+
+                @include HD {
+                    height: vwh(212px);
+
+                    @media (hover: hover) and (pointer: fine) {
+                        &:hover {
+                            border-radius: vwh(12px) vwh(12px) 0 0;
+                        }
+                    }
+                }
+                @include Tablet {
+                    height: vwt(184px);
+                }
+                @include Mobile {
+                    height: vwm(184px);
+                }
+            }
+            .firstscreen-tab__wrapper svg {
+                transform: rotate(0);
+            }
+            .firstscreen-tab__text{
+                height: vw(120px);
+
+                @include HD {
+                    height: vwh(90px);
+                }
+                @include Tablet {
+                    height: vwt(72px);
+                }
+                @include Mobile {
+                    height: vwm(72px);
+                }
+            }
+        }
+    }
+
+    @include HD {
+        width: vwh(255px);
+
+        &:not(:last-child)::after{
+            content: "";
+            position: absolute;
+            right: vwh(-1px);
+            bottom: 0;
+            width: vwh(1px);
+            height: vwh(101px);
+            background: var(--Gray-Medium, #999691);
+        }
+    }
+    @include Tablet {
+        width: vwt(280px);
+
+        &:not(:last-child)::after{
+            content: none;
+
+        }
+    }
+    @include Mobile {
+        width: vwm(280px);
+    }
+
+    &__content{
+        display: flex;
+        height: vw(156px);
+        flex-direction: column;
+        gap: vw(12px);
+        background: rgba(0, 0, 0, 0.50);
+        backdrop-filter: blur(vw(16px));
+        padding: vw(32px);
+        transition: all 0.4s ease;
+
+        &.first-tab{
+            border-radius: vw(12px) 0 0 vw(12px);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    border-radius: vw(12px) vw(12px) 0 vw(12px) !important;
+                }
+            }
+
+            @include HD {
+                border-radius: vwh(12px) 0 0 vwh(12px);
+
+                @media (hover: hover) and (pointer: fine) {
+                    &:hover {
+                        border-radius: vwh(12px) vwh(12px) 0 vwh(12px) !important;
+                    }
+                }
+            }
+        }
+        &.last-tab{
+            border-radius: 0 vw(12px) vw(12px) 0;
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    border-radius: vw(12px) vw(12px) vw(12px) 0 !important;
+                }
+            }
+
+            @include HD {
+                border-radius: 0 vwh(12px) vwh(12px) 0;
+
+                @media (hover: hover) and (pointer: fine) {
+                    &:hover {
+                        border-radius: vwh(12px) vwh(12px) vwh(12px) 0 !important;
+                    }
+                }
+            }
+        }
+
+        @include HD {
+            height: vwh(109px);
+            gap: vwh(12px);
+            backdrop-filter: blur(vwh(16px));
+            padding: vwh(16px);
+        }
+        @include Tablet {
+            gap: vwt(12px);
+            padding: vwt(12px);
+        }
+        @include Mobile {
+            gap: vwm(12px);
+            padding: vwm(12px);
+        }
+    }
+
+    &__wrapper{
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+
+        img{
+            padding: vw(8px);
+            border-radius: vw(8px);
+            background: var(--Text-Icon-Color1-Dark, #B20909);
+            width: vw(40px);
+            height: vw(40px);
+
+            @include HD {
+                padding: vwh(8px);
+                border-radius: vwh(8px);
+                background: var(--Text-Icon-Color1-Dark, #B20909);
+                width: vwh(32px);
+                height: vwh(32px);
+            }
+            @include Tablet {
+                background: transparent;
+                filter: brightness(0) saturate(100%) invert(16%) sepia(100%) saturate(6054%) hue-rotate(0deg) brightness(100%) contrast(119%);
+                padding: 0;
+                width: vwt(24px);
+                height: vwt(24px);
+            }
+            @include Mobile {
+                width: vwm(24px);
+                height: vwm(24px);
+            }
+        }
+
+        svg{
+            transform: rotate(-45deg);
+            transition: transform 0.4s ease;
+        }
+    }
+
+    &__title{
+        color: var(--Text-Icon-Gray-Lighter, #F7F2EB);
+        @include T1;
+
+        @include HD {
+            @include T3;
+        }
+    }
+
+    &__line{
+        width: 100%;
+        height: vw(0px);
+        background: var(--Text-Icon-Gray-Medium, #999691);
+        transition: height 0.4s ease;
+
+        @include HD {
+            height: vwh(0px);
+        }
+        @include Tablet {
+            height: vwt(0px);
+        }
+        @include Mobile {
+            height: vwm(0px);
+        }
+    }
+
+    &__text{
+        color: var(--Text-Icon-Gray-Lighter, #F7F2EB);
+        font-variant-numeric: lining-nums proportional-nums;
+        @include T2;
+        height: vw(0px);
+        overflow: hidden;
+        transition: height 0.4s ease;
+
+        @include HD {
+            height: vwh(0px);
+            @include T4;
+        }
+        @include Tablet {
+            height: vwt(0px);
+        }
+        @include Mobile {
+            height: vwm(0px);
+        }
+    }
+
+    &:active {
+        .firstscreen-tab__content{
+            background: var(--Gray-Black, #0D0C0B);
+        }
+    }
+}
+
+.firstscreen-main__content-bottom--tablet{
+    position: relative;
+    z-index: 1;
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+
+    @include Tablet {
+        display: flex;
+        opacity: 1;
+        visibility: visible;
+        overflow-x: scroll;
+        height: 100%;
+        margin-top: vwt(20px);
+        gap: vwt(8px);
+        width: 100%;
+
+        .firstscreen-tab__content{
+            width: vwt(280px);
+            height: vwt(184px);
+            background: rgba(0, 0, 0, 0.80);
+            backdrop-filter: blur(vwt(16px));
+            border-radius: vwt(8px);
+
+            &:active {
+                background: var(--Gray-Black, #0D0C0B);
+
+                .firstscreen-tab__wrapper svg {
+                    transform: rotate(0);
+                }
+            }
+        }
+
+        .firstscreen-tab__line{
+            opacity: 1;
+            height: vwt(1px);
+        }
+
+        .firstscreen-tab__text{
+            height: vwt(72px);
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+
+    @include Mobile {
+        margin-top: vwm(20px);
+        gap: vwm(8px);
+        height: vwm(184px);
+
+        .firstscreen-tab__line {
+            opacity: 1;
+            height: vwm(1px);
+        }
+
+        .firstscreen-tab__content{
+            min-width: vwm(280px);
+            height: vwm(184px);
+            backdrop-filter: blur(vwm(16px));
+            border-radius: vwm(8px);
+        }
+
+        .firstscreen-tab__line{
+            height: vwm(1px);
+        }
+
+        .firstscreen-tab__text{
+            height: vwm(72px);
+        }
+    }
+}
+

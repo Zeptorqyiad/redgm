@@ -1,0 +1,158 @@
+.modal-to-vacancy {
+    position: fixed;
+    bottom: vw(156px);
+    @include spacing(left, -560px);
+    z-index: 90;
+    transition: all 0.3s ease-in-out;
+
+    @include HD {
+        bottom: vwh(156px);
+    }
+    @include Tablet {
+        bottom: vwt(150px);
+    }
+    @include Mobile {
+        display: none !important;
+    }
+
+    &__content {
+        @include spacing(width, 380px);
+        @include bg;
+        background: var(--Gray-Darker, #262625);
+        @include spacing(padding, 12px);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: vw(12px);
+
+        @include HD {
+            @include spacing(gap, 8px);
+        }
+        @include Mobile {
+            padding: vwm(8px);
+            width: vwm(350px);
+            border: none;
+        }
+
+        &--top{
+            position: relative;
+            display: flex;
+            @include spacing(gap, 12px);
+        }
+    }
+
+    &__title {
+        color: var(--Gray-White, #FFF);
+        @include T2-B;
+        flex-basis: 85%;
+
+        span{
+            color: var(--Color1-Lighter, #FCD2D2);
+            font-variant-numeric: lining-nums proportional-nums;
+            @include T2-B;
+        }
+
+        @include Tablet {
+            flex-basis: 94%;
+        }
+        @include Mobile {
+            flex-basis: 90%;
+        }
+        @include Mobile {
+            user-select: none;
+            max-width: vwm(310px);
+            @include T3-B;
+
+            span,i{
+                @include T3-B;
+            }
+        }
+    }
+
+    &-close {
+        @include spacing(padding, 8px);
+        @include spacing(width, 40px);
+        @include spacing(height, 40px);
+        @include spacing(border-radius, 4px);
+        background: var(--Button-Gray-Main-Static, #454443);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.3s ease;
+        will-change: background-color;
+
+        @include Tablet {
+            @include spacing(width, 32px);
+            @include spacing(height, 32px);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background-color: var(--Gray-Medium);
+            }
+        }
+        &:active {
+            background-color: var(--Gray-Darker);
+        }
+    }
+
+    &.over-cookies {
+        bottom: vw(213px);
+
+        @include HD {
+            bottom: vwh(206px);
+        }
+        @include Tablet {
+            bottom: vwt(276px);
+        }
+        @include Mobile {
+            display: none;
+        }
+    }
+
+    &.over-bot {
+        @include spacing(bottom, 20px);
+    }
+
+    &.show{
+        left: vw(52px);
+
+        @include HD {
+            left: vwh(44px);
+        }
+        @include Tablet {
+            @include spacing(left, 12px);
+        }
+    }
+
+    & .welcome-item__btn {
+        background: var(--Button-Secondary-Main-Static, #F7F2EB);
+        color: var(--Text-Icon-Gray-Darker, #262625);
+        @include spacing(gap, 8px);
+        @include spacing(padding-block-start, 8px);
+        @include spacing(padding-block-end, 8px);
+        @include spacing(padding-inline-start, 12px);
+        @include spacing(padding-inline-end, 16px);
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        @include T3-B;
+
+        @media (any-hover: hover) {
+            &:hover {
+                background: var(--Button-Secondary-Main-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Secondary-Main-Press);
+            color: var(--Gray-White);
+        }
+    }
+
+    &__button {
+        @include spacing(height, 40px);
+        width: 100%;
+    }
+}

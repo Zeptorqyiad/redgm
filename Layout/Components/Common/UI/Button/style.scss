@@ -1,0 +1,211 @@
+.button {
+
+    &-primary, &-secondary, &-dark, &-light, &-white, &-outline {
+        @include border-m;
+        @include transition-primary;
+        @include T3-B;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        @include spacing(gap, 8px);
+
+        /* ----------- Count ----------- */
+
+        & .button-count {
+            background: var(--Other-Status-Error-Dark);
+            color: var(--Text-Icon-Gray-White);
+            @include spacing(padding-inline, 4px);
+            @include spacing(border-radius, 12px);
+        }
+
+        svg {
+            width: vw(24px);
+            height: vw(24px);
+
+            @include HD {
+                width: vwh(24px);
+                height: vwh(24px);
+            }
+
+            @include Tablet {
+                width: vwt(24px);
+                height: vwt(24px);
+            }
+
+            @include Mobile {
+                width: vwm(24px);
+                height: vwm(24px);
+            }
+        }
+    }
+
+    &-primary {
+        background: var(--Button-Primary-Main-Static);
+        color: var(--Gray-White);
+
+        @media (any-hover: hover) {
+            &:hover {
+                background: var(--Button-Primary-Main-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Primary-Main-Press);
+        }
+
+        span {
+            color: var(--Gray-White);
+        }
+
+        &:disabled,
+        &.disabled {
+            background: var(--Button-Primary-Main-Disable);
+            cursor: auto;
+        }
+    }
+
+    &-secondary {
+        background: var(--Button-Secondary-Dark-Static);
+        gap: vw(6px);
+        color: var(--Gray-White);
+
+        @include HD {
+            gap: vwh(6px);
+        }
+
+        @include Tablet {
+            gap: vwt(6px);
+        }
+
+        @include Mobile {
+            gap: vwm(6px);
+        }
+
+        @media (any-hover: hover) {
+            &:hover {
+                background: var(--Button-Secondary-Dark-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Secondary-Dark-Press);
+        }
+    }
+
+    &-dark {
+        background: var(--Button-Gray-Dark-Static);
+        gap: vw(6px);
+        color: var(--Text-Icon-Gray-Darker);
+
+        @include HD {
+            gap: vwh(6px);
+        }
+
+        @include Tablet {
+            gap: vwt(6px);
+        }
+
+        @include Mobile {
+            gap: vwm(6px);
+        }
+
+        @media (any-hover: hover) {
+            &:hover {
+                background: var(--Button-Gray-Dark-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Gray-Dark-Press);
+            color: var(--Gray-White);
+        }
+    }
+
+    &-light {
+        background: var(--Button-Secondary-Main-Static);
+        gap: vw(6px);
+        color: var(--Text-Icon-Gray-Darker);
+
+        @include HD {
+            gap: vwh(6px);
+        }
+
+        @include Tablet {
+            gap: vwt(6px);
+        }
+
+        @include Mobile {
+            gap: vwm(6px);
+        }
+
+        @media (any-hover: hover) {
+            &:hover {
+                background: var(--Button-Secondary-Main-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Secondary-Main-Press);
+            color: var(--Gray-White);
+        }
+    }
+
+    &-white {
+        background: var(--Button-Gray-Dark-Static);
+        color: var(--Text-Icon-Gray-Darker);
+        @include spacing(gap, 4px);
+        transition: 0.3s all;
+
+        @media (any-hover: hover) {
+            &:hover {
+                background: var(--Button-Gray-Dark-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Gray-Dark-Press);
+            color: var(--Gray-White);
+
+            svg path {
+                stroke: var(--Gray-White);
+            }
+        }
+    }
+
+    &-outline {
+        background: transparent;
+        color: var(--Text-Icon-Gray-Dark);
+        border-color: var(--Tab-Outline-Main-Static);
+        transition: 0.3s all;
+        border-style: solid;
+        @include spacing(border-width, 2px);
+        @include spacing(gap, 4px);
+
+        @media (any-hover: hover) {
+            &:hover {
+                background: transparent;
+                border-color: var(--Tab-Outline-Main-Hover);
+            }
+        }
+
+        &:active {
+            background: var(--Gray-Lighter);
+            border-color: var(--Color1-Light);
+            color: var(--Text-Icon-Gray-Dark);
+
+        }
+    }
+
+    &.full-btn {
+        width: 100%;
+    }
+}

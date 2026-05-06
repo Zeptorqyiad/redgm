@@ -1,0 +1,210 @@
+.about-uniq {
+    padding: vw(80px) 0;
+
+    @include HD {
+        padding: vwh(60px) 0;
+    }
+
+    @include Tablet {
+        padding: vwt(40px) 0;
+    }
+
+    @include Mobile {
+        padding: vwm(40px) 0;
+    }
+
+    &__title {
+        @include H2;
+        color: var(--Text-Icon-Gray-Black);
+        margin-bottom: vw(8px);
+        text-transform: uppercase;
+        width: 30%;
+
+        @include HD {
+            margin-bottom: vwh(8px);
+            width: 40%;
+        }
+
+        @include Tablet {
+            margin-bottom: vwt(12px);
+            width: 50%;
+        }
+
+        @include Mobile {
+            width: 99%;
+            font-weight: 400;
+            margin-bottom: vwm(12px);
+        }
+
+        &-accent {
+            color: var(--Color1-Darker);
+        }
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: vw(360px) vw(360px);
+        grid-template-areas:
+                'title quality partners'
+                'reservoir team clients';
+        gap: vw(12px);
+
+        @include HD {
+            grid-template-rows: vwh(360px) vwh(360px);
+        }
+        @include Tablet {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: vwt(70px) vwt(240px) vwt(240px) vwt(240px);
+            grid-template-areas:
+                'title title'
+                'quality partners'
+                'reservoir team'
+                'clients .';
+
+            .about-item {
+                min-height: 100%;
+            }
+        }
+
+        .about-item:nth-child(1) {
+            grid-area: title;
+        }
+        .about-item:nth-child(2) {
+            grid-area: quality;
+        }
+        .about-item:nth-child(3) {
+            grid-area: partners;
+        }
+        .about-item:nth-child(4) {
+            grid-area: reservoir;
+        }
+        .about-item:nth-child(5) {
+            grid-area: team;
+        }
+        .about-item:nth-child(6) {
+            grid-area: clients;
+        }
+
+        @include HD {
+            gap: vwh(12px);
+        }
+
+        @include Tablet {
+            @include Tablet {
+                gap: vwt(12px);
+            }
+
+            @include Mobile {
+                display: flex;
+                flex-direction: column;
+                gap: vwm(12px);
+
+
+            }
+        }
+    }
+
+    &__item {
+        order: -1;
+        position: relative;
+    }
+
+    &__descr {
+        @include T2;
+        width: 90%;
+        color: var(--Gray-Dark);
+
+        &-f {
+            @include Tablet {
+                margin-bottom: vwt(28px);
+                width: 100%;
+            }
+
+            @include Mobile {
+                margin-bottom: vwm(28px);
+
+            }
+        }
+    }
+
+    &__link {
+        padding: vw(13.5px) vw(20px);
+
+        @include HD {
+            padding: vwh(9.5px) vwh(16px);
+        }
+
+        @include Tablet {
+            padding: vwt(13.5px) vwt(20px);
+        }
+
+        @include Mobile {
+            padding: vwm(13.5px) vwm(20px);
+        }
+    }
+
+    .about-item__img {
+        position: relative;
+        @include border-l;
+
+        img {
+            @include border-l;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .about-item:last-child {
+        @include bg;
+        @include border-l;
+        justify-content: space-between;
+
+        .about-item__num {
+            color: var(--Gray-Black);
+        }
+    }
+
+    .about-uniq__title {
+        width: 100%;
+
+        @include HD {
+            width: 100%;
+        }
+    }
+
+}
+
+.about-uniq__list {
+    .about-item:last-child{
+        display: flex;
+        flex-direction: column;
+        padding: vw(40px);
+
+        @include HD {
+            padding: vwh(40px);
+        }
+        @include Tablet {
+            padding: vwt(20px);
+        }
+        @include Mobile {
+            padding: vwm(20px);
+        }
+    }
+    .about-item__num{
+        @include Hero;
+    }
+}
+
+.about-uniq__list .about-item{
+    @include Mobile {
+        min-height: vwm(240px);
+    }
+}
+
+
+

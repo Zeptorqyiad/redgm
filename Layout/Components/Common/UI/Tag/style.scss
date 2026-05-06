@@ -1,0 +1,78 @@
+.tag {
+    /*----------CORE STYLE-----------*/
+    &-primary, &-secondary {
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        cursor: pointer;
+        width: fit-content;
+        touch-action: manipulation;
+        border-style: solid;
+        @include spacing(border-width, 1px);
+        @include spacing(padding, 4px);
+        @include spacing(border-radius, 8px);
+        box-sizing: border-box;
+        transition: background 0.3s, border-color 0.3s;
+        will-change: background, border-color;
+    }
+
+    /*---------- STYLE TAGS -----------*/
+
+    &-primary {
+        background: var(--Tab-Primary-Main-Active);
+        border-color: var(--Tab-Primary-Main-Active);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Tab-Primary-Main-Active);
+                border-color: var(--Gray-Medium);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Outline-Dark-Hover);
+            border-color: var(--Button-Outline-Dark-Hover);
+        }
+    }
+
+    &-secondary {
+        background: var(--Tab-Secondary-Main-Active);
+        border-color: var(--Tab-Secondary-Main-Active);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Tab-Secondary-Main-Active);
+                border-color: var(--Gray-Light);
+            }
+        }
+
+        &:active {
+            background: var(--Gray-Light);
+            border-color: var(--Gray-Light);
+        }
+    }
+
+    /*----------ACTIVE STATE-----------*/
+    &.active {
+        .tag__icon {
+            display: flex;
+        }
+    }
+
+    &__text {
+        white-space: nowrap;
+        @include T4-B;
+        color: var(--Text-Icon-Gray-Darker);
+        @include spacing(padding-block, 3px);
+        @include spacing(padding-inline, 4px);
+    }
+
+    &__icon {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+}

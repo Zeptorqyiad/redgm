@@ -1,0 +1,95 @@
+.policy {
+  padding-bottom: vw(80px);
+
+  @include HD {
+    padding-bottom: vwh(80px);
+  }
+
+  @include Tablet {
+    padding-bottom: vwt(40px);
+  }
+
+  @include Mobile {
+    padding-bottom: vwm(40px);
+  }
+
+  &__title {
+    @include H2;
+    margin-bottom: vw(20px);
+    color: var(--Text-Icon-Gray-Darker);
+    text-transform: uppercase;
+    max-width: vw(734px);
+
+    @include HD {
+      margin-bottom: vwh(20px);
+      max-width: vwh(734px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(20px);
+      max-width: vwt(534px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(20px);
+      max-width: 100%;
+    }
+  }
+
+  &__subtitle {
+    @include H4;
+    margin-bottom: vw(20px);
+    color: var(--Text-Icon-Gray-Darker);
+    text-transform: uppercase;
+
+    @include HD {
+      margin-bottom: vwh(20px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(20px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(20px);
+    }
+  }
+
+  &__text {
+    @include T2;
+    color: var(--Text-Icon-Gray-Darker);
+  }
+
+  &__subtitle,
+  &__text p {
+    max-width: vw(723px);
+
+    @include HD {
+      max-width: vwh(723px);
+    }
+
+    @include Tablet {
+      max-width: vwt(480px);
+    }
+
+    @include Mobile {
+      max-width: none;
+    }
+  }
+
+  &__block:not(:last-child) {
+    margin-bottom: vw(20px);
+
+    @include HD {
+      margin-bottom: vwh(20px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(20px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(20px);
+    }
+  }
+}

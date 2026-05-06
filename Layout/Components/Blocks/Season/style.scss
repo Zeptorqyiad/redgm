@@ -1,0 +1,165 @@
+.season {
+  padding: vw(80px) 0;
+
+  @include HD {
+    padding: vwh(60px) 0;
+  }
+
+  @include Tablet {
+    padding: vwt(40px) 0;
+  }
+
+  @include Mobile {
+    padding: vwm(40px) 0;
+  }
+
+  &__content {
+    display: flex;
+    gap: vw(120px);
+
+    @include HD {
+      gap: vwh(92px);
+    }
+
+    @include Tablet {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: vwt(40px);
+    }
+
+    @include Mobile {
+      grid-template-columns: 1fr;
+      gap: vwm(40px);
+    }
+  }
+
+  &__title {
+    @include H2;
+    margin-bottom: vw(20px);
+    width: vw(576px);
+    color: var(--Text-Icon-Gray-Black);
+    text-transform: uppercase;
+
+    &-accent {
+      color: var(--Color1-Darker);
+    }
+
+    @include HD {
+      margin-bottom: vwh(20px);
+      width: vwh(576px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(12px);
+      width: vwt(360px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(12px);
+      width: vwm(350px);
+    }
+  }
+
+  &__desc {
+    @include T1;
+    margin-bottom: vw(40px);
+    width: vw(540px);
+    color: var(--Gray-Dark);
+
+    @include HD {
+      @include T2;
+      margin-bottom: vwh(40px);
+      width: vwh(540px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(20px);
+      width: 100%;
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(20px);
+    }
+  }
+
+  &__graph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: vw(980px);
+
+    @include HD {
+      width: vwh(700px);
+    }
+
+    @include Tablet {
+      width: vwt(350px);
+    }
+
+    @include Mobile {
+      width: vwm(350px);
+    }
+
+    img {
+      margin-bottom: vw(40px);
+
+      @include HD {
+        margin-bottom: vwh(40px);
+      }
+
+      @include Tablet {
+        margin-bottom: vwt(20px);
+      }
+
+      @include Mobile {
+        margin-bottom: vwt(20px);
+      }
+    }
+  }
+
+  &__subtitle {
+    @include H5;
+    margin-bottom: vw(8px);
+    font-weight: 600;
+    color: var(--Gray-Medium);
+    text-transform: uppercase;
+    text-align: center;
+
+    @include HD {
+      margin-bottom: vwh(8px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(8px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(8px);
+    }
+  }
+
+  &__text {
+    @include T3;
+    width: vw(520px);
+    color: var(--Gray-Medium);
+    text-align: center;
+
+    @include HD {
+      width: vwh(520px);
+    }
+
+    @include Tablet {
+      width: 100%;
+    }
+  }
+
+  &__list {
+    @include Tablet {
+      padding-top: vwt(76px);
+    }
+
+    @include Mobile {
+      padding-top: 0;
+    }
+  }
+}

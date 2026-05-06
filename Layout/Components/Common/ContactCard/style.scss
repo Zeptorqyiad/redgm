@@ -1,0 +1,274 @@
+.contacts-card {
+  @include border-l;
+  position: relative;
+  width: vw(584px);
+  height: vw(820px);
+  overflow: hidden;
+  cursor: pointer;
+
+  @include HD {
+    width: vwh(418px);
+    height: vwh(586px);
+  }
+
+  @include Tablet {
+    width: vwt(350px);
+    height: vwt(490px);
+  }
+
+  @include Mobile {
+    width: vwm(350px);
+    height: vwm(490px);
+  }
+
+  &__icon {
+    position: absolute;
+    top: vw(20px);
+    right: vw(20px);
+    width: vw(48px);
+    height: vw(48px);
+
+    @include HD {
+      top: vwh(20px);
+      right: vwh(20px);
+      width: vwh(48px);
+      height: vwh(48px);
+    }
+
+    @include Tablet {
+      top: vwt(20px);
+      right: vwt(20px);
+      width: vwt(48px);
+      height: vwt(48px);
+    }
+
+    @include Mobile {
+      top: vwm(20px);
+      right: vwm(20px);
+      width: vwm(48px);
+      height: vwm(48px);
+    }
+  }
+
+  &__front {
+    @include transition-primary;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    padding: vw(8px) vw(8px) vw(40px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+
+    @include HD {
+      padding: vwh(8px) vwh(8px) vwh(40px);
+    }
+
+    @include Tablet {
+      padding: vwt(20px) vwt(20px) vwt(20px) vwt(8px);
+    }
+
+    @include Mobile {
+      padding: vwm(20px) vwm(20px) vwm(20px) vwm(8px);
+    }
+
+    &.active {
+      left: -100%;
+    }
+  }
+
+  &__place-front {
+    @include H5;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--Gray-White);
+  }
+
+  &__place-back {
+    @include H5;
+    position: absolute;
+    transform: translateX(-50%);
+    left: 50%;
+    top: calc(100% - #{vw(50px)});
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--Gray-Black);
+
+    @include HD {
+      top: calc(100% - #{vwh(50px)});
+    }
+
+    @include Tablet {
+      width: 100%;
+      top: calc(100% - #{vwt(40px)});
+    }
+
+    @include Mobile {
+      top: calc(100% - #{vwm(40px)});
+    }
+  }
+
+  &__back {
+    @include transition-primary;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    top: 0;
+    right: -100%;
+    height: 100%;
+    width: 100%;
+    gap: vw(12px);
+
+    @include HD {
+      gap: vwh(12px);
+    }
+
+    @include Tablet {
+      gap: vwt(12px);
+    }
+
+    @include Mobile {
+      gap: vwt(12px);
+    }
+
+    &-top {
+      @include bg;
+      padding: vw(20px);
+      display: flex;
+      flex-direction: column;
+
+      @include HD {
+        padding: vwh(20px);
+      }
+
+      @include Tablet {
+        padding: vwt(20px);
+      }
+
+      @include Mobile {
+        padding: vwm(20px);
+      }
+    }
+
+    &.active {
+      right: 0;
+    }
+  }
+
+  &__subtitle {
+    @include T3;
+    display: block;
+    color: var(--Gray-Medium);
+    margin-bottom: vw(6px);
+
+    @include HD {
+      margin-bottom: vwh(6px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(6px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(6px);
+    }
+  }
+
+  &__contact {
+    @include transition-primary;
+    @include H5;
+    font-weight: 600;
+    color: var(--Text-Icon-Gray-Black);
+    text-transform: uppercase;
+
+    @media (any-hover: hover) {
+      &:hover {
+        color: var(--Text-Icon-Color1-Main);
+      }
+    }
+
+    &:active {
+      color: var(--Text-Icon-Color1-Dark);
+    }
+  }
+
+  &__map {
+    @include border-l;
+    height: 100%;
+    width: 100%;
+    background-color: var(--Gray-Medium);
+    overflow: hidden;
+
+    iframe {
+      @include border-l;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+
+  &__back-block {
+    &:first-child {
+      padding-bottom: vw(12px);
+      border-bottom: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+
+      @include HD {
+        padding-bottom: vwh(12px);
+        border-bottom: max(#{vwh(1px), 1px}) solid var(--Gray-Light);
+      }
+
+      @include Tablet {
+        padding-bottom: vwt(12px);
+        border-bottom: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+      }
+
+      @include Mobile {
+        padding-bottom: vwm(12px);
+        border-bottom: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+      }
+    }
+
+    &:last-child {
+      padding-top: vw(12px);
+
+      @include HD {
+        padding-top: vwh(12px);
+      }
+
+      @include Tablet {
+        padding-top: vwt(12px);
+      }
+
+      @include Mobile {
+        padding-top: vwm(12px);
+      }
+    }
+  }
+
+  &.active {
+    .contacts-card__front {
+      left: -100%;
+    }
+
+    .contacts-card__back {
+      right: 0;
+    }
+  }
+
+  .ymaps-2-1-79-map-copyrights-promo {
+    display: none;
+  }
+}

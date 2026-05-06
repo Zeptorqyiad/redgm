@@ -1,0 +1,48 @@
+.showroom-step {
+  display: flex;
+  flex-direction: column;
+  gap: vw(20px);
+
+  @include HD {
+    gap: vwh(20px);
+  }
+
+  @include Tablet {
+    gap: vwt(20px);
+  }
+
+  @include Mobile {
+    gap: vwm(20px);
+  }
+
+  &__num {
+    @include H2;
+    color: var(--Gray-Light);
+    text-transform: uppercase;
+
+    &-accent {
+      color: var(--Color1-Light);
+    }
+
+    &-common {
+      display: inline-block;
+      margin-left: vw(-11px);
+      @include HD {
+        margin-left: vwh(-11px);
+      }
+
+      @include Tablet {
+        margin-left: vwt(-6px);
+      }
+
+      @include Mobile {
+        margin-left: vwm(-4px);
+      }
+    }
+  }
+
+  &__text {
+    @include T2;
+    color: var(--Gray-Dark);
+  }
+}

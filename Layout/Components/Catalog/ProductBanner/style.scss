@@ -1,0 +1,275 @@
+.product-banner {
+    padding-bottom: vw(60px);
+
+    @include HD {
+        padding-bottom: vwh(40px);
+    }
+    @include Tablet {
+        @include spacing(padding-bottom, 20px);
+    }
+
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        @include spacing(gap, 12px);
+        @include spacing(padding-bottom, 20px);
+        @include spacing(margin-bottom, 20px);
+        overflow: hidden;
+        border-bottom: vw(1px) solid var(--Gray-Light);
+
+        @include HD {
+            border-bottom: vwh(1px) solid var(--Gray-Light);
+        }
+        @include Tablet {
+            border-bottom: vwt(1px) solid var(--Gray-Light);
+        }
+        @include Mobile {
+            border-bottom: vwm(1px) solid var(--Gray-Light);
+        }
+    }
+
+    &__title {
+        display: block;
+        @include H2;
+        color: var(--Text-Icon-Gray-Black);
+        text-transform: uppercase;
+    }
+
+    &__buttons {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        @include spacing(gap, 12px);
+        align-items: center;
+
+        & .btn {
+            white-space: nowrap;
+        }
+
+        @include Mobile {
+            overflow: scroll;
+            width: 100%;
+
+            & .btn {
+                & .btn__icon_left {
+                    padding-left: vwm(12px);
+                }
+            }
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: row;
+        gap: vw(60px);
+
+        @include HD {
+            gap: vwh(40px);
+        }
+        @include Tablet {
+            flex-direction: column;
+            width: 100%;
+            @include spacing(gap, 24px);
+        }
+
+        &--ls {
+            flex: 1;
+            position: relative;
+
+            @include Tablet {
+                flex: 0;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                @include spacing(gap, 12px);
+            }
+
+            & .catalog-list__badges {
+                position: absolute;
+                @include spacing(top, 20px);
+                @include spacing(left, 20px);
+                @include spacing(gap, 8px);
+                z-index: 10;
+                display: flex;
+                flex-direction: row;
+
+                @include Tablet {
+                    position: relative;
+                    top: 0;
+                    left: 0;
+                    flex-wrap: wrap;
+                }
+            }
+        }
+        &--rs {
+            background: var(--Gray-White);
+            @include spacing(border-radius, 12px);
+            width: vw(550px);
+            padding: vw(40px);
+
+            @include HD {
+                width: vwh(388px);
+                padding: vwh(24px);
+            }
+            @include Tablet {
+                width: 100%;
+                @include spacing(padding, 20px);
+            }
+
+            & .separator-line {
+                @include Tablet {
+                    @include spacing(margin-block, 16px);
+                }
+            }
+
+            & .product-banner__head {
+                @include spacing(margin-bottom, 10px);
+            }
+        }
+    }
+
+    &__head {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+        align-items: flex-start;
+
+        &--name {
+            @include H4;
+            display: block;
+            color: var(--Text-Icon-Gray-Black);
+        }
+        &--description {
+            @include T2;
+            color: var(--Text-Icon-Gray-Dark);
+        }
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+    }
+
+    &__bull {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        @include spacing(gap, 8px);
+        justify-content: space-between;
+
+        &--key {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            @include spacing(gap, 8px);
+
+            img, svg {
+                @include icon(24px);
+                object-fit: contain;
+                color: var(--Text-Icon-Gray-Medium);
+                stroke: var(--Text-Icon-Gray-Medium);
+            }
+
+            span {
+                @include T3;
+                color: var(--Text-Icon-Gray-Dark);
+                width: 100%;
+            }
+        }
+
+        &--value {
+            @include T3;
+            color: var(--Text-Icon-Gray-Dark);
+        }
+    }
+
+    &__value {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+    }
+
+    &__weight {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        @include spacing(gap, 4px);
+
+        &--title {
+            @include T3-B;
+            color: var(--Text-Icon-Gray-Dark);
+        }
+        &--btns {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            @include spacing(gap, 12px);
+            flex-wrap: wrap;
+        }
+        &--button {
+            white-space: nowrap;
+        }
+    }
+
+    &__package {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        @include spacing(gap, 4px);
+
+        &--title {
+            @include T3-B;
+            color: var(--Text-Icon-Gray-Dark);
+        }
+        &--btns {
+            display: flex;
+            flex-direction: row;
+            @include spacing(gap, 12px);
+            flex-wrap: wrap;
+        }
+        &--button {
+            white-space: nowrap;
+        }
+    }
+
+    &__price {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        @include spacing(gap, 20px);
+        background: var(--Gray-Lighter);
+        @include spacing(border-radius, 8px);
+        @include spacing(padding-inline, 20px);
+        @include spacing(padding-block, 12px);
+
+        @include Tablet {
+            align-items: flex-end;
+        }
+
+        &--final {
+            @include H3;
+            color: var(--Color1-Darker);
+            text-transform: uppercase;
+        }
+
+        &--through {
+            @include T1;
+            color: var(--Gray-Medium);
+            text-decoration-line: line-through;
+        }
+    }
+
+    &__links {
+        @include spacing(margin-top, 10px);
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+
+        button, a {
+            min-width: 100%;
+            @include spacing(height, 48px);
+        }
+    }
+}

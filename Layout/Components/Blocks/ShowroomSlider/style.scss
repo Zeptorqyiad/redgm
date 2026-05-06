@@ -1,0 +1,90 @@
+.showroom-slider {
+  padding: vw(80px) 0 0;
+
+  @include HD {
+    padding: vwh(60px) 0 0;
+  }
+
+  @include Tablet {
+    padding: vwt(6 0px) 0 0;
+  }
+
+  @include Mobile {
+    padding: vwm(40px) 0 0;
+  }
+
+  &__container {
+    padding-bottom: vw(80px);
+    display: grid;
+    grid-template-areas:
+    'title buttons'
+    'slider slider';
+    gap: vw(60px);
+
+    @include HD {
+      padding-bottom: vwh(60px);
+      gap: vwh(60px);
+    }
+
+    @include Tablet {
+      padding-bottom: vwt(40px);
+      gap: vwt(40px);
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include Mobile {
+      padding-bottom: vwm(40px);
+      gap: vwm(40px);
+    }
+
+    &.wrapper {
+      @include Tablet {
+        margin: 0 0 0 vwt(28px);
+      }
+
+      @include Mobile {
+        margin: 0 0 0 vwm(12px);
+      }
+    }
+  }
+
+  &__title {
+    @include H2;
+    color: var(--Text-Icon-Gray-Black);
+    text-transform: uppercase;
+    width: 50%;
+
+    @include HD {
+      width: 60%;
+    }
+
+    @include Tablet {
+      width: 100%;
+    }
+  }
+
+  &__slider {
+    overflow: hidden;
+    grid-area: slider;
+  }
+
+  &__buttons {
+    justify-self: flex-end;
+    align-self: flex-end;
+
+    @include Tablet {
+      margin-right: vwt(28px);
+    }
+
+    @include Mobile {
+      margin-right: vwm(12px);
+    }
+  }
+}
+
+& .directors-slider__button-prev.slider-buttons__button,
+& .directors-slider__button-next.slider-buttons__button {
+  display: flex;
+}
+
+

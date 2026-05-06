@@ -1,0 +1,8 @@
+.link-new {
+    span {
+        @include T2;
+        color: var(--Text-Icon-Color1-Dark);
+        text-decoration: underline;
+        display: inline-block;
+    }
+}

@@ -1,0 +1,66 @@
+:root {
+  /* Primary main */
+  --Button-Primary-Main-Static: var(--Color1-Main);
+  --Button-Primary-Main-Hover: var(--Color1-Light);
+  --Button-Primary-Main-Press: var(--Color1-Dark);
+  --Button-Primary-Main-Disable: var(--Gray-Light);
+
+  /* Primary main */
+  --Button-Primary-Dark-Static: var(--Color1-Main);
+  --Button-Primary-Dark-Hover: var(--Color1-Light);
+  --Button-Primary-Dark-Press: var(--Color1-Dark);
+  --Button-Primary-Dark-Disable: var(--Gray-Dark);
+
+  /* Gray main */
+  --Button-Gray-Main-Static: var(--Gray-Dark);
+  --Button-Gray-Main-Hover: var(--Gray-Medium);
+  --Button-Gray-Main-Press: var(--Gray-Darker);
+  --Button-Gray-Main-Disable: var(--Gray-Light);
+
+  /* Gray dark */
+  --Button-Gray-Dark-Static: var(--Gray-White);
+  --Button-Gray-Dark-Hover: var(--Gray-Light);
+  --Button-Gray-Dark-Press: var(--Gray-Medium);
+  --Button-Gray-Dark-Disable: var(--Gray-Medium);
+
+  /* Secondary main */
+  --Button-Secondary-Main-Static: var(--Gray-Lighter);
+  --Button-Secondary-Main-Hover: var(--Color1-Lighter);
+  --Button-Secondary-Main-Press: var(--Color1-Light);
+
+  /* Secondary dark */
+  --Button-Secondary-Dark-Static: var(--Gray-Dark);
+  --Button-Secondary-Dark-Hover: var(--Gray-Medium);
+  --Button-Secondary-Dark-Press: var(--Gray-Darker);
+
+  /* Outline main */
+  --Button-Outline-Main-Static: var(--Color1-Main);
+  --Button-Outline-Main-Hover: var(--Color1-Light);
+  --Button-Outline-Main-Press: var(--Color1-Dark);
+
+  /* Outline dark */
+  --Button-Outline-Dark-Static: var(--Color1-Main);
+  --Button-Outline-Dark-Hover: var(--Color1-Light);
+  --Button-Outline-Dark-Press: var(--Color1-Dark);
+
+  /* Monochrome main */
+  --Button-Monochrome-Main-Static: var(--Gray-Light);
+  --Button-Monochrome-Main-Hover: var(--Gray-Light);
+  --Button-Monochrome-Main-Press: var(--Gray-Medium);
+
+  /* Monochrome main */
+  --Button-Monochrome-Dark-Static: var(--Gray-Medium);
+  --Button-Monochrome-Dark-Hover: var(--Gray-Medium);
+  --Button-Monochrome-Dark-Press: var(--Gray-Darker);
+
+  /* Flat main */
+  --Button-Flat-Main-Static: transparent;
+  --Button-Flat-Main-Hover: var(--Gray-Lighter);
+  --Button-Flat-Main-Press: var(--Color1-Lighter);
+
+  /* Flat dark */
+  --Button-Flat-Dark-Static: transparent;
+  --Button-Flat-Dark-Hover: var(--Gray-Dark);
+  --Button-Flat-Dark-Press: var(--Gray-Darker);
+
+}

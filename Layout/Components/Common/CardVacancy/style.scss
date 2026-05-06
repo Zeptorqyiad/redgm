@@ -1,0 +1,177 @@
+.card-vacancy {
+    width: 100%;
+    display: grid;
+    grid-template-rows: min-content 0fr min-content;
+    border: solid var(--Gray-Light);
+    background: var(--Gray-White);
+    overflow: hidden;
+    touch-action: manipulation;
+    @include spacing(padding, 40px, 40px, 20px, 20px);
+    @include border-r(12px);
+    @include border-w(1px);
+    @include transition((grid-template-rows));
+
+    &.active {
+        grid-template-rows: min-content 1fr min-content;
+    }
+
+    &__header {
+        @include spacing(padding-bottom, 40px, 40px, 24px, 24px);
+    }
+
+    &__title {
+        text-transform: uppercase;
+        color: var(--Text-Icon-Gray-Black);
+        @include spacing(margin-bottom, 12px);
+        @include H4;
+        font-weight: bold;
+    }
+
+    &__subtitle {
+        color: var(--Text-Icon-Gray-Dark);
+        @include spacing(margin-bottom, 20px);
+        @include T1-B;
+
+        @include Tablet {
+            @include T2-B;
+        }
+    }
+
+    &__badges {
+        display: flex;
+        flex-wrap: wrap;
+        @include spacing(gap, 8px);
+    }
+
+    &__badge {
+        color: var(--Text-Icon-Color1-Darker);
+        background: var(--Gray-Light);
+        @include spacing(padding, 6px);
+        @include spacing(padding-inline, 12px);
+        @include border-r(8px);
+        @include T3-B;
+    }
+
+    &__body {
+        overflow: hidden;
+    }
+
+    &__text {
+        border-top: solid var(--Gray-Light);
+        @include spacing(padding-top, 40px, 40px, 20px, 20px);
+        @include spacing(margin-bottom, 20px);
+        @include border-w(1px);
+    }
+
+    &__address {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+        @include spacing(margin-bottom, 28px, 28px, 20px, 20px);
+
+        &-title {
+            text-transform: uppercase;
+            color: var(--Gray-Darker);
+            @include H5;
+            font-weight: bold;
+        }
+
+        &-icon {
+            flex-shrink: 0;
+            color: var(--Text-Icon-Gray-Dark);
+            @include icon(24px);
+        }
+
+        &-text {
+            display: inline-flex;
+            align-items: center;
+            color: var(--Text-Icon-Gray-Dark);
+            @include spacing(gap, 8px, 8px, 4px, 4px);
+            @include spacing(padding-top, 16px, 16px, 12px, 12px);
+            @include spacing(padding-bottom, 16px, 16px, 12px, 12px);
+        }
+    }
+
+    &__block {
+        display: flex;
+        flex-direction: column;
+        border: solid var(--Color1-Light);
+        @include spacing(gap, 24px, 24px, 20px, 20px);
+        @include spacing(padding, 40px, 40px, 20px, 20px);
+        @include spacing(margin-bottom, 28px, 28px, 20px, 20px);
+        @include border-r(12px);
+        @include border-w(1px);
+
+        @include Tablet {
+            @include spacing(padding-inline, 12px);
+        }
+
+        &-title {
+            text-transform: uppercase;
+            color: var(--Color1-Darker);
+            @include H4;
+            font-weight: bold;
+        }
+
+        &-list {
+            display: flex;
+            flex-direction: column;
+            @include spacing(gap, 4px);
+        }
+
+        &-item {
+            display: flex;
+            flex-direction: column;
+            @include spacing(gap, 4px);
+            @include spacing(padding-top, 4px);
+            @include spacing(padding-bottom, 4px);
+        }
+
+        &-label {
+            color: var(--Gray-Dark);
+            @include T3;
+        }
+
+        &-link {
+            text-transform: uppercase;
+            color: var(--Text-Icon-Gray-Black);
+            @include H3;
+            font-weight: bold;
+            @include transition-primary;
+
+            @include Tablet {
+                @include H5;
+                font-weight: bold;
+            }
+
+            @media (any-hover: hover) {
+                &:hover {
+                    color: var(--Color1-Light);
+                }
+            }
+
+            &:active {
+                color: var(--Color1-Dark);
+            }
+        }
+    }
+
+    &__btns {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px, 12px, 8px, 8px);
+    }
+
+    &__btn,
+    &__button {
+        width: 100%;
+
+        .btn__text {
+            @include T3-B;
+        }
+    }
+
+    &__button.active .btn__icon {
+        transform: rotateX(180deg);
+    }
+}

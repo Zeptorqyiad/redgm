@@ -1,0 +1,140 @@
+.promo-about {
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: vw(60px);
+        padding: vw(80px) 0;
+        border-top: vw(1px) solid var(--Gray-Light);
+        border-bottom: vw(1px) solid var(--Gray-Light);
+        box-sizing: border-box;
+
+        @include HD {
+            gap: vwh(48px);
+            padding: vwh(60px) 0;
+            border-top: vwh(1px) solid var(--Gray-Light);
+            border-bottom: vwh(1px) solid var(--Gray-Light);
+        }
+        @include Tablet {
+            gap: vwt(32px);
+            padding: vwt(40px) 0;
+            border-top: vwt(1px) solid var(--Gray-Light);
+            border-bottom: vwt(1px) solid var(--Gray-Light);
+        }
+        @include Mobile {
+            gap: vwm(32px);
+            padding: vwm(40px) 0;
+            border-top: vwm(1px) solid var(--Gray-Light);
+            border-bottom: vwm(1px) solid var(--Gray-Light);
+        }
+
+        &--wrapper {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: vw(40px);
+
+            @include HD {
+                gap: vwh(40px);
+            }
+            @include Tablet {
+                gap: vwt(12px);
+                display: flex;
+                flex-direction: column;
+            }
+            @include Mobile {
+                gap: vwm(12px);
+            }
+        }
+
+        &--title {
+            @include H2;
+            text-transform: uppercase;
+            color: var(--Gray-Black);
+            width: vw(580px);
+
+            span {
+                color: var(--Color1-Darker);
+            }
+
+            @include HD {
+                width: vwh(580px);
+            }
+            @include Tablet {
+                width: 100%;
+            }
+        }
+
+        &--subtitle {
+            @include T2;
+            color: var(--Gray-Dark);
+            max-width: vw(480px);
+
+            @include HD {
+                max-width: vwh(480px);
+            }
+            @include Tablet {
+                max-width: none;
+                width: 100%;
+            }
+        }
+
+        &--grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+            @include spacing(gap, 12px);
+            background: var(--Gray-White, #FFF);
+            @include spacing(border-radius, 20px);
+            padding: vw(40px);
+
+            @include HD {
+                grid-template-columns: repeat(3, 1fr);
+                padding: vwh(40px);
+            }
+            @include Tablet {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto auto auto;
+                padding: vwt(20px);
+            }
+            @include Mobile {
+                display: flex;
+                flex-direction: column;
+                padding: vwm(12px);
+            }
+        }
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: vw(40px);
+        gap: vw(20px);
+        @include spacing(border-radius, 12px);
+        border: vw(1px) solid var(--Gray-Light, #DED7CE);
+        background: var(--Gray-Lighter, #FFF);
+
+        @include HD {
+            padding: vwh(40px);
+            gap: vwh(20px);
+        }
+        @include Tablet {
+            padding: vwt(20px);
+            gap: vwt(12px);
+        }
+        @include Mobile {
+            padding: vwm(24px) vwm(20px);
+            gap: vwm(12px);
+        }
+
+        &--title {
+            @include H4;
+            text-transform: uppercase;
+            color: var(--Color1-Darker);
+        }
+
+        &--text {
+            @include T2;
+            color: var(--Gray-Dark);
+        }
+    }
+}

@@ -1,0 +1,217 @@
+.modal-register {
+    user-select: none;
+    background: var(--Gray-White);
+    @include spacing(border-radius, 12px);
+    border: solid var(--Gray-Light);
+    @include spacing(width, 480px);
+    @include border-w(2px);
+    @include spacing(padding, 32px);
+    box-sizing: border-box;
+
+    @include Tablet {
+        max-width: none;
+        width: 100%;
+        height: 100dvh;
+        border: 0;
+        border-radius: 0;
+        @include spacing(padding-inline, 12px);
+        @include spacing(padding-block-start, 8px);
+        background: var(--Gray-Lighter);
+
+        &.modal_dialog {
+            transform: none;
+            top: auto;
+            left: auto;
+            bottom: -25%;
+            opacity: 0;
+            z-index: 2003;
+            @include transition((bottom, opacity));
+        }
+
+        &.active {
+            @include Tablet {
+                bottom: 0;
+                opacity: 1;
+            }
+        }
+    }
+
+    &__wrapper {
+        position: relative;
+        display: flex;
+        @include spacing(gap, 12px);
+
+        &--top {
+            display: none;
+
+            @include Tablet {
+                display: flex;
+                flex-direction: row;
+                @include spacing(gap, 12px);
+                justify-content: space-between;
+            }
+        }
+
+        & .logo-mobile {
+            display: none;
+
+            @include Tablet {
+                display: flex;
+                @include spacing(width, 162px);
+            }
+        }
+
+        @include Tablet {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+    }
+
+    &__button-close {
+        position: absolute;
+        @include spacing(top, -34px);
+        @include spacing(right, -110px);
+        flex-shrink: 0;
+
+        svg {
+            color: var(--Gray-White);
+        }
+
+        @include Tablet {
+            position: static;
+            align-self: flex-end;
+            top: vwt(8px);
+            right: vwt(8px);
+        }
+
+        &.hd-view {
+            @include Tablet {
+                display: none !important;
+            }
+        }
+    }
+
+    &__content {
+        @include Tablet {
+            width: 100%;
+            background: var(--Gray-White);
+            border: solid var(--Gray-Light);
+            @include spacing(border-radius, 12px);
+            @include spacing(padding-inline, 20px);
+            @include spacing(padding-block, 24px);
+            @include border-w(1px);
+            height: 90dvh;
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 20px);
+
+        @include Mobile {
+            height: 100%;
+        }
+    }
+
+    &__top {
+        display: flex;
+        user-select: none;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+
+        &--title {
+            text-transform: uppercase;
+            color: var(--Gray-Black);
+            @include H3;
+        }
+        &--text {
+            color: var(--Gray-Dark);
+            @include T2;
+        }
+    }
+
+    &__submit {
+        width: 100%;
+    }
+
+    &__policy {
+        position: relative;
+
+        & .modal-login__inputs--tooltip {
+            position: absolute;
+            bottom: 0;
+            @include spacing(top, -6px);
+            @include spacing(left, 26px);
+        }
+
+        & .tooltip-arrow {
+            position: absolute;
+            @include spacing(top, 12px);
+            @include spacing(left, -8px);
+            transform: rotate(270deg);
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjQiIHZpZXdCb3g9IjAgMCA4IDQiIGZpbGw9Im5vbmUiPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNOCAzLjk5NTlMLTEuNzQ2NjZlLTA3IDMuOTk1OUwyLjQwMDc0IDAuNzk5MDE0QzMuMjAwNzggLTAuMjY2MzQgNC43OTkyMiAtMC4yNjYzMzggNS41OTkyNiAwLjc5OTAxN0w4IDMuOTk1OVoiIGZpbGw9IiNGQ0QyRDIiLz4KPC9zdmc+");
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: 100%;
+            @include spacing(width, 14px);
+            @include spacing(height, 14px);
+        }
+    }
+
+    &__phone {
+        position: relative;
+
+        & .tooltip-arrow {
+            position: absolute;
+            @include spacing(top, -10px);
+            @include spacing(left, 16px);
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjQiIHZpZXdCb3g9IjAgMCA4IDQiIGZpbGw9Im5vbmUiPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNOCAzLjk5NTlMLTEuNzQ2NjZlLTA3IDMuOTk1OUwyLjQwMDc0IDAuNzk5MDE0QzMuMjAwNzggLTAuMjY2MzQgNC43OTkyMiAtMC4yNjYzMzggNS41OTkyNiAwLjc5OTAxN0w4IDMuOTk1OVoiIGZpbGw9IiNGQ0QyRDIiLz4KPC9zdmc+");
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: 100%;
+            @include spacing(width, 14px);
+            @include spacing(height, 14px);
+        }
+    }
+
+    &__inputs {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 8px);
+
+        & .form-fields__label {
+            margin: 0;
+        }
+
+        &--phone {
+            &::-webkit-inner-spin-button,
+            &::-webkit-outer-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+        }
+        &--checkbox {
+            span {
+                @include T3;
+                color: var(--Text-Icon-Gray-Medium);
+            }
+        }
+    }
+
+    &__bottom {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+
+        @include Mobile {
+            margin-top: auto;
+        }
+
+        & .checkbox {
+            @include spacing(gap, 8px);
+        }
+    }
+}

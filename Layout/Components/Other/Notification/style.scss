@@ -1,0 +1,45 @@
+.notification {
+    @include border-l;
+    @include transition-primary;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    background: var(--Gray-Black);
+    padding: vw(8px) vw(12px);
+    bottom: -100%;
+
+    @include HD {
+        padding: vwh(8px) vwh(12px);
+    }
+
+    @include Tablet {
+        padding: vwt(8px) vwt(12px);
+    }
+
+    @include Mobile {
+        padding: vwm(8px) vwm(12px);
+    }
+
+    &.visible {
+        bottom: 4vh;
+
+        @include HD {
+            bottom: 2vh;
+        }
+
+        @include Tablet {
+            bottom: 2vh;
+        }
+        @include Mobile {
+            bottom: calc(2vh + #{vwm(72px)})
+        }
+    }
+
+    &__text {
+        @include T4;
+        color: var(--Gray-White);
+    }
+}

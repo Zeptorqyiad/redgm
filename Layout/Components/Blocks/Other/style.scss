@@ -1,0 +1,115 @@
+.other {
+    padding: vw(80px) 0;
+
+    @include HD {
+        padding: vwh(60px) 0;
+    }
+
+    @include Tablet {
+        padding: vwt(40px) 0;
+    }
+
+    @include Mobile {
+        padding: vwm(40px) 0;
+    }
+
+    &__container {
+        display: grid;
+        grid-template-areas:
+    'title link'
+    'list list';
+        gap: vw(60px) 0;
+
+        @include HD {
+            gap: vwh(48px) 0;
+        }
+
+        @include Tablet {
+            gap: vwt(40px) 0;
+        }
+
+        @include Mobile {
+            gap: vwm(40px);
+            grid-template-areas:
+    'title'
+    'list'
+    'link';
+        }
+    }
+
+    &__title {
+        @include H2;
+        color: var(--Text-Icon-Gray-Black);
+        text-transform: uppercase;
+    }
+
+    .title {
+        grid-area: title;
+    }
+
+    .list {
+        grid-area: list;
+    }
+
+    .link {
+        grid-area: link;
+    }
+
+    &__link {
+        padding: vw(13.5px) vw(20px);
+        justify-self: end;
+
+        @include HD {
+            padding: vwh(13.5px) vwh(20px);
+        }
+
+        @include Tablet {
+            padding: vwt(13.5px) vwt(20px);
+        }
+
+        @include Mobile {
+            padding: vwm(13.5px) vwm(20px);
+            justify-self: normal;
+        }
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        @include spacing(gap, 20px);
+
+        @include HD {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        @include Mobile {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__item.catalog-item {
+        padding: vw(20px);
+        border-top: max(#{vw(1px), 1px}) solid transparent;
+
+        @include HD {
+            padding: vwh(20px);
+        }
+
+        @include Tablet {
+            padding: vwt(16px) vwt(12px);
+            border: max(#{vw(1px), 1px}) solid transparent;
+        }
+
+        @include Mobile {
+            padding: vwm(16px) vwm(12px);
+        }
+
+        &.catalog-item:hover {
+            @include bg;
+        }
+    }
+
+    &__item.catalog-item:last-child {
+        border-bottom: max(#{vw(1px), 1px}) solid transparent;
+    }
+
+}

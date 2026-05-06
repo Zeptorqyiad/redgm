@@ -1,0 +1,39 @@
+.blog {
+  padding: vw(40px) 0 vw(80px);
+
+  @include HD {
+    padding: vwh(32px) 0 vwh(60px);
+  }
+
+  @include Tablet {
+    padding: 0 0 vwt(40px);
+  }
+
+  @include Mobile {
+    padding: 0 0 vwm(40px);
+  }
+
+  &__list {
+    padding-top: vw(40px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: vw(60px) vw(12px);
+
+    @include HD {
+      padding-top: vwh(32px);
+      gap: vwh(60px) vwh(12px);
+    }
+ 
+    @include Tablet {
+      padding-top: vwt(20px);
+      grid-template-columns: repeat(2, 1fr);
+      gap: vwt(60px) vwt(12px);
+    }
+
+    @include Mobile {
+      padding-top: vwm(20px);
+      grid-template-columns: 1fr;
+      gap: vwm(20px);
+    }
+  }
+}

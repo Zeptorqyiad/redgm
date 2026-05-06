@@ -1,0 +1,246 @@
+.tag {
+    /*----------CORE STYLE-----------*/
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: transparent solid;
+    width: fit-content;
+    touch-action: manipulation;
+    @include transition((border, background, color, opacity));
+    @include spacing(border-width, 2px);
+
+    /*----------ACTIVE STATE-----------*/
+    &.active {
+        .tag__icon {
+            display: flex;
+        }
+    }
+
+    &__text {
+        white-space: nowrap;
+        @include transition((color));
+    }
+
+    &__icon {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        @include transition((fill, stroke));
+    }
+
+    /*============QUICK CONFIG============*/
+    &-size_l {
+        @include T2;
+        @include spacing(border-radius, 8px);
+    }
+    &-size_m {
+        @include T2;
+        @include spacing(border-radius, 8px);
+    }
+    &-size_s {
+        @include T4-B;
+        @include spacing(border-radius, 8px);
+    }
+    &-size_xs {
+        @include T4;
+        @include spacing(border-radius, 8px);
+    }
+    /*====================================*/
+
+    /*----------STYLES-----------*/
+    &-primary {
+        background: var(--Tab-Primary-Main-Active);
+        color: var(--Text-Icon-Gray-Darker);
+        border-color: var(--Tab-Primary-Main-Active);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Tab-Primary-Main-Active);
+                border-color: var(--Gray-Medium);
+            }
+        }
+
+        &:active {
+            background: var(--Button-Outline-Dark-Hover);
+            border-color: var(--Button-Outline-Dark-Hover);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            background: var(--gray-medium);
+        }
+    }
+
+    &-secondary {
+        background: var(--Tab-Secondary-Main-Active);
+        color: var(--Text-Icon-Gray-Darker);
+        border-color: var(--Tab-Secondary-Main-Active);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Tab-Secondary-Main-Active);
+                border-color: var(--Tab-Outline-Main-Static);
+            }
+        }
+
+        &:active {
+            background: var(--Tab-Outline-Main-Static);
+            border-color: var(--Tab-Outline-Main-Static);
+        }
+    }
+
+    &-outline {
+
+    }
+
+    /*----------SIZES-----------*/
+    &-size_l {
+        @include spacing(height, 48px);
+        @include spacing(padding-inline-start, 16px);
+        @include spacing(padding-inline-end, 12px);
+
+        .tag__text {
+            @include spacing(margin-inline-end, 8px);
+        }
+
+        .tag__icon {
+            @include spacing(width, 24px);
+            @include spacing(height, 24px);
+        }
+    }
+
+    &-size_m {
+        @include spacing(height, 40px);
+        @include spacing(padding-inline-start, 12px);
+        @include spacing(padding-inline-end, 8px);
+
+        .tag__text {
+            @include spacing(margin-inline-end, 6px);
+        }
+
+        .tag__icon {
+            @include spacing(width, 16px);
+            @include spacing(height, 16px);
+        }
+    }
+
+    &-size_s {
+        @include spacing(height, 32px);
+        @include spacing(padding, 4px);
+
+        .tag__text {
+            @include spacing(padding-inline, 4px);
+            @include spacing(padding-block, 3px);
+        }
+
+        .tag__icon {
+            @include spacing(width, 16px);
+            @include spacing(height, 16px);
+        }
+    }
+
+    &-size_xs {
+        @include spacing(heigth, 24px);
+        @include spacing(padding-inline-start, 8px);
+        @include spacing(padding-inline-end, 4px);
+
+        .tag__text {
+            @include spacing(margin-inline-end, 4px);
+        }
+
+        .tag__icon {
+            @include spacing(width, 16px);
+            @include spacing(height, 16px);
+        }
+    }
+
+    /*----------THEME-----------*/
+    &-theme_dark {
+        &.tag-primary {
+            background: var(--color1-main);
+            color: var(--gray-white);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background: var(--color1-light);
+                }
+            }
+
+            &:active {
+                background: var(--color1-dark);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                background: var(--gray-dark);
+            }
+        }
+
+        &.tag-accent {
+            background: var(--color2-dark);
+            color: var(--gray-white);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background: var(--color2-main);
+                }
+            }
+
+            &:active {
+                background: var(--color2-darker);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                background: var(--gray-dark);
+            }
+        }
+
+        &.tag-secondary {
+            background: var(--gray-dark);
+            color: var(--gray-white);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background: var(--gray-medium);
+                }
+            }
+
+            &:active {
+                background: var(--gray-darker);
+                border-color: var(--gray-dark);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                background: var(--gray-medium);
+                color: var(--gray-dark);
+            }
+        }
+
+        &.tag-gray {
+            background: var(--gray-white);
+            color: var(--gray-darker);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background: var(--gray-light);
+                }
+            }
+
+            &:active {
+                background: var(--gray-medium);
+                color: var(--gray-white);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                background: var(--gray-medium);
+                color: var(--gray-dark);
+            }
+        }
+    }
+}

@@ -1,0 +1,262 @@
+.reorder {
+    padding-block: vw(80px);
+
+    @include HD {
+        padding-block: vwh(80px);
+    }
+    @include Tablet {
+        padding-block: vwt(40px);
+    }
+    @include Mobile {
+        padding-block: vwm(40px);
+    }
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 40px);
+    }
+
+    &__title {
+        display: block;
+        @include H2;
+        color: var(--Text-Icon-Gray-Black);
+        text-transform: uppercase;
+        @include spacing(width, 580px);
+
+        @include Tablet {
+            width: 50%;
+        }
+        @include Mobile {
+            width: 100%;
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: row;
+        @include spacing(gap, 20px);
+
+        @include Tablet {
+            @include spacing(gap, 12px);
+        }
+        @include Mobile {
+            flex-direction: column;
+        }
+
+        &--ls {
+            position: relative;
+            flex: 1;
+            width: vw(1106px);
+            height: vw(546px);
+            @include spacing(border-radius, 12px);
+
+            @include HD {
+                width: vwh(702px);
+                height: vwh(453px);
+            }
+            @include Tablet {
+                width: vwt(350px);
+                height: vwt(374px);
+            }
+            @include Mobile {
+                flex: none;
+                width: vwm(350px);
+                height: vwm(410px);
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                @include spacing(border-radius, 12px);
+            }
+        }
+
+        &--rs {
+            background: var(--Gray-White);
+            @include spacing(border-radius, 12px);
+            width: vw(650px);
+            padding: vw(40px);
+
+            @include HD {
+                width: vwh(564px);
+                padding: vwh(32px);
+            }
+            @include Tablet {
+                @include spacing(width, 350px);
+                @include spacing(padding, 20px);
+            }
+        }
+    }
+
+    &__text-block {
+        position: absolute;
+        @include spacing(bottom, 10px);
+        @include spacing(left, 10px);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        background: var(--Gray-White);
+        @include spacing(border-radius, 8px);
+        border: vw(1px) solid var(--Gray-Light);
+        gap: vw(12px);
+        width: vw(368px);
+        padding: vw(24px);
+
+        @include HD {
+            border: vwh(1px) solid var(--Gray-Light);
+            gap: vwh(12px);
+            width: vwh(368px);
+            padding: vwh(24px);
+        }
+        @include Tablet {
+            border: vwt(1px) solid var(--Gray-Light);
+            @include spacing(gap, 12px);
+            @include spacing(width, 330px);
+            @include spacing(padding, 24px);
+        }
+
+        a, button {
+            svg {
+                color: var(--Gray-White);
+            }
+        }
+
+        &--text {
+            @include T2;
+            color: var(--Gray-Dark);
+        }
+    }
+
+    &__head {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+        align-items: flex-start;
+
+        &--name {
+            @include H4;
+            display: block;
+            color: var(--Text-Icon-Gray-Black);
+            text-transform: uppercase;
+        }
+        &--description {
+            @include T2;
+            color: var(--Text-Icon-Gray-Dark);
+        }
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+    }
+
+    &__bull {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        @include spacing(gap, 8px);
+        justify-content: space-between;
+
+        &--key {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            @include spacing(gap, 8px);
+
+            svg {
+                @include spacing(width, 24px);
+                @include spacing(height, 24px);
+                color: var(--Text-Icon-Gray-Medium);
+            }
+
+            span {
+                @include T3;
+                color: var(--Text-Icon-Gray-Dark);
+                width: 100%;
+            }
+        }
+
+        &--value {
+            @include T3;
+            color: var(--Text-Icon-Gray-Dark);
+        }
+    }
+
+    &__value {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+    }
+
+    &__weight {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        @include spacing(gap, 4px);
+
+        &--title {
+            @include T3-B;
+            color: var(--Text-Icon-Gray-Dark);
+        }
+        &--btns {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            @include spacing(gap, 12px);
+        }
+    }
+
+    &__package {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        @include spacing(gap, 4px);
+
+        &--title {
+            @include T3-B;
+            color: var(--Text-Icon-Gray-Dark);
+        }
+        &--btns {
+            display: flex;
+            flex-direction: row;
+            @include spacing(gap, 12px);
+        }
+    }
+
+    &__price {
+        @include spacing(border-radius, 8px);
+        background: var(--Gray-Lighter);
+        display: flex;
+        flex-direction: row;
+        @include spacing(gap, 20px);
+        align-items: flex-start;
+        @include spacing(padding-inline, 20px);
+        @include spacing(padding-block, 12px);
+
+        &--final {
+            @include H3;
+            color: var(--Color1-Darker);
+            text-transform: uppercase;
+        }
+
+        &--through {
+            @include T1;
+            color: var(--Gray-Medium);
+            text-decoration-line: line-through;
+        }
+    }
+
+    &__links {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+
+        button, a {
+            min-width: 100%;
+            @include spacing(height, 48px);
+        }
+    }
+}

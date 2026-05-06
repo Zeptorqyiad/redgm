@@ -1,0 +1,232 @@
+.progress-slider {
+  padding: vw(80px) 0 0;
+
+  @include HD {
+    padding: vwh(60px) 0 0;
+  }
+
+  @include Tablet {
+    padding: vwt(60px) 0 0;
+  }
+
+  @include Mobile {
+    padding: vwm(40px) 0 0;
+  }
+
+  &__container {
+    display: grid;
+    grid-template-areas:
+    'title-wrap buttons'
+    'slider slider';
+    gap: vw(40px);
+
+    @include HD {
+      gap: vwh(40px);
+    }
+
+    @include Tablet {
+      gap: vwt(40px);
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include Mobile {
+      gap: vwm(20px);
+      grid-template-columns: auto;
+      grid-template-areas:
+    'title-wrap'
+    'buttons'
+    'slider';
+    }
+
+    &.wrapper {
+      @include Mobile {
+        margin: 0 0 0 vwm(12px);
+      }
+
+    }
+  }
+
+  &__title-wrap {
+    width: vw(584px);
+
+    @include HD {
+      width: vwh(584px);
+    }
+
+    @include Tablet {
+      width: vwt(360px);
+    }
+
+    @include Mobile {
+      width: 100%;
+    }
+
+  }
+
+  &__title {
+    @include H2;
+    color: var(--Text-Icon-Gray-Black);
+    text-transform: uppercase;
+    margin-bottom: vw(20px);
+
+    @include HD {
+      margin-bottom: vwh(20px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(20px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(20px);
+    }
+
+    &-accent {
+      color: var(--Text-Icon-Color1-Darker);
+    }
+  }
+
+  &__descr {
+    @include T2;
+    color: var(--Gray-Dark);
+    width: 70%;
+
+    @include HD {
+      width: 60%;
+    }
+
+    @include Tablet {
+      width: 100%;
+    }
+  }
+
+  &__slider {
+    padding: vw(91px) 0;
+    overflow: hidden;
+    grid-area: slider;
+
+    @include HD {
+      padding: vwh(65px) 0;
+    }
+
+    @include Tablet {
+      padding: vwt(21px) 0;
+    }
+
+    @include Mobile {
+      padding: 0;
+      height: vwm(190px);
+    }
+  }
+
+  &__buttons {
+    justify-self: flex-end;
+    align-self: flex-end;
+
+    @include Mobile {
+      margin-right: vwm(12px);
+    }
+  }
+
+  .swiper-wrapper {
+    height: vw(450px);
+
+    @include HD {
+      height: vwh(320px);
+    }
+
+    @include Tablet {
+      height: vwt(190px);
+    }
+
+    @include Mobile {
+      height: vwm(190px);
+    }
+  }
+
+  .swiper-slide {
+    @include transition-primary;
+    opacity: 0.4;
+    height: vw(267px);
+
+    @include Mobile {
+      height: 80%;
+    }
+
+  }
+
+  .swiper-backface-hidden .swiper-slide {
+    transform: translateY(28%);
+
+    @include Tablet {
+      transform: translateY(20%);
+    }
+
+    @include Mobile {
+      transform: translateY(15%);
+    }
+
+  }
+
+  .swiper-slide-active.swiper-slide {
+    @include transition-primary;
+    opacity: 1;
+    transform: translateY(28%) scale(1.4);
+
+    @include Tablet {
+      transform: translateY(20%) scale(1.4);
+    }
+
+    @include Tablet {
+      transform: translateY(20%) scale(1.4)
+    }
+
+    @include Mobile {
+      transform: none;
+      height: vwm(190px);
+    }
+
+    .progress-card__num {
+      @include H1;
+      color: var(--Text-Icon-Color1-Darker);
+
+      @include Tablet {
+        @include H2;
+      }
+
+      @include Mobile {
+        transform: none;
+        height: 100%;
+      }
+    }
+
+    .progress-card__text {
+      font-size: vw(16px);
+
+      @include HD {
+         font-size: vwh(13px);
+      }
+
+      @include Tablet {
+        font-size: vwt(9px);
+      }
+
+      @include Mobile {
+        @include T3;
+      }
+    }
+
+  }
+
+  .swiper-slide-prev,
+  .swiper-slide-next {
+    cursor: pointer;
+  }
+}
+
+& .progress-slider__button-prev.slider-buttons__button,
+& .progress-slider__button-next.slider-buttons__button {
+  display: flex;
+}
+
+

@@ -1,0 +1,62 @@
+.showroom-slide {
+  position: relative;
+  padding: vw(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: vw(540px);
+
+  @include HD {
+    padding: vwh(10px);
+    height: vwh(386px);
+  }
+
+  @include Tablet {
+    padding: vwt(10px);
+    height: vwt(323px);
+  }
+
+  @include Mobile {
+    padding: vwm(10px);
+    height: vwm(323px);
+  }
+
+  &__text {
+    @include border-m;
+    @include T2;
+    padding: vw(24px);
+    width: 100%;
+    color: var(--Gray-Dark);
+    background-color: var(--Gray-White);
+
+    @include HD {
+      padding: vwh(24px);
+    }
+
+    @include Tablet {
+      padding: vwt(20px);
+    }
+
+    @include Mobile {
+      padding: vwm(20px);
+    }
+  }
+
+  &__img {
+    @include border-m;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    z-index: -1;
+
+    img {
+      @include border-m;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}

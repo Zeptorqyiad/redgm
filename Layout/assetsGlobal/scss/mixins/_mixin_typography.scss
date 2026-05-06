@@ -1,0 +1,331 @@
+//headings
+@mixin H1 {
+  font-family: var(--font-family);
+  font-size: vw(76px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 110%;
+  font-kerning: none;
+
+  @include HD {
+    font-size: vwh(76px);
+  }
+  @include Tablet {
+    font-size: vwt(42px);
+  }
+  @include Mobile {
+    font-size: vwm(42px);
+  }
+}
+
+@mixin H1-l {
+  @include H1;
+  font-weight: 100;
+}
+
+@mixin H2 {
+  font-family: var(--font-family);
+  font-size: vw(48px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%;
+  font-kerning: none;
+
+  @include HD {
+    font-size: vwh(48px);
+  }
+  @include Tablet {
+    font-size: vwt(32px);
+  }
+  @include Mobile {
+    font-size: vwm(32px);
+  }
+}
+
+@mixin H2-l {
+  @include H2;
+  font-family: var(--font-family);
+  font-weight: 100;
+}
+
+@mixin H3 {
+  font-family: var(--font-family);
+  font-size: vw(28px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%;
+  font-kerning: none;
+
+  @include HD {
+    font-size: vwh(28px);
+  }
+  @include Tablet {
+    font-size: vwt(24px);
+  }
+  @include Mobile {
+    font-size: vwm(24px);
+  }
+}
+
+@mixin H4 {
+  font-family: var(--font-family);
+  font-size: vw(24px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%;
+  font-kerning: none;
+
+  @include HD {
+    font-size: vwh(24px);
+  }
+  @include Tablet {
+    font-size: vwt(20px);
+  }
+  @include Mobile {
+    font-size: vwm(20px);
+  }
+}
+
+@mixin H5 {
+  font-family: var(--font-family);
+  font-size: vw(16px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%;
+  font-kerning: none;
+
+  @include HD {
+    font-size: vwh(16px);
+  }
+  @include Tablet {
+    font-size: vwt(16px);
+  }
+  @include Mobile {
+    font-size: vwm(16px);
+  }
+}
+
+/* text */
+@mixin T1 {
+  font-family: 'RobotoFlex', Inter, Helvetica, -apple-system, sans-serif;;
+  font-size: vw(20px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+
+  @include HD {
+    font-size: vwh(20px);
+  }
+  @include Tablet {
+    font-size: vwt(20px);
+  }
+  @include Mobile {
+    font-size: vwm(20px);
+  }
+}
+
+@mixin T1 {
+  font-family: 'RobotoFlex', Inter, Helvetica, -apple-system, sans-serif;;
+  font-size: vw(20px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+
+  @include HD {
+    font-size: vwh(20px);
+  }
+  @include Tablet {
+    font-size: vwt(20px);
+  }
+  @include Mobile {
+    font-size: vwm(20px);
+  }
+}
+
+@mixin T1-B {
+  @include T1;
+  font-weight: 600;
+}
+
+@mixin T1-ST {
+  @include T1;
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+@mixin T2 {
+  font-family: 'RobotoFlex', Inter, Helvetica, -apple-system, sans-serif;
+  font-size: vw(16px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+
+  @include HD {
+    font-size: vwh(16px);
+  }
+  @include Tablet {
+    font-size: vwt(16px);
+  }
+  @include Mobile {
+    font-size: vwm(16px);
+  }
+}
+
+@mixin T2-B {
+  @include T2;
+  font-weight: 600;
+}
+
+@mixin T2-ST {
+  @include T2;
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+@mixin T3 {
+  font-family: 'RobotoFlex', Inter, Helvetica, -apple-system, sans-serif;;
+  font-size: vw(14px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+
+  @include HD {
+    font-size: vwh(14px);
+  }
+  @include Tablet {
+    font-size: vwt(14px);
+  }
+  @include Mobile {
+    font-size: vwm(14px);
+  }
+}
+
+@mixin T3-B {
+  @include T3;
+  font-weight: 600;
+}
+
+@mixin T3-ST {
+  @include T3;
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+@mixin T4 {
+  font-family: 'RobotoFlex', Inter, Helvetica, -apple-system, sans-serif;;
+  font-size: vw(12px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+
+  @include HD {
+    font-size: vwh(12px);
+  }
+  @include Tablet {
+    font-size: vwt(12px);
+  }
+  @include Mobile {
+    font-size: vwm(12px);
+  }
+}
+
+@mixin T4-B {
+  @include T4;
+  font-weight: 600;
+}
+
+@mixin T4-ST {
+  @include T4;
+  font-weight: 600;
+}
+
+@mixin T5 {
+  font-family: 'RobotoFlex', Inter, Helvetica, -apple-system, sans-serif;;
+  font-size: vw(8px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+
+  @include HD {
+    font-size: vwh(8px);
+  }
+  @include Tablet {
+    font-size: vwt(12px);
+  }
+  @include Mobile {
+    font-size: vwm(12px);
+  }
+}
+
+@mixin T5-B {
+  @include T4;
+  font-weight: 600;
+}
+
+@mixin T5-ST {
+  @include T4;
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+/* Other */
+
+@mixin Num {
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: 'ss09' on;
+  font-family: Raleway, Inter, Helvetica, -apple-system, sans-serif;;
+  font-size: vw(32px);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%;
+
+  @include HD {
+    font-size: vwh(32px);
+  }
+  @include Tablet {
+    font-size: vwt(24px);
+  }
+  @include Mobile {
+    font-size: vwm(24px);
+  }
+}
+
+@mixin Hero {
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: 'ss09' on;
+  font-family: var(--font-family);
+  font-size: vw(112px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 95%;
+
+  @include HD {
+    font-size: vwh(82px);
+  }
+  @include Tablet {
+    font-size: vwt(56px);
+  }
+  @include Mobile {
+    font-size: vwm(56px);
+  }
+}
+
+@mixin Code {
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: 'ss09' on;
+  font-family: RobotoMono, FiraCode, SFMono-Regular, Consolas, Liberation Mono, Menlo, Monaco, Courier, monospace;
+  font-size: vw(16px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+
+  @include HD {
+    font-size: vwh(16px);
+  }
+  @include Tablet {
+    font-size: vwt(16px);
+  }
+  @include Mobile {
+    font-size: vwm(16px);
+  }
+}

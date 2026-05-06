@@ -1,0 +1,50 @@
+.seo {
+  background-color: var(--Gray-Light);
+
+  &__container {
+    padding: vw(80px) 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: vw(140px);
+
+    @include HD {
+      padding: vwh(60px) 0;
+      gap: vwh(80px);
+    }
+
+    @include Tablet {
+      padding: vwt(40px) 0;
+      gap: vwt(40px);
+    }
+
+    @include Mobile {
+      padding: vwm(40px) 0;
+      grid-template-columns: 1fr;
+      gap: vwm(40px);
+    }
+  }
+
+  &__title {
+    @include H3;
+    color: var(--Text-Icon-Gray-Darker);
+    margin-bottom: vw(20px);
+    text-transform: uppercase;
+
+    @include HD {
+      margin-bottom: vwh(20px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(12px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(12px);
+    }
+  }
+
+  &__descr {
+    @include T3;
+    color: var(--Text-Icon-Gray-Dark);
+  }
+}

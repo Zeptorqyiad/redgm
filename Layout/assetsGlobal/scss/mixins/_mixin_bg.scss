@@ -1,0 +1,19 @@
+@mixin bg {
+  background-color: var(--Gray-White);
+  @include border-l;
+
+  border: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+
+  @include HD {
+    border: max(#{vwh(1px), 1px}) solid var(--Gray-Light);
+  }
+
+  @include Tablet {
+    border: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+  }
+
+  @include Mobile {
+    border: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+  }
+
+}

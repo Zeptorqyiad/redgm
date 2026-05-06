@@ -1,0 +1,56 @@
+.progress-card {
+  @include bg;
+  @include transition-primary;
+  padding: vw(24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+
+  @include HD {
+    padding: vwh(16px);
+    height: vwh(190px);
+  }
+
+  @include Tablet {
+    padding: vwt(16px);
+    height: vwt(148px);
+  }
+
+  @include Mobile {
+    padding: vwm(16px);
+    height: 100%;
+  }
+
+  &__num {
+    @include transition-primary;
+    @include H1;
+    color: var(--Gray-Black);
+
+    @include HD {
+      font-size: vwh(34px);
+    }
+
+    @include Tablet {
+      @include H3;
+    }
+  }
+
+  &__text {
+    @include transition-primary;
+    font-size: vw(16px);
+    color: var(--Text-Icon-Gray-Dark);
+
+    @include HD {
+       font-size: vwh(13px);
+    }
+
+    @include Tablet {
+      font-size: vwt(9px);
+    }
+
+    @include Mobile {
+      @include T3;
+    }
+  }
+}

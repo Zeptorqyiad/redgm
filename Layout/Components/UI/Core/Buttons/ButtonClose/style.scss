@@ -1,0 +1,42 @@
+.btn-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    width: fit-content;
+    background: var(--Button-Gray-Main-Static);
+    color: var(--Gray-White);
+    touch-action: manipulation;
+    @include transition((border, background, color, opacity));
+    @include spacing(gap, 8px);
+    @include spacing(border-radius, 8px);
+    @include spacing(width, 48px);
+    @include spacing(height, 48px);
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            border: none;
+            background: var(--Button-Gray-Main-Hover);
+
+            & .btn-close__icon {
+                color: var(--Gray-White);
+            }
+        }
+    }
+
+    &:active {
+        border: none;
+        background: var(--Button-Gray-Main-Press);
+
+        & .btn-close__icon {
+            color: var(--Gray-White);
+        }
+    }
+
+    &__icon {
+        color: var(--Gray-White);
+        @include spacing(width, 24px);
+        @include spacing(height, 24px);
+    }
+}
+

@@ -1,0 +1,11 @@
+.product-card {
+    &__badges {
+        position: absolute;
+        @include spacing(top, 20px);
+        @include spacing(left, 20px);
+        z-index: 10;
+        display: flex;
+        flex-wrap: wrap;
+        @include spacing(gap, 8px);
+    }
+}

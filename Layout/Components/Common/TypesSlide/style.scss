@@ -1,0 +1,19 @@
+.types-slide {
+  @include border-l;
+  height: 100%;
+
+  @include Tablet {
+    height: vwt(226px);
+  }
+
+  @include Mobile {
+    height: vwm(226px);
+  }
+
+  img {
+    @include border-l;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

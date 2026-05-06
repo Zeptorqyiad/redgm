@@ -1,0 +1,28 @@
+.regions-item {
+  display: flex;
+  flex-direction: column;
+  gap: vw(20px);
+
+  @include HD {
+    gap: vwh(20px);
+  }
+
+  @include Tablet {
+    gap: vwt(12px);
+  }
+
+  @include Mobile {
+    gap: vwm(12px);
+  }
+
+  &__num {
+    @include H2;
+    text-transform: uppercase;
+    color: var(--Text-Icon-Color1-Darker);
+  }
+
+  &__text {
+    @include T2;
+    color: var(--Gray-Dark);
+  }
+}

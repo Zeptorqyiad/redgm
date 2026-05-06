@@ -1,0 +1,136 @@
+.not-found {
+  padding: vw(20px) 0 vw(92px);
+  margin: vw(100px) vw(12px) 0;
+  border-top: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+  height: calc(100vh - #{vw(80px)});
+
+  @include HD {
+    padding: vwh(20px) 0 vwh(92px);
+    margin: vwh(93px) vwh(12px) 0;
+    border-top: max(#{vwh(1px), 1px}) solid var(--Gray-Light);
+    height: calc(100vh - #{vwh(80px)});
+  }
+
+  @include Tablet {
+    padding: vwt(20px) 0 vwt(52px);
+    margin: vwt(84px) vwt(12px) 0;
+    border-top: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+    height: calc(100vh - #{vwt(40px)});
+  }
+
+  @include Mobile {
+    padding: vwm(20px) 0 vwm(52px);
+    margin: vwm(81px) vwm(12px) 0;
+    border-top: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+    height: calc(100vh - #{vwm(40px)});
+  }
+
+  &__container {
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    height: 100%;
+
+    @include HD {
+      padding: vwh(40px) vwh(40px) vwh(60px);
+      height: 100%;
+    }
+
+    @include Tablet {
+      padding: vwt(40px) vwt(40px) vwt(60px);
+      height: 100%;
+    }
+
+    @include Mobile {
+      padding: vwm(20px) 0;
+      height: 100%;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: vw(80px) vw(80px) vw(100px);
+    z-index: 1;
+
+    @include HD {
+      padding: vwh(40px) vwh(40px) vwh(60px);
+    }
+
+    @include Tablet {
+      padding: vwt(20px);
+    }
+
+    @include Mobile {
+      padding: 0 vwm(20px);
+    }
+  }
+
+  img {
+    @include border-l;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+
+  &__title {
+    @include H1;
+    margin-bottom: vw(12px);
+    color: var(--Gray-White);
+    text-transform: uppercase;
+
+    @include HD {
+      margin-bottom: vwh(12px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(12px);
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(12px);
+    }
+  }
+
+  &__text {
+    @include T1;
+    margin-bottom: vw(32px);
+    width: 60%;
+    color: var(--Text-Icon-Gray-Lighter);
+
+    @include HD {
+      margin-bottom: vwh(32px);
+    }
+
+    @include Tablet {
+      margin-bottom: vwt(32px);
+      width: 100%;
+    }
+
+    @include Mobile {
+      margin-bottom: vwm(32px);
+    }
+  }
+
+  &__link.link-primary {
+    padding: vw(16px) vw(24px);
+
+    @include HD {
+      padding: vwh(16px) vwh(24px);
+    }
+
+    @include Tablet {
+      padding: vwt(16px) vwt(24px);
+    }
+
+    @include Mobile {
+      padding: vwm(16px) vwm(24px);
+    }
+  }
+
+}

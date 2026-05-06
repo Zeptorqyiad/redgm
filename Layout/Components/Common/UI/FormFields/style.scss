@@ -1,0 +1,226 @@
+.form {
+    @include Mobile {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+}
+
+.form-fields {
+    margin-bottom: vw(16px);
+    display: flex;
+    flex-direction: column;
+    gap: vw(8px);
+
+    @include HD {
+        margin-bottom: vwh(16px);
+        gap: vwh(8px);
+    }
+
+    @include Tablet {
+        margin-bottom: vwt(16px);
+        gap: vwt(8px);
+    }
+
+    @include Mobile {
+        margin-bottom: vwm(16px);
+        gap: vwm(8px);
+    }
+
+    &__input-wrap {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: vw(4px);
+
+        @include HD {
+            gap: vwh(4px);
+        }
+
+        @include Tablet {
+            gap: vwt(4px);
+        }
+
+        @include Mobile {
+            gap: vwm(4px);
+        }
+    }
+
+    &__input-reset {
+        position: absolute;
+        right: vw(12px);
+        bottom: vw(6.5px);
+        padding: vw(5.5px) 0;
+
+        @include HD {
+            right: vwh(12px);
+            bottom: vwh(6.5px);
+            padding: vwh(5.5px) 0;
+        }
+
+        @include Tablet {
+            right: vwt(12px);
+            bottom: vwt(6.5px);
+            padding: vwt(5.5px) 0;
+        }
+
+        @include Mobile {
+            right: vwm(12px);
+            bottom: vwm(6.5px);
+            padding: vwm(5.5px) 0;
+        }
+
+        svg {
+            width: vw(24px);
+            height: vw(24px);
+
+            @include HD {
+                width: vwh(24px);
+                height: vwh(24px);
+            }
+
+            @include Tablet {
+                width: vwt(24px);
+                height: vwt(24px);
+            }
+
+            @include Mobile {
+                width: vwm(24px);
+                height: vwm(24px);
+            }
+
+            path {
+                @include transition-primary;
+                fill: var(--Gray-Light);
+            }
+        }
+
+        &.input-error svg {
+            path {
+                fill: var(--Other-Status-Error-Dark);
+            }
+        }
+
+    }
+
+    &__label {
+        @include T4;
+        margin-bottom: vw(8px);
+        color: var(--Text-Icon-Gray-Medium);
+
+        @include HD {
+            margin-bottom: vwh(8px);
+        }
+
+        @include Tablet {
+            margin-bottom: vwt(4px);
+        }
+
+        @include Mobile {
+            margin-bottom: vwm(4px);
+        }
+
+        &.input-error {
+            color: var(--Other-Status-Error-Dark);
+        }
+    }
+
+    &__input {
+        @include transition-primary;
+        @include border-m;
+        @include T3;
+        color: var(--Text-Icon-Gray-Dark);
+        padding: vw(13.5px) vw(16px);
+        background-color: var(--Gray-Lighter);
+        border: max(#{vw(1px), 1px}) solid transparent;
+
+        @include HD {
+            padding: vwh(13.5px) vwh(16px);
+            border: max(#{vwh(1px), 1px}) solid transparent;
+        }
+
+        @include Tablet {
+            padding: vwt(13.5px) vwt(16px);
+            border: max(#{vwt(1px), 1px}) solid transparent;
+        }
+
+        @include Mobile {
+            padding: vwm(13.5px) vwm(16px);
+            border: max(#{vwm(1px), 1px}) solid transparent;
+        }
+
+        @media (any-hover: hover) {
+            &:hover {
+                border: max(#{vw(1px), 1px}) solid var(--Gray-Light);
+
+                @include HD {
+                    border: max(#{vwh(1px), 1px}) solid var(--Gray-Light);
+                }
+
+                @include Tablet {
+                    border: max(#{vwt(1px), 1px}) solid var(--Gray-Light);
+                }
+
+                @include Mobile {
+                    border: max(#{vwm(1px), 1px}) solid var(--Gray-Light);
+                }
+            }
+        }
+
+        &:focus {
+            @include bg;
+            border-radius: vw(8px);
+
+            @include HD {
+                border-radius: vwh(8px);
+            }
+
+            @include Tablet {
+                border-radius: vwt(8px);
+            }
+
+            @include Mobile {
+                border-radius: vwm(8px);
+            }
+        }
+    }
+
+    &__input::placeholder {
+        @include T3;
+        color: var(--Gray-Light);
+    }
+
+    &__submit {
+        padding: vw(13.5px) vw(20px);
+        align-self: flex-start;
+
+        @include HD {
+            padding: vwh(13.5px) vwh(20px);
+        }
+
+        @include Tablet {
+            padding: vwt(13.5px) vwt(20px);
+        }
+
+        @include Mobile {
+            padding: vwm(13.5px) vwm(20px);
+            width: 100%;
+        }
+    }
+
+    &__checkbox {
+        margin-bottom: vw(20px);
+
+        @include HD {
+            margin-bottom: vwh(20px);
+        }
+
+        @include Tablet {
+            margin-bottom: vwt(20px);
+        }
+
+        @include Mobile {
+            margin-bottom: vwm(20px);
+        }
+    }
+}

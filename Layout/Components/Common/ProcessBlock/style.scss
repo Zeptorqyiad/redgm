@@ -1,0 +1,46 @@
+.process-block {
+  @include bg;
+  padding: vw(40px);
+  display: flex;
+  flex-direction: column;
+  gap: vw(40px);
+
+  @include HD {
+    padding: vwh(32px);
+    gap: vwh(40px);
+  }
+
+  &__top {
+    display: flex;
+    gap: vw(12px);
+
+    @include HD {
+      gap: vwh(12px);
+    }
+  }
+
+  &__num {
+    @include H3;
+    color: var(--Color1-Light);
+    text-transform: uppercase;
+  }
+
+  &__title {
+    @include H3;
+    color: var(--Text-Icon-Gray-Black);
+    text-transform: uppercase;
+  }
+
+  &__text {
+    @include T2;
+    display: flex;
+    flex-direction: column;
+    gap: vw(20px);
+    color: var(--Text-Icon-Gray-Dark);
+
+    @include HD {
+      gap: vwh(20px);
+    }
+  }
+
+}

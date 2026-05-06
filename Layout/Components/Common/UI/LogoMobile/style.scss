@@ -1,0 +1,29 @@
+.logo-mobile {
+  @include bg;
+  @include border-m;
+  display: none;
+
+  @include Tablet {
+
+    display: flex;
+    padding: vwt(8px);
+    align-items: center;
+    justify-content: center;
+  }
+
+  @include Mobile {
+    padding: vwm(8px);
+  }
+
+  svg {
+    @include Tablet {
+      width: vwt(146px);
+      height: vwt(40px);
+    }
+
+    @include Mobile {
+      width: vwm(146px);
+      height: vwm(40px);
+    }
+  }
+}

@@ -1,0 +1,117 @@
+.banner {
+    &__header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+
+        @include Tablet {
+            flex-direction: column;
+            @include spacing(gap, 20px);
+            align-items: flex-start;
+        }
+
+        &--title {
+            @include H2;
+            color: var(--Text-Icon-Gray-Black);
+            text-transform: uppercase;
+            display: ruby;
+
+            @include HD {
+                display: initial;
+            }
+        }
+        &--accent-title {
+            display: block;
+            @include H2;
+            color: var(--Text-Icon-Color1-Darker);
+            text-transform: uppercase;
+        }
+
+        &--subtitle {
+            flex-basis: vw(800px);
+            color: var(--Gray-Dark);
+            @include T2;
+
+            @include HD {
+                flex-basis: vwh(700px);
+            }
+            @include Tablet {
+                flex-basis: 100%;
+            }
+        }
+    }
+
+    &__categories {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        align-items: center;
+        @include spacing(gap, 12px);
+
+        @include Tablet {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        @include Mobile {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    &__category {
+        background: var(--Gray-White);
+        @include spacing(border-radius, 12px);
+        overflow: hidden;
+        @include spacing(padding, 8px);
+
+        &--link {
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            transition: color 0.3s;
+            will-change: color;
+            user-select: none;
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    & .banner__category--title {
+                        color: var(--Text-Icon-Color1-Main);
+                    }
+                }
+            }
+
+            &:active {
+                & .banner__category--title {
+                    color: var(--Text-Icon-Color1-Darker);
+                }
+            }
+        }
+
+        img {
+            position: relative;
+            z-index: 10;
+            @include spacing(width, 74px);
+            @include spacing(height, 64px);
+            object-fit: cover;
+            transition: transform 0.3s;
+
+            @include Mobile {
+                width: vwm(74px);
+                height: vwm(64px);
+            }
+        }
+
+        &--title {
+            position: relative;
+            z-index: 11;
+            @include spacing(padding, 8px);
+            text-align: center;
+            @include T2-B;
+            color: var(--Text-Icon-Gray-Darker);
+            transition: color 0.3s;
+            will-change: color;
+
+            @include Tablet {
+                @include T4-B;
+            }
+        }
+    }
+}

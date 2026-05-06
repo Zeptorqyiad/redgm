@@ -1,0 +1,204 @@
+.stock {
+  padding: vw(80px) 0;
+
+  @include HD {
+    padding: vwh(80px) 0;
+  }
+
+  @include Tablet {
+    padding: vwt(40px) 0;
+  }
+
+  @include Mobile {
+    padding: vwm(40px) 0;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: vw(60px);
+
+    @include HD {
+      gap: vwh(60px);
+    }
+
+    @include Tablet {
+      gap: vwt(60px);
+    }
+
+    @include Mobile {
+      gap: vwt(60px);
+    }
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: vw(12px);
+
+    @include HD {
+      gap: vwh(12px);
+    }
+
+    @include Tablet {
+      grid-template-columns: 1fr;
+      gap: vwt(12px);
+    }
+
+    @include Mobile {
+      gap: vwm(12px);
+    }
+  }
+
+  &__title {
+    @include H2;
+    text-transform: uppercase;
+    width: 40%;
+    color: var(--Text-Icon-Gray-Black);
+
+    &-accent {
+      color: var(--Text-Icon-Color1-Darker);
+    }
+
+    @include HD {
+      width: 40%;
+    }
+
+    @include Tablet {
+      width: 50%;
+    }
+
+    @include Mobile {
+      width: 100%;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: vw(12px);
+
+    @include HD {
+      gap: vwh(12px);
+    }
+
+    @include Tablet {
+      gap: vwt(12px);
+    }
+
+    @include Mobile {
+      grid-template-columns: 1fr;
+      gap: vwm(12px);
+    }
+  }
+
+  &__wrap {
+    @include border-l;
+    padding: vw(10px);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    height: 100%;
+
+    @include HD {
+      padding: vwh(10px);
+    }
+
+    @include Tablet {
+      padding: 0;
+    }
+  }
+
+  &__info {
+    @include bg;
+    flex-direction: column;
+    align-items: stretch;
+    gap: vw(12px);
+
+    @include HD {
+      gap: vwh(12px);
+    }
+
+    @include Tablet {
+      gap: vwt(12px);
+    }
+
+    @include Mobile {
+      gap: vwm(12px);
+    }
+
+    &-desktop {
+      padding: vw(24px);
+      display: flex;
+      width: vw(368px);
+
+      @include HD {
+        padding: vwh(24px);
+        width: vwh(368px);
+      }
+
+      @include Tablet {
+        display: none;
+      }
+    }
+
+    &-mobile.stock-card {
+      display: none;
+
+      @include Tablet {
+        display: flex;
+      }
+
+      @include Mobile {
+        padding: vwm(24px);
+      }
+    }
+  }
+
+  &__img {
+    @include border-l;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    z-index: -1;
+
+    @include Tablet {
+      position: static;
+      height: vwt(360px);
+    }
+
+    @include Mobile {
+      height: vwm(240px);
+    }
+  }
+
+  &__info-text {
+    @include T2;
+    color: var(--Gray-Dark);
+  }
+
+  &__link {
+    padding: vw(16px) vw(20px) vw(16px) vw(24px);
+
+    @include HD {
+      padding: vwh(16px) vwh(20px) vwh(16px) vwh(24px);
+    }
+
+    @include Tablet {
+      padding: vwt(16px) vwt(20px) vwt(16px) vwt(24px);
+    }
+
+    @include Mobile {
+      padding: vwm(16px) vwm(20px) vwm(16px) vwm(24px);
+      width: 100%;
+    }
+
+    svg {
+      transform: rotate(-45deg);
+    }
+  }
+}

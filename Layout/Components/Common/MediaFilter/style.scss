@@ -1,0 +1,29 @@
+.media-content__tabs {
+    position: sticky;
+    border: vw(1px) solid var(--Gray-Light);
+    @include spacing(border-radius, 12px);
+    padding: vw(12px);
+    gap: vw(12px);
+    width: vw(418px);
+    height: fit-content;
+    background: var(--Gray-White);
+    display: flex;
+    flex-direction: column;
+    top: vw(120px);
+
+    @include HD {
+        border: vwh(1px) solid var(--Gray-Light);
+        top: vwh(100px);
+        width: vwh(284px);
+        gap: vwh(8px);
+        padding: vwh(8px);
+    }
+    @include Tablet {
+        border: vwt(1px) solid var(--Gray-Light);
+        position: relative;
+        display: none;
+    }
+    @include Mobile {
+        border: vwm(1px) solid var(--Gray-Light);
+    }
+}

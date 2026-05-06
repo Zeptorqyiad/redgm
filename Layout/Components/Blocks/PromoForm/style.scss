@@ -1,0 +1,386 @@
+.form-block {
+    padding: vw(80px) 0;
+
+    @include HD {
+        padding: vwh(60px) 0;
+    }
+    @include Tablet {
+        padding: vwt(40px) 0;
+    }
+    @include Mobile {
+        padding: vwm(40px) 0;
+    }
+
+    &__container {
+        display: flex;
+        align-items: flex-start;
+        @include spacing(gap, 12px);
+
+        @include Mobile {
+            flex-direction: column;
+        }
+    }
+
+    &__info {
+        @include bg;
+        width: vw(700px);
+        padding: vw(60px);
+
+        @include HD {
+            padding: vwh(36px) vwh(32px) vwh(32px);
+            width: vwh(564px);
+        }
+        @include Tablet {
+            padding: vwt(24px) vwt(20px) vwt(20px);
+            width: vwt(358px);
+        }
+        @include Mobile {
+            padding: vwm(24px) vwm(20px) vwm(20px);
+            width: 100%;
+        }
+
+        &--wrap {
+            @include spacing(margin-bottom, 28px);
+        }
+    }
+
+    &__right {
+
+        @include Tablet {
+            display: flex;
+            flex-direction: column;
+            gap: vwt(12px);
+        }
+
+        @include Mobile {
+            gap: vwm(12px);
+            width: 100%;
+        }
+    }
+
+    &__title {
+        @include H3;
+        margin-bottom: vw(20px);
+        color: var(--Text-Icon-Gray-Black);
+        text-transform: uppercase;
+
+        @include HD {
+            margin-bottom: vwh(20px);
+        }
+
+        @include Tablet {
+            margin-bottom: vwt(8px);
+        }
+
+        @include Mobile {
+            margin-bottom: vwm(8px);
+        }
+    }
+
+    &__phone {
+        display: flex;
+        align-items: center;
+        padding-bottom: vw(20px);
+        margin-bottom: vw(20px);
+        border-bottom: vw(2px) solid var(--Gray-Lighter);
+
+        @include HD {
+            padding-bottom: vwh(20px);
+            margin-bottom: vwh(20px);
+            border-bottom-width: vwh(2px);
+        }
+
+        @include Tablet {
+            padding-bottom: vwt(8px);
+            margin-bottom: vwt(8px);
+            border-bottom-width: vwt(2px);
+        }
+
+        @include Mobile {
+            padding-bottom: vwm(8px);
+            margin-bottom: vwm(8px);
+            border-bottom-width: vwm(2px);
+        }
+
+        &-link {
+            @include H2;
+            @include transition-primary;
+            color: var(--Text-Icon-Color1-Dark);
+
+            @media (any-hover: hover) {
+                &:hover {
+                    color: var(--Text-Icon-Color1-Main);
+                }
+            }
+
+            &:active {
+                color: var(--Text-Icon-Color1-Darker);
+            }
+
+            @include Tablet {
+                @include H3;
+            }
+        }
+
+        &-ico {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: vw(56px);
+            height: vw(56px);
+            margin-right: vw(16px);
+            border-radius: vw(8px);
+            background: var(--Text-Icon-Gray-Lighter);
+
+            @include HD {
+                width: vwh(56px);
+                height: vwh(56px);
+                margin-right: vwh(16px);
+                border-radius: vwh(8px);
+            }
+
+            @include Tablet {
+                width: vwt(40px);
+                height: vwt(40px);
+                margin-right: vwt(12px);
+                border-radius: vwt(8px);
+            }
+
+            @include Mobile {
+                width: vwm(40px);
+                height: vwm(40px);
+                margin-right: vwm(12px);
+                border-radius: vwm(8px);
+            }
+        }
+    }
+
+    &__descr {
+        @include T2;
+        color: var(--Gray-Dark);
+        margin-bottom: vw(20px);
+
+        @include HD {
+            margin-bottom: vwh(20px);
+        }
+
+        @include Tablet {
+            margin-bottom: vwt(20px);
+        }
+
+        @include Mobile {
+            margin-bottom: vwm(20px);
+        }
+    }
+
+    &__submit {
+        padding: vw(13.5px) vw(20px);
+
+        @include HD {
+            padding: vwh(13.5px) vwh(20px);
+        }
+
+        @include Tablet {
+            padding: vwt(13.5px) vwt(20px);
+            align-self: stretch;
+            width: 100%;
+        }
+
+        @include Mobile {
+            padding: vwm(13.5px) vwm(20px);
+            align-self: stretch;
+            width: 100%;
+        }
+    }
+
+    &__checkbox {
+        margin-bottom: vw(20px);
+
+        @include HD {
+            margin-bottom: vwh(20px);
+        }
+
+        @include Tablet {
+            margin-bottom: vwt(20px);
+        }
+
+        @include Mobile {
+            margin-bottom: vwm(20px);
+        }
+    }
+
+    &__right {
+        display: flex;
+        flex-direction: column;
+        width: vw(796px);
+        gap: vw(40px);
+
+        @include HD {
+            gap: vwh(40px);
+            width: vwh(582px);
+        }
+        @include Tablet {
+            gap: vwt(12px);
+            width: vwt(350px);
+        }
+        @include Mobile {
+            gap: vwm(12px);
+            width: 100%;
+        }
+
+        &--image {
+            width: 100%;
+            height: vw(400px);
+            @include spacing(border-radius, 12px);
+
+            @include HD {
+                height: vwh(320px);
+            }
+            @include Tablet {
+                height: vwt(200px);
+            }
+            @include Mobile {
+                height: vwm(200px);
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                @include spacing(border-radius, 12px);
+            }
+        }
+
+        &--plug {
+            width: 100%;
+            height: vw(400px);
+            @include spacing(border-radius, 12px);
+            background: var(--Gray-Light);
+
+            @include HD {
+                height: vwh(320px);
+            }
+            @include Tablet {
+                height: vwt(200px);
+            }
+            @include Mobile {
+                height: vwm(200px);
+            }
+        }
+    }
+
+    &__path-block {
+        background: var(--Gray-White);
+        border: solid var(--Gray-Light);
+        @include spacing(border-radius, 12px);
+        @include spacing(border-width, 1px);
+        @include spacing(gap, 20px);
+        display: flex;
+        flex-direction: column;
+        padding: vw(60px);
+
+        @include HD {
+            padding: vwh(60px);
+        }
+        @include Tablet {
+            padding: vwt(20px);
+            @include spacing(gap, 12px);
+        }
+        @include Mobile {
+            padding: vwm(24px) vwm(20px);
+        }
+
+        &--title {
+            @include H3;
+            color: var(--Gray-Black);
+            text-transform: uppercase;
+        }
+        &--list {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: vw(12px);
+
+            @include HD {
+                gap: vwh(12px);
+            }
+            @include Tablet {
+                gap: vwt(8px);
+            }
+            @include Mobile {
+                gap: vwm(8px);
+            }
+        }
+
+        &--item {
+            @include T1;
+            color: var(--Gray-Dark);
+            @include spacing(padding-left, 20px);
+            text-align: left;
+            position: relative;
+            display: flex;
+            align-items: center;
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: vw(10px);
+                left: 0;
+                width: vw(12px);
+                height: vw(12px);
+                background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='12.000000' height='12.067627' viewBox='0 0 12 12.0676' fill='none' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3e%3cdefs%3e%3cfilter id='filter_6702_20441_dd' x='3.540039' y='0.000000' width='8.329102' height='8.382019' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3e%3cfeFlood flood-opacity='0' result='BackgroundImageFix'/%3e%3cfeBlend mode='normal' in='SourceGraphic' in2='BackgroundImageFix' result='shape'/%3e%3cfeGaussianBlur stdDeviation='0.695652' result='effect_layerBlur_1'/%3e%3c/filter%3e%3clinearGradient x1='7.846151' y1='1.175319' x2='3.692308' y2='11.329166' id='paint_linear_6702_20440_0' gradientUnits='userSpaceOnUse'%3e%3cstop stop-color='%23E9530D' stop-opacity='0.800000'/%3e%3cstop offset='1.000000' stop-color='%23D90B0B'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle id='Ellipse 8' cx='6.000000' cy='6.067627' r='6.000000' fill='url(%23paint_linear_6702_20440_0)' fill-opacity='1.000000'/%3e%3cg filter='url(%23filter_6702_20441_dd)'%3e%3cellipse id='Ellipse 9' rx='2.412652' ry='1.708961' transform='matrix(0.693486 0.72047 -0.72047 0.693486 7.70459 4.19098)' fill='%23FFFFFF' fill-opacity='0.730000'/%3e%3c/g%3e%3c/svg%3e ");
+                background-repeat: no-repeat;
+                background-size: 100%;
+                background-position: center;
+
+                @include HD {
+                    top: vwh(8px);
+                    width: vwh(12px);
+                    height: vwh(12px);
+                }
+                @include Tablet {
+                    top: vwt(9px);
+                    width: vwt(12px);
+                    height: vwt(12px);
+                }
+                @include Mobile {
+                    top: vwm(8px);
+                    width: vwm(12px);
+                    height: vwm(12px);
+                }
+            }
+        }
+
+        &--text {
+            color: var(--Gray-Dark);
+            font-weight: bold !important;
+            @include T2;
+        }
+    }
+}
+
+.promo-form {
+    & .form-block__container {
+        gap: vw(40px);
+
+        @include HD {
+            @include spacing(gap, 12px);
+        }
+    }
+    
+    &__title {
+        @include H2;
+        color: var(--Gray-Black);
+        text-transform: uppercase;
+
+        @include Tablet {
+            @include H3;
+        }
+    }
+    &__subtitle {
+        color: var(--Gray-Dark);
+        @include T2;
+    }
+}
+
+

@@ -1,0 +1,50 @@
+.badge {
+  @include border-m;
+  padding: vw(12px) vw(20px) vw(12px) vw(12px);
+  display: flex;
+  align-items: center;
+  gap: vw(12px);
+  background-color: var(--Gray-White);
+  width: fit-content;
+
+  @include HD {
+    padding: vwh(12px) vwh(20px) vwh(12px) vwh(12px);
+    gap: vwh(12px);
+  }
+
+  @include Tablet {
+    padding: vwt(12px) vwt(20px) vwt(12px) vwt(12px);
+    gap: vwt(12px);
+  }
+
+  @include Mobile {
+    padding: vwm(12px) vwm(20px) vwm(12px) vwm(12px);
+    gap: vwm(12px);
+  }
+
+  img {
+    width: vw(32px);
+    height: vw(32px);
+
+    @include HD {
+      width: vwh(32px);
+      height: vwh(32px);
+    }
+
+    @include Tablet {
+      width: vwt(24px);
+      height: vwt(24px);
+    }
+
+    @include Mobile {
+      width: vwm(24px);
+      height: vwm(24px);
+    }
+  }
+
+  span {
+    @include T1-B;
+    color: var(--Gray-Darker);
+  }
+
+}

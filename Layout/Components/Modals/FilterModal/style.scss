@@ -1,0 +1,334 @@
+.filter-modal {
+    width: 100%;
+    max-width: vw(462px);
+    padding: vw(12px) vw(16px) vw(0) vw(16px);
+    top: 0;
+    left: 0;
+    height: 100%;
+    max-height: 100dvh;
+    border: solid transparent;
+    background: var(--Gray-Lighter);
+    transform: translate(-150%, 0) translateZ(0);
+    @include border-r(0);
+    @include spacing(border-width, 2px);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    z-index: 999;
+
+    @include HD {
+        max-width: vwh(420px);
+        padding: vwh(32px);
+    }
+    @include Tablet {
+        max-width: 100%;
+        height: 100dvh;
+        padding: vwt(8px) vwt(12px) vwt(12px);
+        transform: translate(-150%, 0) translateZ(0) !important;
+    }
+    @include Mobile {
+        height: 100dvh;
+        padding: vwm(8px) vwm(12px) vwm(12px);
+    }
+
+    &.active {
+        transform: translate(0) translateZ(0) !important;
+    }
+
+    &__container {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        gap: 0;
+
+    }
+
+    &__button-close {
+        background: var(--Button-Gray-Main-Static) !important;
+        border-radius: vw(8px) !important;
+        @include spacing(padding, 12px);
+
+        @include HD {
+            border-radius: vwh(8px) !important;
+        }
+        @include Tablet {
+            border-radius: vwt(8px) !important;
+        }
+        @include Mobile {
+            border-radius: vwm(8px) !important;
+        }
+
+        svg {
+            color: var(--Gray-White);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--Button-Gray-Main-Hover) !important;
+            }
+        }
+
+        &:active {
+            background: var(--Button-Gray-Main-Press) !important;
+        }
+    }
+
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+        width: 100%;
+        background: var(--Gray-White);
+        @include spacing(gap, 12px);
+        @include spacing(border-radius, 12px);
+        @include spacing(height, 80px);
+        @include spacing(padding, 16px);
+
+        @include HD {
+        }
+        @include Tablet {
+            max-width: unset;
+        }
+
+        .filter__button-reset {
+            display: none;
+
+            @include Tablet {
+                display: block;
+            }
+        }
+    }
+
+    &__title {
+        flex: 1;
+        color: var(--Gray-Black);
+        @include H4;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        text-transform: uppercase;
+    }
+
+    &__desc {
+        color: var(--gray-dark);
+        @include T2;
+    }
+
+    &__body {
+        position: relative;
+        display: flex;
+        overflow: hidden auto;
+        flex: 1 1 auto;
+        @include border-r(4px);
+        @include spacing(margin-top, 8px);
+        @include spacing(margin-bottom, 12px);
+        @include spacing(border-width, 2px);
+        scrollbar-width: none;
+
+
+        @include Tablet {
+            padding-top: vwt(8px);
+            max-height: unset;
+        }
+        @include Mobile {
+            padding-top: vwm(8px);
+        }
+
+        &::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+    }
+
+    &__body-wrap {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+        min-width: 100%;
+        @include spacing(padding-top, 12px);
+        @include spacing(padding-bottom, 12px);
+    }
+
+    &__accordeon {
+        background: var(--Gray-White);
+        min-width: 100%;
+        display: flex;
+        flex-direction: column;
+        @include spacing(padding, 12px);
+        border: vw(1px) solid var(--Gray-Light);
+        @include spacing(border-radius, 12px);
+        @include spacing(gap, 12px);
+
+        &--btn {
+            width: 100% !important;
+            justify-content: space-between !important;
+            @include spacing(padding-block, 12px);
+
+            svg {
+                transition: transform 0.3s ease-out;
+                will-change: transform;
+            }
+
+            &.open {
+                svg {
+                    transform: rotate(180deg);
+                }
+            }
+        }
+
+        &-content {
+            max-height: 0;
+            transition: max-height 0.3s ease-out;
+            @include spacing(gap, 12px);
+            display: none !important;
+
+            &.open {
+                max-height: 100%;
+                display: flex !important;
+                flex-direction: column;
+            }
+        }
+
+        @include HD {
+            border: vwh(1px) solid var(--Gray-Light);
+        }
+        @include Tablet {
+            border: vwt(1px) solid var(--Gray-Light);
+        }
+        @include Mobile {
+            border: vwm(1px) solid var(--Gray-Light);
+        }
+    }
+
+    &__category {
+        height: fit-content;
+
+        &-content {
+            display: flex;
+            flex-direction: column;
+            @include spacing(gap, 8px);
+            transform: translateY(vw(0px));
+
+            &--link {
+                width: 100% !important;
+                justify-content: flex-start !important;
+
+                &.active {
+                    background: var(--Color1-Lighter);
+                    color: var(--Text-Icon-Gray-Darker);
+
+                    @media (hover: hover) and (pointer: fine) {
+                        &:hover {
+                            background: var(--Color1-Lighter);
+                            color: var(--Text-Icon-Color1-Light);
+                        }
+                    }
+
+                    &:active {
+                        background: var(--Color1-Light);
+                        color: var(--Text-Icon-Color1-Main);
+                    }
+                }
+
+                span {
+                    @include spacing(padding, 4px);
+                }
+            }
+        }
+    }
+
+    &__switch {
+        @include spacing(border-radius, 12px);
+        background: var(--Gray-White);
+        border: vw(1px) solid var(--Gray-Light);
+        @include spacing(padding, 12px);
+
+        & .toggle {
+            padding: 0 !important;
+        }
+
+        @include HD {
+            border: vwh(1px) solid var(--Gray-Light);
+        }
+        @include Tablet {
+            border: vwt(1px) solid var(--Gray-Light);
+        }
+        @include Mobile {
+            border: vwm(1px) solid var(--Gray-Light);
+        }
+    }
+
+    &__tab-category {
+        width: 100% !important;
+        justify-content: space-between !important;
+
+        .tab-image__text-wrap {
+            margin-right: auto !important;
+        }
+    }
+
+    &__button {
+        justify-content: flex-start !important;
+        width: 100% !important;
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column-reverse;
+        background: var(--Gray-White);
+        margin-top: auto;
+        @include border-r(12px);
+        @include spacing(gap, 12px);
+        @include spacing(padding, 16px);
+
+        &-buttons {
+            display: flex;
+            flex-direction: row;
+            @include spacing(gap, 12px);
+
+            button {
+                flex: 1;
+            }
+
+            @include Tablet {
+                flex-direction: column;
+
+                & .btn {
+                    @include spacing(min-height, 48px);
+                    @include spacing(max-height, 48px);
+                }
+            }
+        }
+    }
+
+    &__count {
+        text-align: center;
+        color: var(--Gray-Dark);
+        @include T3-B;
+        @include truncate(1);
+    }
+
+    &__back {
+        @include spacing(min-height, 32px);
+        @include spacing(max-height, 32px);
+        width: fit-content;
+        align-items: center;
+        padding: vw(7px) vw(12px) vw(7px) vw(8px);
+
+        @include HD {
+            padding: vwh(7px) vwh(12px) vwh(7px) vwh(8px);
+        }
+        @include Tablet {
+            padding: vwt(7px) vwt(12px) vwt(7px) vwt(8px);
+        }
+        @include Mobile {
+            padding: vwm(7px) vwm(12px) vwm(7px) vwm(8px);
+        }
+
+        .btn__icon {
+            @include icon(16px);
+        }
+    }
+}

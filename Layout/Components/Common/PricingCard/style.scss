@@ -1,0 +1,26 @@
+.pricing-card {
+    @include border-l;
+    padding: vw(40px);
+    display: flex;
+    flex-direction: column;
+    @include spacing(gap, 20px);
+    background-color: var(--Gray-White);
+
+    @include HD {
+        padding: vwh(32px);
+    }
+    @include Tablet {
+        @include spacing(gap, 12px);
+        @include spacing(padding, 20px);
+    }
+
+    &__title {
+        @include H3;
+        color: var(--Text-Icon-Gray-Black);
+        text-transform: uppercase;
+    }
+    &__text {
+        @include T2;
+        color: var(--Gray-Dark);
+    }
+}

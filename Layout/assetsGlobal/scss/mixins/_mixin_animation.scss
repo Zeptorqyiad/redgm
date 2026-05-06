@@ -1,0 +1,22 @@
+@mixin transition-primary {
+    transition: all .32s ease-in-out;
+}
+
+@mixin transition-hero {
+    transition: all .8s ease-in-out;
+}
+
+/*----------TRANSITIONS-----------*/
+@mixin transition($properties: (), $duration: 0.2s, $timing-function: cubic-bezier(0.14, 0.18, 0.16, 1.02)) {
+    @if length($properties) == 0 {
+        transition: #{$duration} #{$timing-function};
+    } @else {
+        $transitions: ();
+
+        @each $property in $properties {
+            $transitions: append($transitions, #{$property} #{$duration} #{$timing-function}, comma);
+        }
+
+        transition: $transitions;
+    }
+}

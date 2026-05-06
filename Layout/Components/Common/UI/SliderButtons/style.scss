@@ -1,0 +1,80 @@
+.slider-buttons {
+  display: flex;
+  gap: vw(12px);
+
+  @include HD {
+    gap: vwh(12px);
+  }
+
+  @include Tablet {
+    gap: vwt(12px);
+  }
+
+  @include Mobile {
+    gap: vwm(12px);
+  }
+
+  &__button {
+    @include transition-primary;
+    @include border-m;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: vw(48px);
+    height: vw(48px);
+    background: var(--Gray-White);
+    user-select: none;
+
+    @include HD {
+      width: vwh(48px);
+      height: vwh(48px);
+    }
+
+    @include Tablet {
+      width: vwt(48px);
+      height: vwt(48px);
+    }
+
+    @include Mobile {
+      width: vwm(48px);
+      height: vwm(48px);
+    }
+
+    @media (any-hover: hover) {
+      &:hover {
+        background: var(--Gray-Light);
+      }
+    }
+
+    &:active {
+      background: var(--Gray-Medium);
+
+      svg path {
+        fill: var(--Gray-White);
+      }
+    }
+
+    svg {
+      path {
+        fill: var(--Text-Icon-Gray-Darker);
+      }
+      width: vw(24px);
+      height: vw(24px);
+
+      @include HD {
+        width: vwh(24px);
+        height: vwh(24px);
+      }
+
+      @include Tablet {
+        width: vwt(24px);
+        height: vwt(24px);
+      }
+
+      @include Mobile {
+        width: vwm(24px);
+        height: vwm(24px);
+      }
+    }
+  }
+}

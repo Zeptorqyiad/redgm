@@ -1,0 +1,135 @@
+.product-card {
+    &__badges {
+        position: absolute;
+        @include spacing(top, 20px);
+        @include spacing(left, 20px);
+        z-index: 999;
+        display: flex;
+        flex-wrap: wrap;
+        @include spacing(gap, 8px);
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        @include spacing(gap, 4px);
+        @include spacing(border-radius, 12px);
+        background: var(--Gray-White);
+
+        &-images {
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+
+            & .hover-image {
+                height: vw(284px);
+                width: 100%;
+
+                @include HD {
+                    height: vwh(202px);
+                }
+                @include Tablet {
+                    @include spacing(height, 228px);
+                }
+            }
+        }
+
+        &-info {
+            display: flex;
+            flex-direction: column;
+            @include spacing(gap, 4px);
+            padding: vw(12px) vw(20px) vw(20px) vw(20px);
+            height: 100%;
+
+            @include HD {
+                padding: vwh(12px) vwh(20px) vwh(20px) vwh(20px);
+            }
+            @include Tablet {
+                @include spacing(padding, 12px);
+            }
+        }
+
+        &-text {
+            display: flex;
+            flex-direction: column;
+            @include spacing(gap, 4px);
+
+            &--title {
+                @include T2-B;
+                color: var(--Text-Icon-Gray-Dark);
+                @include truncate(2);
+            }
+
+            &--subtitle {
+                @include T4;
+                color: var(--Text-Icon-Gray-Medium);
+                @include truncate(2);
+            }
+        }
+    }
+
+    &__video {
+
+        video {
+            width: 100%;
+            @include spacing(height, 284px, 202px, 228px);
+            object-fit: cover;
+        }
+    }
+
+    &__price {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        @include spacing(gap, 12px);
+        align-items: flex-end;
+        margin-top: auto;
+
+        &--value {
+            color: var(--Text-Icon-Color1-Darker);
+            @include T1-B;
+        }
+
+        &--value-thr {
+            @include T2-ST;
+            text-decoration: line-through;
+            color: var(--Gray-Medium);
+        }
+    }
+
+    &__buttons {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        @include spacing(gap, 12px);
+        @include spacing(padding-top, 8px);
+
+        button,
+        a {
+            @include spacing(padding-inline, 16px);
+            @include spacing(padding-block, 9.5px);
+            flex: 1;
+            flex-basis: 50%;
+        }
+
+        @include HD {
+            flex-direction: column;
+
+            button,
+            a {
+                @include spacing(padding-inline, 16px);
+                @include spacing(padding-block, 9.5px);
+                flex: 1;
+                flex-basis: 100%;
+                min-width: 100%;
+            }
+        }
+        @include Tablet {
+            @include spacing(gap, 8px);
+        }
+        @include Mobile {
+
+        }
+    }
+}

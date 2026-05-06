@@ -1,0 +1,43 @@
+.product-badge {
+    /*----------CORE STYLE-----------*/
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    width: fit-content;
+    touch-action: manipulation;
+    @include border-l;
+    @include spacing(padding-block, 3px);
+    @include spacing(padding-inline, 8px);
+
+    &__text {
+        @include T4-B;
+    }
+
+    /*----------Color-----------*/
+    &-season {
+        background: var(--Gray-White);
+        & .product-badge__text { color: var(--Text-Icon-Color1-Darker); }
+    }
+    &-new {
+        background: var(--Color2-Dark);
+        & .product-badge__text { color: var(--Text-Icon-Gray-White); }
+    }
+    &-promo {
+        background: var(--Other-Status-Error-Dark);
+        & .product-badge__text { color: var(--Text-Icon-Gray-White); }
+    }
+    &-weight {
+        background: var(--Gray-White);
+        & .product-badge__text { color: var(--Text-Icon-Gray-Dark); }
+    }
+    &-gift {
+        background: var(--Other-Status-Succes-Light);
+        & .product-badge__text { color: var(--Text-Icon-Gray-Darker); }
+    }
+    &-company {
+        background: var(--Gray-Dark);
+        & .product-badge__text { color: var(--Text-Icon-Gray-White); }
+    }
+}
